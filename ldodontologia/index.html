@@ -330,6 +330,8 @@ body.pnl.tLogin #insL{display:none!important}   /* Instalar la app va en Más, t
 .grd{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin:0 0 18px;padding:0 14px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;cursor:pointer}
 .grd svg{width:20px;height:20px;flex:none}
 .grdW{display:flex;flex-direction:column;align-items:flex-start}
+/*LD-MIS*/.misLD{margin-top:16px;padding:16px}.misLD .misI{margin:0 0 10px;font-size:17px;line-height:1.4}.misLD .misI.ok{font-weight:600}.misLD .btn{margin:0 0 14px}.misLD .btn:last-child{margin-bottom:0}
+/*LD-3011*/.top~.grdW{margin-top:14px}
 .grdN{margin:-8px 0 18px;font-size:16px;line-height:1.4;opacity:.85;max-width:34em}
 .cover .grdN{text-align:center}
 .cover .grdW{align-items:center;margin-top:12px}
@@ -888,7 +890,7 @@ document.addEventListener('click', e => {
   if(a==='wtime'){ A.w.time = v; A.scr = 'confirm'; renderPanel(); scrollTo(0,0); }
   if(a==='wsave'){ const w = A.w, wd = Number(($('#nD')||{}).value) || c.dur, wo = occ(w.date, w.time, wd); if(covAt(w.date,w.time)){ toast('Ese horario ya está ocupado. Elegí otro.'); w.time = ''; A.scr = 'pick'; renderPanel(); return; }
     if(wo){ toast('Con esa duración se pisa con el turno de las '+wo.time+'. Acortalo o elegí otro horario.'); return; }
-    const t = {id:uid(), date:w.date, time:w.time, name:w.name, phone:w.phone, mode:c.modes[0], cov:w.cov, kind:'paciente', status:'confirmado', weekly:$('#nW').checked, skip:[], dur:wd, age:w.age||0, motivo:w.motivo||'', pain:w.pain||''}; S.turnos.push(t);
+    const t = {id:w.req || uid(), date:w.date, time:w.time, name:w.name, phone:w.phone, mode:c.modes[0], cov:w.cov, kind:'paciente', status:'confirmado', weekly:$('#nW').checked, skip:[], dur:wd, age:w.age||0, motivo:w.motivo||'', pain:w.pain||''}; S.turnos.push(t);
     if(w.serv) Object.assign(t, {serv:w.serv, price:w.price||0});
     if(w.req) S.reqs = S.reqs.filter(x => x.id!==w.req); save(); renderSite(); A.w = null; planRem(t, t.date);
     if(t.phone){ const fee = c.fees.show && t.cov==='Particular' && c.fees.part ? ` La ${RW.ses} es de ${money(c.fees.part)}.` : ''; showMsg(t, 'Turno guardado', `Hola ${t.name.split(' ')[0]}! Te confirmo el turno ${when(t.date)} a las ${t.time}${modeTxt(t)}.${fee} ${c.cancel}`.trim()); A.scr = 'msg'; }
@@ -932,7 +934,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { const t = e.target; if(!t || !t.classList) return; if(t.id==='nC'){ const o = document.getElementById('nO'); if(o){ o.hidden = t.value!=='__otra'; if(!o.hidden) o.focus(); } } if(t.id==='nD' || t.id==='tD'){ const w = document.getElementById('durW'); if(w) w.textContent = overTxt(w.dataset.d, w.dataset.t, Number(t.value)); } if(t.classList.contains('hOn2')) t.closest('.hrow').classList.toggle('on', t.checked); if(t.classList.contains('hOn')){ const r = document.querySelector('.hrow.h2[data-d="'+t.dataset.d+'"]'); if(r) r.classList.toggle('hid', !t.checked); } });
 document.addEventListener('change', e => { const fc = e.target.dataset && e.target.dataset.fc; if(fc) P.f[fc] = e.target.checked;
   if(e.target.classList && e.target.classList.contains('moS')){ A.mo = {q2:$('#moQ') ? $('#moQ').value : S.cfg.q2, sp:e.target.value==='1', call:!!($('#moC') ? $('#moC').checked : S.cfg.call), modes:[...document.querySelectorAll('.mM:checked')].map(i => i.value)}; renderPanel(); } });
-document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.f; if(!k) return; P.f[k] = e.target.value; if(k==='cov'){ renderSite(); const el = $('#fC'); if(el) el.focus(); } });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.f; if(!k) return; P.f[k] = e.target.value; if(k==='cov'){ const y = scrollY; renderSite(); scrollTo(0, y); } });
 document.addEventListener('keydown', e => { if(e.key==='Enter' && e.target.id==='pin') $('[data-a="pin"]').click(); });
 
 // ===== PLUS (Dardo 15/11): extras que se desbloquean con un pago único (= un mes). Primero: ficha de seguimiento (odontólogos) =====
@@ -1072,19 +1074,34 @@ async function refresh(){ if(!A.ok || CUR===null) return; try{ await QUEUE; if(d
 // horarios ocupados de la profesional elegida (backend v6: sin nombres) y turno elegido por el paciente
 function ghosts(sl){ return (sl||[]).map((x,i) => ({id:'g'+i, date:x.date, time:x.time, weekly:!!x.weekly, skip:x.skip||[], dur:Number(x.dur)||0, status:'confirmado', name:'', ghost:true})); }
 async function sendPick(t, motivo, btn){ if(btn) btn.disabled = true; const i = CUR;
-  try{ const d = await api({a:'order', order:toOrder(Object.assign({created:today(), motivo}, t), false)});
+  try{ const d = await api({a:'order', order:toOrder(Object.assign({created:today(), motivo}, t), false)}); misGuarda(d, CUR);
     if(!d.ok){ toast(d.msg||'No se pudo enviar. Probá de nuevo.'); if(/ocup/i.test(d.msg||'')){ P.time = null; try{ const p = await api({a:'pub'}); if(CUR===i && S) S.turnos = ghosts(p.slots); }catch(e){} renderSite(); } if(btn) btn.disabled = false; return; }
     S.turnos.push(Object.assign({ghost:true}, t)); P.last = t; P.motivo = motivo; P.step = 'done'; P.time = null; P.f = {}; renderSite(); scrollTo(0,0);
     fetch('https://abacus.jasoncameron.dev/hit/websemprendedores/ldodontologia-pedidos').catch(()=>{});
     if(S.cfg.wa) location.href = waLink(S.cfg.wa, msgPedido(t, motivo));
   }catch(e){ toast('No hay conexión. Probá de nuevo.'); if(btn) btn.disabled = false; } }
 async function sendReq(r, btn){ if(btn) btn.disabled = true;
-  try{ const d = await api({a:'order', order:toOrder(Object.assign({created:today()}, r), true)}); if(!d.ok){ toast(d.msg||'No se pudo enviar. Probá de nuevo.'); if(btn) btn.disabled = false; return; }
+  try{ const d = await api({a:'order', order:toOrder(Object.assign({created:today()}, r), true)}); misGuarda(d, CUR); if(!d.ok){ toast(d.msg||'No se pudo enviar. Probá de nuevo.'); if(btn) btn.disabled = false; return; }
     P.last = Object.assign({req:true}, r); P.motivo = r.motivo; P.step = 'done'; P.f = {}; renderSite(); scrollTo(0,0);
     fetch('https://abacus.jasoncameron.dev/hit/websemprendedores/ldodontologia-pedidos').catch(()=>{});
     if(S.cfg.wa) location.href = waLink(S.cfg.wa, msgReq(r, r.motivo));
   }catch(e){ toast('No hay conexión. Probá de nuevo.'); if(btn) btn.disabled = false; } }
 
+/*LD-MIS*/
+const MISK = 'ld_mis_v1';
+const misLee = () => { try{ const x = JSON.parse(localStorage.getItem(MISK) || '[]'); return Array.isArray(x) ? x : []; }catch(e){ return []; } };
+const misPone = L => { try{ localStorage.setItem(MISK, JSON.stringify(L.slice(-20))); }catch(e){} };
+function misGuarda(d, i){ if(!d || !d.ok || !d.tok) return; const id = d.id || (d.ids || [])[0]; if(!id) return; const L = misLee().filter(x => !(x.c === PROS[i].c && x.id === id)); L.push({c: PROS[i].c, id: String(id), tok: String(d.tok), t: Date.now()}); misPone(L); }
+async function misPinta(){ const el = document.getElementById('misLD'); if(!el) return; const L = misLee(); if(!L.length){ el.innerHTML = ''; return; }
+  const hoy = today(), semana = Date.now() - 7 * 864e5, quedan = [], filas = [];
+  for(const x of L){ const i = PROS.findIndex(p => p.c === x.c); if(i < 0) continue; let r = null;
+    try{ r = await (await fetch(API, {method:'POST', body:JSON.stringify({a:'ldEstado', c:x.c, id:x.id, tok:x.tok})})).json(); }catch(e){ quedan.push(x); continue; }   /* sin conexión: queda para la próxima */
+    if(!r || !r.ok){ if(Date.now() - (x.t || 0) < 30 * 864e5) quedan.push(x); continue; }
+    if(r.estado === 'confirmado' && r.dia && r.dia >= hoy){ quedan.push(x); filas.push(`<p class="misI ok">Tenés un turno confirmado con ${esc(PROS[i].name)} para el ${esc(longDate(r.dia))}${r.hora ? ' a las ' + esc(r.hora) : ''}.</p>`); }
+    else if(r.estado === 'rechazado'){ if((+r.cambio || x.t || 0) >= semana){ quedan.push(x); filas.push(`<p class="misI no">Tu turno con ${esc(PROS[i].name)} no se pudo dar.</p><button class="btn o" data-ld="pro" data-v="${i}">Pedir otro turno</button>`); } }
+    else if(r.estado === 'pendiente') quedan.push(x); }
+  misPone(quedan); if(CUR !== null || !document.getElementById('misLD')) return;
+  document.getElementById('misLD').innerHTML = filas.length ? '<section class="sheet misLD">' + filas.join('') + '</section>' : ''; }
 const brand = small => `<div class="brand${small?' sm':''}"><img src="logo.png" alt="LD Odontología" width="609" height="359"></div>`;
 // logo animado: de un punto se forma la línea; la L y la D salen de atrás de la línea (cada una hacia su lado);
 // se abre la franja del medio y ODONTOLOGIA aparece con un fundido. Va y viene. Las letras enteras están en L.png y D.png.
@@ -1094,8 +1111,8 @@ const face = (p, cls) => p.photo ? `<img class="pho ${cls||''}" src="${p.photo}"
 function renderSite(){ const el = $('#site');
   if(CUR===null){ loadCov(); el.innerHTML = `<div class="cover">${LOGO}
     <div><p class="kick">Odontología integral</p><p class="lead ctr">Niños, adolescentes y adultos.</p></div>
-    <div><h2 class="cq">Con quién querés tu turno</h2><div class="duo">${PROS.map((p,i) => `<section class="sheet pro2"><div class="hd">${face(p)}<h3>${p.name}</h3></div><ul class="sp">${p.tags.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn w" data-ld="pro" data-v="${i}">Pedir turno</button></section>`).join('')}</div></div>
-    <p class="addr">${esc(DEFAULT.place)}</p></div>`; return; }
+    <div><h2 class="cq">Con quién querés tu turno</h2><div class="duo">${PROS.map((p,i) => `<section class="sheet pro2"><div class="hd">${face(p)}<h3>${p.name}</h3></div><ul class="sp">${p.tags.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn w" data-ld="pro" data-v="${i}">Pedir turno</button></section>`).join('')}</div></div><div id="misLD"></div>
+    <p class="addr">${esc(DEFAULT.place)}</p></div>`; misPinta(); return; }
   if(!S){ el.innerHTML = brand(true) + '<p class="lead ctr">Cargando…</p>'; return; }
   renderSite0(); el.insertAdjacentHTML('afterbegin', brand(true) + `<button class="btn o sm back" data-ld="unpro">← Elegir otra profesional</button>`);
 }
