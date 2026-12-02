@@ -352,7 +352,7 @@ body.pnl.tLogin #insL{display:none!important}   /* Instalar la app va en Más, t
 body.contOn{padding-top:var(--contH,48px)}
 body.contOn .pnlTop{top:var(--contH,48px)!important}
 </style>
-</head>
+<style>/*LDFIX v1*/body.pnl #panel .btn.del.delb,.btn.del.delb{background:transparent;border:1.5px solid var(--prj);color:var(--prj);text-decoration:none;justify-content:center;padding:0 16px;width:100%;margin-top:10px}</style></head>
 <body>
 <div class="wrap">
   <div id="site"></div>
@@ -702,7 +702,7 @@ function renderPanel0(){ if(A.ok) setTimeout(novShow, 0);
   const c = S.cfg, el = $('#panel');
   if(!A.ok){ el.innerHTML = `<div class="ptop"><h1>Acceso ${esc(c.short)}</h1></div><section class="sheet"><div class="form" style="border:0"><label for="pin" style="margin-top:0">Tu clave</label><input id="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn w gap" data-a="pin">Entrar</button>${DEMO?'<p class="mut gap">En esta muestra la clave es 1234.</p>':''}</div></section>`; return; }
   if(!A.date) A.date = today();
-  const V = {plus:viewPlus, ficha:viewFicha, fnew:viewFichaNew, home:viewHome, day:viewDay, turno:viewTurno, cancel:viewCancel, new:viewNew, pick:viewPick, confirm:viewConfirm, msg:viewMsg, set:viewSet};
+  const V = {plus:viewPlus, ficha:viewFicha, fnew:viewFichaNew, home:viewHome, day:viewDay, turno:viewTurno, cancel:viewCancel, new:viewNew, pick:viewPick, confirm:viewConfirm, msg:viewMsg, set:viewSet, mov:viewMov, movok:viewMovOk};
   if(['ho','co','ma','mo','sv','se'].includes(A.scr)) el.innerHTML = back('set','Volver a Ajustes') + '<div style="height:14px"></div>' + ({ho:viewHoras, co:viewCobros, ma:viewMas, mo:viewModo, sv:viewServ, se:viewSena})[A.scr]();
   else el.innerHTML = (V[A.scr]||viewHome)();
   rwDom(el);
@@ -726,10 +726,10 @@ function viewDay(){ if(!weekDays(A.wk||0).includes(A.date)) A.wk = Math.floor(Ma
     h += `<div class="form"><button class="btn o w" data-a="blockday">No atiendo este día</button></div>`; }
   return h + `</section>`; }
 function viewTurno(){ const tu = S.turnos.find(x => x.id===A.tid); if(!tu){ A.scr = 'home'; return viewHome(); } const fn = esc(tu.name.split(' ')[0]);
-  return back(A.from==='day'?'day':'home') + `<div class="ptop" style="padding-top:12px"><h1>${esc(tu.name)}</h1></div><section class="sheet"><div class="form" style="border:0"><p class="big">${esc(cap(longDate(A.tdate)))}, ${tu.time} a ${endOf(tu)}</p><p class="mut">${tagOf(tu)}</p><label for="tD">Cuánto dura este turno</label><div class="durrow"><select id="tD">${durOpts(durOf(tu))}</select><button class="btn o" data-a="tdur" data-id="${tu.id}">Guardar</button></div><p class="hint" id="durW" data-d="${A.tdate}" data-t="${tu.time}" style="margin:6px 0 0">${overTxt(A.tdate, tu.time, durOf(tu))}</p></div><div class="acts" style="background:none;box-shadow:none">`
-    + (tu.status==='sena' ? `<p class="note" style="margin:0"><b>Pendiente de seña: ${money(tu.sena)}</b>Cuando te llegue el comprobante, confirmalo. Si no llega, liberá el horario.</p><button class="btn" data-a="conf" data-id="${tu.id}">Llegó la seña: confirmarle por WhatsApp</button><button class="btn del" data-a="senalib" data-id="${tu.id}">No llegó la seña: liberar el horario</button>`
-      : tu.status==='consulta' ? `<a class="btn" href="tel:+${waNum(tu.phone)}">Llamar a ${fn}</a><button class="btn o" data-a="conf" data-id="${tu.id}">Lo tomo: confirmarle por WhatsApp</button><button class="btn del" data-a="rej" data-id="${tu.id}">No puedo tomarlo: avisarle</button>`
-      : `${tu.status==='pedido'?`<button class="btn" data-a="conf" data-id="${tu.id}">Confirmarle por WhatsApp</button>`:''}<button class="btn o" data-a="rem" data-id="${tu.id}">Recordarle por WhatsApp</button>${calBtn(tu, A.tdate)}${tu.weekly?`<button class="btn del" data-a="cask" data-v="skip">Cancelar solo este día</button><button class="btn del" data-a="del" data-id="${tu.id}">Terminar el turno fijo</button>`:`<button class="btn del" data-a="cask" data-v="del">Cancelar el turno</button>`}`) + `</div></section>` + (EST ? '' : fichaBtn(tu)); }
+  return back(A.from==='day'?'day':'home') + `<div class="ptop" style="padding-top:12px"><h1>${esc(tu.name)}</h1></div><section class="sheet"><div class="form" style="border:0"><p class="big">${esc(cap(longDate(A.tdate)))}, ${tu.time} a ${endOf(tu)}</p><p class="mut">${tagOf(tu)}</p><label for="tD">Cuánto dura este turno</label><div class="durrow"><select id="tD">${durOpts(durOf(tu))}</select><button class="btn o" data-a="tdur" data-id="${tu.id}">Guardar</button></div><p class="hint" id="durW" data-d="${A.tdate}" data-t="${tu.time}" style="margin:6px 0 0">${overTxt(A.tdate, tu.time, durOf(tu))}</p><button class="btn o w" style="margin-top:16px" data-a="tmov" data-id="${tu.id}">Editar día u hora</button></div><div class="acts" style="background:none;box-shadow:none">`
+    + (tu.status==='sena' ? `<p class="note" style="margin:0"><b>Pendiente de seña: ${money(tu.sena)}</b>Cuando te llegue el comprobante, confirmalo. Si no llega, liberá el horario.</p><button class="btn" data-a="conf" data-id="${tu.id}">Llegó la seña: confirmarle por WhatsApp</button><button class="btn del delb" data-a="senalib" data-id="${tu.id}">No llegó la seña: liberar el horario</button>`
+      : tu.status==='consulta' ? `<a class="btn" href="tel:+${waNum(tu.phone)}">Llamar a ${fn}</a><button class="btn o" data-a="conf" data-id="${tu.id}">Lo tomo: confirmarle por WhatsApp</button><button class="btn del delb" data-a="rej" data-id="${tu.id}">No puedo tomarlo: avisarle</button>`
+      : `${tu.status==='pedido'?`<button class="btn" data-a="conf" data-id="${tu.id}">Confirmarle por WhatsApp</button>`:''}<button class="btn o" data-a="rem" data-id="${tu.id}">Recordarle por WhatsApp</button>${calBtn(tu, A.tdate)}${tu.weekly?`<button class="btn del delb" data-a="cask" data-v="skip">Cancelar solo este día</button><button class="btn del delb" data-a="del" data-id="${tu.id}">Terminar el turno fijo</button>`:`<button class="btn del delb" data-a="cask" data-v="del">Cancelar el turno</button>`}`) + `</div></section>` + (EST ? '' : fichaBtn(tu)); }
 function viewCancel(){ const tu = S.turnos.find(x => x.id===A.tid); if(!tu){ A.scr = 'home'; return viewHome(); }
   return back('turno') + `<div class="ptop" style="padding-top:12px"><h1>Cancelar el turno</h1></div><section class="sheet"><div class="form" style="border:0"><p class="big">${esc(tu.name)}</p><p class="big" style="margin-top:6px">${esc(cap(longDate(A.tdate)))}, ${tu.time}</p></div></section>
     <h2 class="sec">Quién lo cancela</h2>
@@ -797,7 +797,7 @@ function viewMas(){ const c = S.cfg;
     ${EST?'':`<label for="mT">Título</label><input id="mT" type="text" maxlength="12" value="${esc(c.title||'')}" placeholder="Ej.: Dra. / Lic.">`}<p class="mut" style="margin-top:6px">Tu nombre en tu Link de turnos: <b>${esc(c.name)}</b>. Para cambiarlo, escribinos.</p><label for="mR">Qué hacés</label><input id="mR" type="text" value="${esc(c.role)}">
     ${EST?'':`<label for="mL">Tu matrícula</label><input id="mL" type="text" value="${esc(c.lic)}" placeholder="Ej.: M.P. 1234">`}
     <label for="mW">Tu WhatsApp (ahí te llegan los pedidos de turno)</label><input id="mW" type="tel" value="${esc(waShow(c.wa))}" placeholder="Ej.: 341 555 1234"><p class="mut" style="margin-top:6px">Con la característica, sin 0 ni 15. Podés copiarlo como figura en WhatsApp: la app lo acomoda sola.</p>
-    <label for="mD">Cómo te presentás (lo primero que se lee)</label><textarea id="mD" rows="2">${esc(c.lead)}</textarea><label for="mG">${RW.tags}</label><input id="mG" type="text" value="${esc((c.tags||[]).join(', '))}" placeholder="${RW.tagej}"><label for="mP">Dónde atendés</label><textarea id="mP" rows="2">${esc(c.place)}</textarea>${LKF(c)}<label for="mC">Aviso de cancelación</label><textarea id="mC" rows="2">${esc(c.cancel)}</textarea>
+    <label for="mD">Cómo te presentás (lo primero que se lee)</label><textarea id="mD" rows="2">${esc(c.lead)}</textarea><label for="mG">${RW.tags}</label><input id="mG" type="text" value="${esc((c.tags||[]).join(', '))}" placeholder="${RW.tagej}"><label for="mP">Dónde atendés</label><textarea id="mP" rows="2">${esc(c.place)}</textarea>${LKF(c)}<label for="mC">Lo que va al final de tu mensaje</label><textarea id="mC" rows="4">${esc(cancelTxt(c))}</textarea><p class="hint" style="margin:6px 0 0">Se agrega al final de los mensajes de confirmación. Podés cambiarlo.</p>
     <button class="btn w gap" data-a="msave">Guardar</button></div></section>`; }
 /* LINKS v1: campos Instagram y Dirección (también los usa LD) */
 const LKF = c => `<label for="mI">Tu Instagram</label><input id="mI" type="text" autocomplete="off" autocapitalize="none" value="${esc(c.ig ? '@'+igUser(c.ig) : '')}" placeholder="Ej.: @tunombre"><label for="mA">Dirección (se abre en Google Maps)</label><input id="mA" type="text" value="${esc(c.addr||'')}" placeholder="Ej.: San Martín 450, Rosario"><p class="mut" style="margin-top:6px">Si los dejás vacíos, no aparecen en tu Link de turnos.</p>`;
@@ -833,6 +833,33 @@ function icsText(t, date){ const m = mins(t.time), f = mm => date.replace(/-/g,'
 function calBtn(tu, date){ if(isIOS) return ''; // iPhone: Safari no abre el Calendario desde un archivo armado en tu Link de turnos (probado 13/11); necesita un .ics servido por un servidor
   if(isAndroid) return `<button class="btn o" data-a="ics" data-id="${tu.id}">Guardarlo en mi calendario</button>`;
   return `<a class="btn o" target="_blank" rel="noopener" href="${esc(calLink(tu, date))}">Guardarlo en Google Calendar</a>`; }
+/*LDFIX v1*/
+const FIN_DEF = 'Si no podés venir, avisame con 24 hs de anticipación.', FIN_PRO = c => /Daniela Weiss/.test(c.name||'') ? 'Si no podés venir, avisame con 24 hs de anticipación. Si no venís y no avisaste, se cobra la consulta particular.' : '';
+function cancelTxt(c){ const s = String(c.cancel||'').trim().replace(/\s+/g,' ');
+  if(!c.fin1 && FIN_PRO(c)) return FIN_PRO(c);
+  if(!s) return c.fin1 ? '' : FIN_DEF;
+  const completa = /^[A-ZÁÉÍÓÚÑ]/.test(s) && /[.!?]$/.test(s) && s.split(' ').length >= 5 && !/^aviso de cancelaci/i.test(s);
+  if(completa) return s;
+  const m = s.match(/(\d+)\s*(h|hs|hrs|horas?)\b/i); return m ? `Si no podés venir, avisame con ${m[1]} hs de anticipación.` : 'Si no podés venir, avisame con anticipación.'; }
+/* control: cada renglón (menos la firma, que lleva ' – ') son frases completas: empiezan con mayúscula, terminan en . ! ? y tienen 3 palabras o más */
+window.frasesOk = (txt, firma) => String(txt).split('\n').filter(l => l.trim() && !(firma ? l.includes(firma) : / – /.test(l))).every(l =>
+  /[.!?]$/.test(l.trim()) && (l.trim().match(/[^.!?]+[.!?]+/g)||[]).every(f => { const w = f.trim().replace(/^(Hola|Gracias)\s/,'$1 '); return /^[A-ZÁÉÍÓÚÑ0-9$]/.test(w) && w.split(/\s+/).length >= (/^(Hola|Gracias)/.test(w) ? 2 : 3); }));
+window.cancelTxt = cancelTxt;
+function viewMov(){ const tu = S.turnos.find(x => x.id===A.tid); if(!tu || !A.mv){ A.scr = 'home'; return viewHome(); }
+  const m = A.mv, fn = esc(tu.name.split(' ')[0]), du = durOf(tu), td = today();
+  const hs = m.date ? dayTimes(m.date).filter(h => (h===tu.time && m.date===A.tdate) || (!occ(m.date, h, du, S, tu.id) && !isBlocked(m.date, h))) : [];
+  if(m.time && !hs.includes(m.time)) hs.push(m.time), hs.sort();
+  return back('turno') + `<div class="ptop" style="padding-top:12px"><h1>Editar día u hora</h1></div><section class="sheet"><div class="form" style="border:0">
+    <p class="big">${esc(tu.name)}</p><p class="mut">Ahora: ${esc(cap(longDate(A.tdate)))}, ${tu.time}</p>
+    <label for="mvD">Día nuevo</label><input id="mvD" type="date" min="${td}" value="${m.date||''}">
+    <label for="mvT">Hora nueva</label>${hs.length ? `<select id="mvT">${hs.map(h => `<option ${h===m.time?'selected':''}>${h}</option>`).join('')}</select>` : `<p class="hint">Ese día no tenés horarios libres. Elegí otro día.</p>`}
+    ${tu.weekly ? '<p class="hint">Es un turno fijo: cambia solo este día. Los demás quedan igual.</p>' : ''}
+    <button class="btn w gap" data-a="mvsave" data-id="${tu.id}" ${hs.length?'':'disabled'}>Guardar</button></div></section>`; }
+function viewMovOk(){ const k = A.mvok, tu = k && S.turnos.find(x => x.id===k.id); if(!tu){ A.scr = 'home'; return viewHome(); } const fn = esc(tu.name.split(' ')[0]);
+  return `<div class="ptop" style="padding-top:12px"><h1>Turno cambiado</h1></div><section class="sheet"><div class="form" style="border:0"><p class="big">${esc(tu.name)}</p><p class="big" style="margin-top:6px">${esc(cap(longDate(k.nd)))}, ${k.nt}</p><p class="mut">Antes: ${esc(cap(longDate(k.od)))}, ${k.ot}</p>
+    <h2 class="sec" style="margin:22px 0 10px">Querés avisarle a ${fn}?</h2><button class="btn o w" data-a="mvav">Avisarle al paciente</button><button class="btn o w gap" data-a="mvno">No, ya le avisé</button></div></section>`; }
+document.addEventListener('change', e => { if(e.target && e.target.id==='mvD' && A.mv){ A.mv.date = e.target.value; A.mv.time = ''; renderPanel(); } if(e.target && e.target.id==='mvT' && A.mv) A.mv.time = e.target.value; });
+/*LDFIX fin*/
 function showMsg(t, title, text){ text = rwT(text); const full = text + '\n' + S.cfg.name + ' – LD Odontología'; A.msg = {title, text:full, queued:!!t.phone}; if(t.phone) queueAviso(t, title, full); }
 function when(date){ const td = today(); return date===td ? 'de hoy' : date===iso(addDays(new Date(),1)) ? 'de mañana' : 'del '+shortDate(date); }
 
@@ -880,6 +907,20 @@ document.addEventListener('click', e => {
   if(a==='pday'){ A.date = v; renderPanel(); }
   if(a==='pwkd'){ A.wk = Math.max(-26, Math.min(52, (A.wk||0) + Number(v))); A.date = weekDays(A.wk)[0]; renderPanel(); }
   if(a==='pwkw'){ A.w.wk = Math.max(0, Math.min(26, (A.w.wk||0) + Number(v))); A.w.date = ''; renderPanel(); }
+  if(a==='tmov'){ const t = S.turnos.find(x => x.id===b.dataset.id); if(!t) return; A.mv = {date:A.tdate, time:t.time}; A.scr = 'mov'; renderPanel(); scrollTo(0,0); return; }
+  if(a==='mvsave'){ const t = S.turnos.find(x => x.id===b.dataset.id); if(!t || !A.mv) return; const nd = A.mv.date, nt = ($('#mvT')||{}).value || A.mv.time, od = A.tdate, ot = t.time;
+    if(!nd || !nt){ toast('Elegí el día y la hora.'); return; } if(nd===od && nt===ot){ toast('Es el mismo día y la misma hora.'); return; }
+    const o = occ(nd, nt, durOf(t), S, t.id); if(o){ toast('Se pisa con el turno de las '+o.time+'. Elegí otro horario.'); return; }
+    if(typeof anulRem==='function') anulRem(t, od);
+    let tn = t; if(t.weekly){ (t.skip = t.skip||[]).push(od); tn = JSON.parse(JSON.stringify(t)); tn.id = uid(); tn.date = nd; tn.time = nt; tn.skip = []; tn.weekly = false; S.turnos.push(tn); }
+    else { t.date = nd; t.time = nt; }
+    save(); renderSite(); if(typeof planRem==='function') planRem(tn, nd); A.tid = tn.id; A.tdate = nd; A.mv = null; const fn = t.name.split(' ')[0];
+    if(t.phone){ A.mvok = {id:tn.id, od, ot, nd, nt}; A.scr = 'movok'; }
+    else { A.scr = 'turno'; toast('Turno cambiado.'); }
+    renderPanel(); scrollTo(0,0); return; }
+  if(a==='mvav'){ const k = A.mvok, t = k && S.turnos.find(x => x.id===k.id); if(!t) return; const fn = t.name.split(' ')[0]; A.mvok = null;
+    showMsg(t, 'Aviso de cambio para '+fn, `Hola ${fn}! Te cambié el turno: ahora es ${when(k.nd)} a las ${k.nt}. Antes era ${when(k.od)} a las ${k.ot}. ${cancelTxt(c)}`.trim()); A.scr = 'msg'; renderPanel(); scrollTo(0,0); return; }
+  if(a==='mvno'){ A.mvok = null; A.scr = 'home'; renderPanel(); scrollTo(0,0); toast('Turno cambiado.'); return; }
   if(a==='tdur'){ const t = S.turnos.find(x => x.id===b.dataset.id); if(!t) return; const d = Number($('#tD').value) || c.dur, o = occ(A.tdate, t.time, d, S, t.id); if(o){ toast('Con esa duración se pisa con el turno de las '+o.time+'. Elegí una más corta.'); return; } t.dur = d; save(); renderPanel(); renderSite(); toast('Duración guardada.'); }
   if(a==='tsee'){ A.tid = b.dataset.id; A.tdate = v; A.from = A.scr; A.scr = 'turno'; renderPanel(); scrollTo(0,0); }
   if(a==='wnew'){ const p = (v||'').split('|'); A.w = {name:'', phone:'', cov:'Particular', date:p[0]||'', time:p[1]||'', fromDay:!!p[1]}; A.scr = 'new'; renderPanel(); scrollTo(0,0); }
@@ -893,13 +934,13 @@ document.addEventListener('click', e => {
     const t = {id:w.req || uid(), date:w.date, time:w.time, name:w.name, phone:w.phone, mode:c.modes[0], cov:w.cov, kind:'paciente', status:'confirmado', weekly:$('#nW').checked, skip:[], dur:wd, age:w.age||0, motivo:w.motivo||'', pain:w.pain||''}; S.turnos.push(t);
     if(w.serv) Object.assign(t, {serv:w.serv, price:w.price||0});
     if(w.req) S.reqs = S.reqs.filter(x => x.id!==w.req); save(); renderSite(); A.w = null; planRem(t, t.date);
-    if(t.phone){ const fee = c.fees.show && t.cov==='Particular' && c.fees.part ? ` La ${RW.ses} es de ${money(c.fees.part)}.` : ''; showMsg(t, 'Turno guardado', `Hola ${t.name.split(' ')[0]}! Te confirmo el turno ${when(t.date)} a las ${t.time}${modeTxt(t)}.${fee} ${c.cancel}`.trim()); A.scr = 'msg'; }
+    if(t.phone){ const fee = c.fees.show && t.cov==='Particular' && c.fees.part ? ` La ${RW.ses} es de ${money(c.fees.part)}.` : ''; showMsg(t, 'Turno guardado', `Hola ${t.name.split(' ')[0]}! Te confirmo el turno ${when(t.date)} a las ${t.time}${modeTxt(t)}.${fee} ${cancelTxt(c)}`.trim()); A.scr = 'msg'; }
     else { A.scr = 'home'; toast('Turno guardado.'); }
     renderPanel(); scrollTo(0,0); }
   if(a==='reqrej'){ const r = S.reqs.find(x => x.id===b.dataset.id); if(r){ showMsg(r, 'Aviso para '+r.name.split(' ')[0], `Hola ${r.name.split(' ')[0]}! Gracias por escribirme. En este momento no puedo tomar tu consulta. Espero que encuentres pronto un espacio.`); S.reqs = S.reqs.filter(x => x.id!==r.id); save(); A.scr = 'msg'; renderPanel(); scrollTo(0,0); } }
   if(a==='conf' || a==='rem' || a==='rej'){ const t = S.turnos.find(x => x.id===b.dataset.id); if(!t) return; const d = A.tdate, fn = t.name.split(' ')[0], o = c.os.find(x => x.n===t.cov);
     const fee = !c.fees.show ? '' : t.cov==='Particular' ? (c.fees.part ? ` La ${RW.ses} es de ${money(c.fees.part)}.` : '') : (o && o.cop && o.plus>0 ? ` Con ${o.n} el copago es de ${money(o.plus)} por ${RW.ses}.` : '');
-    if(a==='conf'){ const sn = t.status==='sena' ? ' Recibí la seña, gracias.' : ''; t.status = 'confirmado'; save(); planRem(t, d); showMsg(t, 'Mensaje de confirmación', `Hola ${fn}! Te confirmo el turno ${when(d)} a las ${t.time}${modeTxt(t)}.${sn}${fee} ${c.cancel}`.trim()); }
+    if(a==='conf'){ const sn = t.status==='sena' ? ' Recibí la seña, gracias.' : ''; t.status = 'confirmado'; save(); planRem(t, d); showMsg(t, 'Mensaje de confirmación', `Hola ${fn}! Te confirmo el turno ${when(d)} a las ${t.time}${modeTxt(t)}.${sn}${fee} ${cancelTxt(c)}`.trim()); }
     if(a==='rem') showMsg(t, 'Recordatorio', `Hola ${fn}! Te recuerdo tu turno ${when(d)} a las ${t.time}${modeTxt(t)}. Te espero.`);
     if(a==='rej'){ showMsg(t, 'Aviso para ' + fn, `Hola ${fn}! Gracias por escribirme. En este momento no puedo tomar tu consulta. Espero que encuentres pronto un espacio.`); S.turnos = S.turnos.filter(x => x.id!==t.id); save(); renderSite(); }
     A.scr = 'msg'; renderPanel(); scrollTo(0,0); }
@@ -924,7 +965,7 @@ document.addEventListener('click', e => {
   if(a==='hsave'){ let bad = 0; const nd = {}; document.querySelectorAll('.hOn').forEach(i => { const d = i.dataset.d, f = document.querySelector('.hF[data-d="'+d+'"]').value, t = document.querySelector('.hT[data-d="'+d+'"]').value; const q = cl => document.querySelector('.'+cl+'[data-d="'+d+'"]'), o2 = i.checked && q('hOn2').checked, f2 = q('hF2').value, t2 = q('hT2').value; if(i.checked && mins(t)<=mins(f)) bad = 1; if(o2 && (mins(t2)<=mins(f2) || mins(f2)<mins(t))) bad = bad || 2; nd[d] = {on:i.checked, from:f, to:t, on2:o2, from2:f2, to2:t2}; });
     if(bad){ toast(bad===2 ? 'Revisá la tarde: tiene que empezar después de que termina la mañana y cerrar después de abrir.' : 'Revisá: la hora de cierre tiene que ser después de la de inicio.'); return; } Object.assign(c.days, nd); c.step = Number($('#hS').value); c.dur = Number($('#hD').value); save(); renderPanel(); renderSite(); toast('Horarios guardados.'); }
   if(a==='mosave'){ const ms = [...document.querySelectorAll('.mM:checked')].map(i => i.value); if(!ms.length){ toast('Marcá al menos una forma de atender.'); return; } const s = document.querySelector('.moS:checked'); c.selfPick = !!s && s.value==='1'; c.call = !c.selfPick && !!($('#moC') && $('#moC').checked); c.modes = ms; c.q2 = $('#moQ').value.trim().replace(/^¿/,''); A.mo = null; save(); renderPanel(); renderSite(); toast('Guardado.'); }
-  if(a==='msave'){ const own = $('#mO').checked, my = $('#mW').value.trim(); if(own && waNum(my).length<12){ toast('Escribí tu número de WhatsApp con la característica.'); return; } if(!lkRead(c)) return; c.title = ($('#mTi') ? $('#mTi').value.trim() : c.title||''); c.lic = $('#mL').value.trim(); c.role = $('#mR').value.trim() || c.role; c.ownWa = own; c.myWa = my; c.wa = own ? my : DEFAULT.wa; c.tags = [...document.querySelectorAll('#mT .tgi')].map(x => x.textContent.trim()).filter(Boolean); c.place = $('#mP').value.trim(); c.cancel = $('#mC').value.trim(); save(); syncPros(); renderPanel(); renderSite(); toast('Guardado.'); }
+  if(a==='msave'){ const own = $('#mO').checked, my = $('#mW').value.trim(); if(own && waNum(my).length<12){ toast('Escribí tu número de WhatsApp con la característica.'); return; } if(!lkRead(c)) return; c.title = ($('#mTi') ? $('#mTi').value.trim() : c.title||''); c.lic = $('#mL').value.trim(); c.role = $('#mR').value.trim() || c.role; c.ownWa = own; c.myWa = my; c.wa = own ? my : DEFAULT.wa; c.tags = [...document.querySelectorAll('#mT .tgi')].map(x => x.textContent.trim()).filter(Boolean); c.place = $('#mP').value.trim(); c.cancel = $('#mC').value.trim(); c.fin1 = true; save(); syncPros(); renderPanel(); renderSite(); toast('Guardado.'); }
   if(a==='osadd'){ readCobros(); const n = $('#oNew').value.trim(); if(!n){ toast('Escribí el nombre de la obra social.'); return; } c.os.push({n, on:true, cop:false, plus:0}); save(); renderPanel(); renderSite(); }
   if(a==='osdel'){ readCobros(); c.os.splice(Number(v),1); save(); renderPanel(); renderSite(); }
   if(a==='csave'){ readCobros(); const sc = c.os.find(o => o.on && o.cop && !o.plus); if(sc){ toast('Poné el monto del copago de '+sc.n+'.'); return; } save(); renderPanel(); renderSite(); toast('Honorarios guardados.'); }
@@ -1136,7 +1177,7 @@ function viewMas(){ const c = S.cfg;
     <label for="mL">Tu matrícula</label><input id="mL" type="text" value="${esc(c.lic)}" placeholder="Ej.: M.P. 1234">
     <label>Tus especialidades</label><div id="mT">${(c.tags||[]).map(tagRow).join('')}</div>
     <div class="two" style="grid-template-columns:1fr auto;margin-top:8px"><input id="tNew" type="text" aria-label="Especialidad nueva" placeholder="Ej.: Implantes"><button class="btn o" data-ld="tagadd">Agregar</button></div>
-    <label for="mP">Dónde atendés</label><textarea id="mP" rows="2">${esc(c.place)}</textarea>${LKF(c)}<label for="mC">Aviso de cancelación</label><textarea id="mC" rows="2">${esc(c.cancel)}</textarea>
+    <label for="mP">Dónde atendés</label><textarea id="mP" rows="2">${esc(c.place)}</textarea>${LKF(c)}<label for="mC">Lo que va al final de tu mensaje</label><textarea id="mC" rows="4">${esc(cancelTxt(c))}</textarea><p class="hint" style="margin:6px 0 0">Se agrega al final de los mensajes de confirmación. Podés cambiarlo.</p>
     <label class="chk" style="margin-top:22px;font-weight:700"><input type="checkbox" id="mO" ${c.ownWa?'checked':''}> Quiero responder con mi WhatsApp</label>
     <p class="mut gap">Si lo activás, el aviso de cada pedido te llega a tu número y los mensajes a tus pacientes los mandás vos, desde tu celular. Si no, todo sale desde el celular del consultorio.</p>
     <div id="mOW" ${c.ownWa?'':'hidden'}><label for="mW">Tu número de WhatsApp</label><input id="mW" type="tel" value="${esc(c.myWa||'')}" placeholder="Ej.: 370 400 1234"></div>
