@@ -1643,8 +1643,12 @@ async function opciones(dest){ const d = hoja('navD', '<h2>Decorá tu página</h
     <button type="button" class="btn o w gap" data-nav="x">Ahora no</button>`; }
 function primeroPlan(k){ try{ sessionStorage.setItem('nav_volver', k); }catch(e){}
   hoja('navP', `<div class="ic">${HOLLY('navHo2')}</div><h2>Primero activá tu plan</h2><p class="sb">Estás en tu prueba gratis. La decoración se suma a tu plan, así que primero tenés que activarlo.</p><p class="sb">Cuando termines de pagar, volvés directo acá para elegir la decoración.</p><button type="button" class="btn w" data-nav="plan">Activar mi plan</button><button type="button" class="btn o w gap" data-nav="x">Ahora no</button>`); }
+/* plan activo: pagó (pagado_hasta hoy o después), aunque siga en prueba; en pausa nunca */
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+function planActivo(b){ if(!b || b.estado==='pausa') return false; if(b.pagado_hasta && String(b.pagado_hasta).slice(0,10) >= hoyISO()) return true;
+  return !(b.estado==='prueba' || b.estado==='prueba_vence'); }
 async function comprar(k){ const b = bill();
-  if(!b || b.estado==='prueba' || b.estado==='prueba_vence' || b.estado==='pausa'){ primeroPlan(k); return; }
+  if(!planActivo(b)){ primeroPlan(k); return; }
   const btn = document.querySelector(`[data-nav="buy"][data-k="${k}"]`); if(btn){ btn.disabled = true; btn.textContent = 'Abriendo el pago…'; }
   let j = null; try{ j = await srv({a:'decoLink', k, back:location.href.split('#')[0] + '#panel'}); }catch(e){}
   if(j && j.ok && j.url){ location.href = j.url; return; }
@@ -1652,7 +1656,7 @@ async function comprar(k){ const b = bill();
 function irAlPlan(){ cerrar(); const l = el('cobL'); if(l){ l.click(); return; } if(SIM && SIM.plan) SIM.plan(); }
 /* después de pagar el plan vuelve a la decoración */
 function volver(){ let k = null; try{ k = sessionStorage.getItem('nav_volver'); }catch(e){} const b = bill();
-  if(k && b && b.estado && !/^prueba|pausa/.test(b.estado)){ try{ sessionStorage.removeItem('nav_volver'); }catch(e){} opciones(k); } }
+  if(k && planActivo(b)){ try{ sessionStorage.removeItem('nav_volver'); }catch(e){} opciones(k); } }
 
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-nav]'); if(!t) return; const a = t.dataset.nav;
   if(a==='ver') opciones(); else if(a==='buy') comprar(t.dataset.k); else if(a==='plan') irAlPlan(); else if(a==='x') cerrar(); });
