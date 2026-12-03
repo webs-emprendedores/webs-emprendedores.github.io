@@ -352,7 +352,90 @@ body.pnl.tLogin #insL{display:none!important}   /* Instalar la app va en Más, t
 body.contOn{padding-top:var(--contH,48px)}
 body.contOn .pnlTop{top:var(--contH,48px)!important}
 </style>
-<style>/*LDFIX v1*/body.pnl #panel .btn.del.delb,.btn.del.delb{background:transparent;border:1.5px solid var(--prj);color:var(--prj);text-decoration:none;justify-content:center;padding:0 16px;width:100%;margin-top:10px}</style></head>
+<style>/*LDFIX v1*/body.pnl #panel .btn.del.delb,.btn.del.delb{background:transparent;border:1.5px solid var(--prj);color:var(--prj);text-decoration:none;justify-content:center;padding:0 16px;width:100%;margin-top:10px}</style><style>/*NAV v1*/
+/* Decoración festiva (Navidad v2, piezas sueltas de Dardo 02/12 23:58). Solo en la portada (elegir profesional) y en la pantalla de la profesional elegida. */
+:root{--navV:#2F5A43;--navV2:#4E7A5C;--navR:#B5372E;--navO:#C79A2C}
+.navG{display:block;width:calc(100% + 40px);margin:0 -20px;height:auto;pointer-events:none}
+html.navOn .cover{position:relative}
+.navCh{display:flex;justify-content:center;margin:10px 0 0}
+.navCh span{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#F7EEE9;color:var(--navR);font:500 13px/1.2 Jost,"Source Sans 3",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.navCh svg{flex:none}
+html.navOn .pro2{position:relative;overflow:visible}
+.navHo{position:absolute;top:-9px;right:-7px;width:38px;height:30px;pointer-events:none}
+.navHo2{display:inline-block;width:34px;height:27px;vertical-align:middle;margin-left:6px}
+/* Tarjeta del panel */
+.navCard{position:relative;margin:26px 0 6px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.navCard::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--navV) 0 33%,var(--navR) 33% 66%,var(--navO) 66%)}
+.navK{font:500 13px/1.3 Jost,"Source Sans 3",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navR);margin:4px 0 10px;text-align:left}
+.navRow{display:flex;gap:14px;align-items:center}
+.navRow h2{font-size:23px;line-height:1.18;margin:0}
+.navTx{margin:12px 0 14px;color:var(--mut);font-size:17px;line-height:1.4}
+.navCard .btn{min-width:0}
+/* Mini vista de su página */
+.navMini{flex:none;width:122px;height:176px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.navMini .navG{width:100%;margin:0}
+.navMini p{margin:2px 8px 0;font:600 10px/1.15 Literata,Georgia,serif;text-align:center;color:var(--ink)}
+.navMini .mk{font:500 6.5px/1.2 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navR);margin-top:4px}
+.navMini .md{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 7px 0}
+.navMini .mc{background:#fff;border:1px solid var(--line);border-radius:5px;padding:5px 4px;position:relative}
+.navMini .mc i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid var(--ink);font:500 9px/14px Literata,serif;text-align:center;font-style:normal;margin:0 auto 3px}
+.navMini .mc b{display:block;font:700 6.5px/1.1 "Source Sans 3",sans-serif;text-align:center}
+.navMini .mc u{display:block;height:7px;border-radius:2px;background:#1b1b1b;margin-top:4px}
+.navMini .mc .navHo{width:16px;height:13px;top:-5px;right:-4px}
+/* Hojas (opciones y aviso de plan) */
+#navD,#navP{position:fixed;inset:0;z-index:97;background:rgba(20,20,20,.5);display:flex;align-items:flex-end;justify-content:center}
+#navD .cb,#navP .cb{background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;max-width:560px;width:100%;max-height:92svh;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#navD h2,#navP h2{font-size:25px;line-height:1.2;margin:0 0 8px}
+#navD .sb,#navP .sb{color:var(--mut);font-size:17px;line-height:1.45;margin:0 0 14px}
+.navOp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px;position:relative}
+.navOp.dest{border:2px solid var(--navV)}
+.navOp .navK{margin:0 0 6px}
+.navOp h3{font-size:22px;margin:0 0 6px}
+.navOp p{margin:0 0 10px;color:var(--mut);font-size:16px;line-height:1.4}
+.navOp .pr{font:700 28px/1.1 "Source Sans 3",sans-serif;color:var(--ink);margin:0 0 2px}
+.navOp .pr small{font-size:16px;font-weight:400;color:var(--mut)}
+.navOp .ah{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:999px;background:#E6EFE9;color:var(--navV);font-size:15px;font-weight:700}
+.navLs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.navLs li{padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;color:var(--ink)}
+.navX{display:block;width:100%;margin:6px 0 0;min-height:48px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#navP .ic{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#F7EEE9;margin:0 0 12px}
+#navP .cb .btn{margin-top:6px}
+.navLd{color:var(--mut);font-size:16px;padding:10px 0}
+.navOp .pr s{font-size:18px;font-weight:400;color:var(--mut);margin-right:4px}
+.navOp .lz{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:999px;background:#F7EEE9;color:var(--navR);font-size:15px;font-weight:700}
+/* ---- v2: piezas sueltas ---- */
+html.navOn #site{position:relative}
+html.navOn #site>:not(.ndeco){position:relative;z-index:1}
+.ndeco{position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none;--g:150px}
+.ndeco img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ngi,.ngd{top:0;width:var(--g);height:auto}
+.ngi{left:0;transform-origin:0 0;animation:nGi 2.5s ease-in-out infinite alternate}
+.ngd{right:0;transform-origin:100% 0;animation:nGd 2.5s ease-in-out infinite alternate}
+.nes{top:calc(var(--g)*var(--y)/300);width:calc(var(--g)*var(--w)/300);left:calc(var(--g)*var(--x)/300 - var(--g)*var(--w)/600);transform-origin:50% 0;animation:nSw 1.25s ease-in-out infinite alternate}
+.nes.r{left:auto;right:calc(var(--g)*(780 - var(--x))/300 - var(--g)*var(--w)/600)}
+.nde{transform:translateX(-50%)}
+.ncor{display:block;width:min(46%,360px);height:auto;margin:34px auto 6px;pointer-events:none}
+@keyframes nSw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes nGi{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+@keyframes nGd{from{transform:rotate(.5deg)}to{transform:rotate(-.5deg)}}
+@media (prefers-reduced-motion:reduce){.ngi,.ngd,.nes{animation:none}}
+/* mini vista y hojas de compra con la decoración */
+.navMini{background:#EEEDE9}
+.navMini .mgi,.navMini .mgd{position:absolute;top:0;width:46px;height:auto}
+.navMini .mgi{left:0}.navMini .mgd{right:0}
+.navMini .mes{position:absolute;top:12px;width:7px;left:30px}.navMini .mes.r{left:auto;right:30px}
+.navMini p{position:relative;margin:34px 8px 0;font-size:11px}
+.navMini .md{position:relative;margin-top:10px}
+.navMini .mco{display:block;width:70px;margin:10px auto 0}
+#navD .cb,#navP .cb{position:relative;overflow-x:hidden}
+.hgi,.hgd{position:absolute;top:0;width:78px;height:auto;pointer-events:none;opacity:.95}
+.hgi{left:0}.hgd{right:0}
+#navD h2,#navP h2{position:relative;text-align:center;margin-top:30px}
+.hco{display:block;width:150px;height:auto;margin:2px auto 12px}
+#navD .sb,#navP .sb{position:relative;text-align:center}
+#navP .ic{display:none}
+html.navOn,html.navOn body{overflow-x:clip}   /* PROGRAMADOR 03/12: la guirnalda derecha se salía 2 px con su vaivén (scroll de costado en el celular) */</style>
+</head>
 <body>
 <div class="wrap">
   <div id="site"></div>
@@ -1468,5 +1551,116 @@ if(MUES){ new MutationObserver(() => { const m = [...D.querySelectorAll('#panel 
 addEventListener('online', subir); setInterval(subir, 30000); setTimeout(subir, 1500);
 if(pendientes()) setTimeout(() => { if(!SUBE && pendientes()) aviso('Sin conexión: se guarda cuando vuelva.'); }, 2500);
 })();</script>
+<script>/*NAV v1*/ (function(){
+/* Decoración festiva. Precios y compra SIEMPRE desde el servidor (acciones decoPrecios y decoLink).
+   En la vista previa (window.NAV_SIM) el servidor se simula acá; nunca se llama al real. */
+const $ = s => document.querySelector(s), el = id => document.getElementById(id);
+const money = n => '$' + Number(n||0).toLocaleString('es-AR');
+const SIM = window.NAV_SIM || null;
+const FEST = {navidad:{n:'Navidad', d:[11,25], h:[0,1]}};   /* se prende 30 días antes (25/11) y se apaga 7 días después (1/1) */
+function activa(k){ const f = FEST[k]; if(!f) return false; const t = new Date(), y = t.getFullYear();
+  const ini = new Date(t.getMonth() < 6 ? y-1 : y, f.d[0]-1, f.d[1]), fin = new Date(t.getMonth() < 6 ? y : y+1, f.h[0], f.h[1], 23, 59);
+  return t >= ini && t <= fin; }
+async function srv(body){
+  if(SIM) return SIM.api(body);
+  const i = (typeof OWN!=='undefined' && OWN>=0) ? OWN : (typeof CUR!=='undefined' && CUR!=null ? CUR : 0);
+  body.c = PROS[i].c; try{ if(typeof A!=='undefined' && A.pin) body.pin = A.pin; }catch(e){}
+  const r = await fetch(API, {method:'POST', body:JSON.stringify(body)}); return r.json(); }
+function bill(){ if(SIM) return SIM.bill; try{ return (typeof BILL!=='undefined' && BILL) || null; }catch(e){ return null; } }
+let ON = null;   /* decoraciones compradas por el consultorio (viene en pub) */
+async function compradas(){ if(ON) return ON; try{ const j = await srv({a:'decoPub'}); ON = (j && j.ok && j.deco) || []; }catch(e){ ON = []; } return ON; }
+
+/* ---------- dibujos ---------- */
+function garland(w, h){ w = w || 430; h = h || 74; let s = '', n = 0;
+  const pt = t => { const sw = 3, x = t*w, k = (t*sw)%1; return [x, 10 + Math.sin(k*Math.PI)*26]; };
+  for(let i=0;i<=150;i++){ const t = i/150, [x,y] = pt(t), r = (i*37)%11;
+    for(let j=0;j<4;j++){ const a = (j*90 + i*23)%360 * Math.PI/180, L = 7 + ((i+j)%3)*2;
+      s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(a)*L).toFixed(1)}" y2="${(y+Math.sin(a)*L*.8).toFixed(1)}" stroke="${(i+j)%3? 'var(--navV)':'var(--navV2)'}" stroke-width="2.1" stroke-linecap="round"/>`; } }
+  const balls = [[.1666,'var(--navR)'],[.5,'var(--navO)'],[.8333,'var(--navR)'],[.06,'var(--pet)'],[.33,'var(--pet)'],[.66,'var(--navO)'],[.94,'var(--pet)']];
+  balls.forEach(([t,c],i) => { const [x,y] = pt(t), big = i<3, d = big ? 20 : 9, r = big ? 9 : 6.5;
+    s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y+d}" stroke="#8a7a5a" stroke-width="1.2"/><rect x="${x-3}" y="${y+d-3}" width="6" height="4" rx="1" fill="var(--navO)"/><circle cx="${x}" cy="${y+d+r}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y+d+r*.6}" r="${r*.28}" fill="#fff" opacity=".55"/>`; });
+  [0,.3333,.6666,1].forEach(t => { const x = t*w, y = 10;
+    s += `<g transform="translate(${x} ${y})"><path d="M0 0 C-12 -9 -16 5 -3 3 M0 0 C12 -9 16 5 3 3" fill="none" stroke="var(--navR)" stroke-width="3.2" stroke-linecap="round"/><path d="M-2 3 L-7 14 M2 3 L7 14" stroke="var(--navR)" stroke-width="3" stroke-linecap="round"/><circle r="3.2" fill="var(--navR)"/></g>`; });
+  return `<svg class="navG" viewBox="-6 -6 ${w+12} ${h}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`; }
+const HOLLY = cl => `<svg class="${cl}" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 18 C14 6 4 10 2 4 C8 4 8 0 12 3 C14 -1 17 4 20 2 C18 8 22 12 20 18Z" fill="var(--navV)"/><path d="M20 18 C26 6 36 10 38 4 C32 4 32 0 28 3 C26 -1 23 4 20 2 C22 8 18 12 20 18Z" fill="var(--navV2)"/><circle cx="17" cy="20" r="4" fill="var(--navR)"/><circle cx="23.5" cy="21" r="4" fill="var(--navR)"/><circle cx="20" cy="26" r="4" fill="#C9433A"/></svg>`;
+const STAR = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="var(--navO)"/></svg>';
+
+/* ---------- página del paciente: solo portada y profesional elegida (Navidad v2, piezas sueltas) ---------- */
+const IMGB = window.NAV_IMG || 'deco/';
+function pantalla(){ const s = el('site'); if(!s || s.hidden || !s.firstElementChild) return 0;
+  if(s.querySelector('.cover')) return 1;
+  if(s.querySelector('[data-ld="unpro"]') && (typeof P==='undefined' || P.step==='pick')) return 2;
+  return 0; }
+
+const ESF = [['ed',112,62,34,0],['en',64,112,30,.7],['ep',165,52,32,1.2]];   /* pieza, x, y, ancho (sobre 780), desfase */
+function piezas(){ let h = `<div class="ndeco" aria-hidden="true"><img class="ngi" src="${IMGB}gi.webp" alt=""><img class="ngd" src="${IMGB}gd.webp" alt="">`;
+  ESF.forEach(([k,x,y,w,d]) => { h += `<img class="nes" src="${IMGB}${k}.webp" alt="" style="--x:${x};--y:${y};--w:${w};animation-delay:-${d}s">`
+    + `<img class="nes r" src="${IMGB}${k}.webp" alt="" style="--x:${780-x};--y:${y};--w:${w};animation-delay:-${d+.35}s">`; });
+  return h + '</div>'; }
+function medir(){ const s = el('site'), d = s && s.querySelector('.ndeco'); if(!d) return; const r = s.getBoundingClientRect(), vw = document.documentElement.clientWidth, cel = vw - r.width < 90;   /* en el celular, de borde a borde de la pantalla */
+  const w = cel ? vw : s.clientWidth; d.style.left = cel ? -r.left + 'px' : '0'; d.style.width = w + 'px'; d.style.right = 'auto';
+  d.style.setProperty('--g', Math.min(w*300/780, 340) + 'px');
+  d.querySelectorAll('.nde').forEach(x => x.remove());
+  if(pantalla()!==1) return; const top = e => { let y = 0; for(let n = e; n && n!==s; n = n.offsetParent) y += n.offsetTop; return y; };
+  const k = s.querySelector('.cover .kick'), h2 = [...s.querySelectorAll('h2')].find(x => /Con qui/i.test(x.textContent));
+  const pon = (x, y, w) => d.insertAdjacentHTML('beforeend', `<img class="nde" src="${IMGB}de.webp" alt="" style="left:${(x/780*100).toFixed(2)}%;top:${Math.round(y)}px;width:${Math.round(w/2)}px">`);
+  if(k){ const y = top(k) - 36; pon(262, y, 20); pon(500, y + 5, 18); }
+  if(h2){ const y = top(h2) - 38; pon(330, y, 18); pon(452, y + 5, 22); } }
+async function decorarSitio(){ const s = el('site'), n = pantalla();
+  const deco = n ? (await compradas()).find(k => activa(k)) : null;
+  document.documentElement.classList.toggle('navOn', !!deco);
+  if(!deco || !s || s.querySelector('.ndeco')) return;
+  s.insertAdjacentHTML('afterbegin', piezas());
+  if(n===1){ const c = s.querySelector('.pro2'), du = c && c.parentElement; if(du && !s.querySelector('.ncor')) du.insertAdjacentHTML('afterend', `<img class="ncor" src="${IMGB}co.webp" alt="" aria-hidden="true">`); }
+  medir(); s.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', medir, {once:true})); }
+addEventListener('resize', () => { clearTimeout(medir.t); medir.t = setTimeout(medir, 120); });
+
+/* ---------- panel: tarjeta ---------- */
+const NOMBRE = 'Decorá tu página para Navidad';
+function mini(){ const ps = (typeof PROS!=='undefined' ? PROS.filter(p => p.alta===undefined || p.alta==='activo') : []).slice(0,2);
+  const nom = (document.title || '').split(/[·.|]/)[0].trim() || 'Tu consultorio';
+  return `<div class="navMini" aria-hidden="true"><img class="mgi" src="${IMGB}gi.webp" alt=""><img class="mgd" src="${IMGB}gd.webp" alt=""><img class="mes" src="${IMGB}ed.webp" alt=""><img class="mes r" src="${IMGB}ed.webp" alt=""><p>${nom}</p><div class="md">${ps.map(p => `<div class="mc"><i>${p.mono||p.name[0]}</i><b>${p.name.split(' ')[0]}</b><u></u></div>`).join('')}</div><img class="mco" src="${IMGB}co.webp" alt=""></div>`; }
+function tarjeta(){ const pn = el('panel'); if(!pn || pn.hidden || pn.querySelector('.navCard')) return;
+  const h = pn.querySelector('.ptop h1'); if(!h || !/agenda/i.test(h.textContent)) return;
+  if(!activa('navidad') && !SIM) return;
+  const ref = pn.querySelector('h2.sec') || pn.querySelector('[data-a="wnew"]'); if(!ref) return;
+  ref.insertAdjacentHTML('beforebegin', `<section class="navCard" aria-label="${NOMBRE}"><p class="navK">Nuevo · Navidad</p><div class="navRow">${mini()}<h2>${NOMBRE}</h2></div><p class="navTx">Tu Link de turnos con detalles navideños, en la portada y en la página de cada profesional. Se prende y se apaga sola.</p><button type="button" class="btn w" data-nav="ver">Ver opciones</button></section>`); }
+
+/* ---------- hojas ---------- */
+function cerrar(){ ['navD','navP'].forEach(i => { const e = el(i); if(e) e.remove(); }); }
+function hoja(id, html){ cerrar(); const d = document.createElement('div'); d.id = id; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML = `<div class="cb"><img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true">${html}</div>`; d.addEventListener('click', e => { if(e.target===d) cerrar(); }); document.body.appendChild(d); return d; }
+async function opciones(dest){ const d = hoja('navD', '<h2>Decorá tu página</h2><p class="navLd">Cargando precios…</p>');
+  let j = null; try{ j = await srv({a:'decoPrecios'}); }catch(e){}
+  if(!j || !j.ok){ d.querySelector('.cb').innerHTML = '<h2>Decorá tu página</h2><p class="sb">No se pudieron cargar los precios. Probá de nuevo en un rato.</p><button type="button" class="btn o w gap" data-nav="x">Cerrar</button>'; return; }
+  const it = k => j.items.find(x => x.k===k) || {}, u = it('navidad'), f = it('festividades');
+  [u, f].forEach(x => { if(x.lanz && !x.antes && x.precio) x.antes = x.precio*2; });   /* si el servidor no manda el tachado, es el doble del precio */
+  const ahorro = (u.precio && f.incluye) ? u.precio*f.incluye.length - f.precio : 0;
+  const pr = x => `<p class="pr">${x.antes>x.precio?`<s>${money(x.antes)}</s> `:''}${money(x.precio)} <small>pago único</small></p>${x.antes>x.precio&&x.lanz?`<span class="lz">${x.lanz}</span>`:''}`;
+  d.querySelector('.cb').innerHTML = `<img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true"><h2>Decorá tu página</h2><img class="hco" src="${IMGB}co.webp" alt="" aria-hidden="true"><p class="sb">Así se ve en tu Link de turnos, en la portada y en la página de cada profesional. Se prende sola 30 días antes de la fecha y se apaga 7 días después.</p>
+    <section class="navOp${dest==='navidad'?' dest':''}"><p class="navK">Solo esta fecha</p><h3>Navidad</h3><p>Se prende cada año del 25 de noviembre al 1 de enero.</p>${pr(u)}<p class="mu" style="font-size:15px">Queda para todos los años.</p><button type="button" class="btn w" data-nav="buy" data-k="navidad">Comprar Navidad</button></section>
+    <section class="navOp${dest==='festividades'?' dest':''}"><p class="navK">Paquete completo</p><h3>Festividades</h3><ul class="navLs">${(f.incluye||[]).map(x => `<li>${x}</li>`).join('')}</ul>${pr(f)}${ahorro>0?`<span class="ah">Te ahorrás ${money(ahorro)}</span>`:''}<button type="button" class="btn w" data-nav="buy" data-k="festividades">Comprar Festividades</button></section>
+    <button type="button" class="btn o w gap" data-nav="x">Ahora no</button>`; }
+function primeroPlan(k){ try{ sessionStorage.setItem('nav_volver', k); }catch(e){}
+  hoja('navP', `<div class="ic">${HOLLY('navHo2')}</div><h2>Primero activá tu plan</h2><p class="sb">Estás en tu prueba gratis. La decoración se suma a tu plan, así que primero tenés que activarlo.</p><p class="sb">Cuando termines de pagar, volvés directo acá para elegir la decoración.</p><button type="button" class="btn w" data-nav="plan">Activar mi plan</button><button type="button" class="btn o w gap" data-nav="x">Ahora no</button>`); }
+async function comprar(k){ const b = bill();
+  if(!b || b.estado==='prueba' || b.estado==='prueba_vence' || b.estado==='pausa'){ primeroPlan(k); return; }
+  const btn = document.querySelector(`[data-nav="buy"][data-k="${k}"]`); if(btn){ btn.disabled = true; btn.textContent = 'Abriendo el pago…'; }
+  let j = null; try{ j = await srv({a:'decoLink', k, back:location.href.split('#')[0] + '#panel'}); }catch(e){}
+  if(j && j.ok && j.url){ location.href = j.url; return; }
+  if(btn){ btn.disabled = false; btn.textContent = 'Probá de nuevo'; } }
+function irAlPlan(){ cerrar(); const l = el('cobL'); if(l){ l.click(); return; } if(SIM && SIM.plan) SIM.plan(); }
+/* después de pagar el plan vuelve a la decoración */
+function volver(){ let k = null; try{ k = sessionStorage.getItem('nav_volver'); }catch(e){} const b = bill();
+  if(k && b && b.estado && !/^prueba|pausa/.test(b.estado)){ try{ sessionStorage.removeItem('nav_volver'); }catch(e){} opciones(k); } }
+
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-nav]'); if(!t) return; const a = t.dataset.nav;
+  if(a==='ver') opciones(); else if(a==='buy') comprar(t.dataset.k); else if(a==='plan') irAlPlan(); else if(a==='x') cerrar(); });
+const run = () => { decorarSitio(); tarjeta(); };
+const mo = new MutationObserver(() => { clearTimeout(run.t); run.t = setTimeout(run, 30); });
+const go = () => { ['site','panel'].forEach(i => { const e = el(i); if(e) mo.observe(e, {childList:true, attributes:true, attributeFilter:['hidden']}); }); run(); setTimeout(volver, 600); };
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
+window.NAV = {opciones, comprar, primeroPlan, run, garland};
+})(); /*NAV fin*/</script>
 </body>
 </html>
