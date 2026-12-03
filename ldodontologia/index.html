@@ -1564,11 +1564,15 @@ function activa(k){ const f = FEST[k]; if(!f) return false; const t = new Date()
 async function srv(body){
   if(SIM) return SIM.api(body);
   const i = (typeof OWN!=='undefined' && OWN>=0) ? OWN : (typeof CUR!=='undefined' && CUR!=null ? CUR : 0);
-  body.c = PROS[i].c; try{ if(typeof A!=='undefined' && A.pin) body.pin = A.pin; }catch(e){}
+  body.c = body.c || PROS[i].c; try{ if(typeof A!=='undefined' && A.pin) body.pin = A.pin; }catch(e){}
   const r = await fetch(API, {method:'POST', body:JSON.stringify(body)}); return r.json(); }
 function bill(){ if(SIM) return SIM.bill; try{ return (typeof BILL!=='undefined' && BILL) || null; }catch(e){ return null; } }
-let ON = null;   /* decoraciones compradas por el consultorio (viene en pub) */
-async function compradas(){ if(ON) return ON; try{ const j = await srv({a:'decoPub'}); ON = (j && j.ok && j.deco) || []; }catch(e){ ON = []; } return ON; }
+/* v79 (regla de Dardo 03/12 20:04): la portada se decora si al menos una profesional pagó (decoPub con portada:true);
+   la página de cada profesional, solo con lo suyo (decoPub con su c). Se guarda por clave (profesional + pantalla) y se vuelve a pedir al cambiar. */
+const ON = {};
+function proDe(n){ if(typeof PROS==='undefined' || !PROS.length) return ''; const i = (n===2 && typeof CUR!=='undefined' && CUR!=null && PROS[CUR]) ? CUR : 0; return PROS[i].c; }
+async function compradas(n){ const c = proDe(n), k = c + '|' + n; if(ON[k]) return ON[k];
+  try{ const q = {a:'decoPub', c}; if(n===1) q.portada = true; const j = await srv(q); ON[k] = (j && j.ok && j.deco) || []; }catch(e){ ON[k] = []; } return ON[k]; }   /* servidor v79 (COBROS, Versión 74): {c} = lo de esa profesional; {c, portada:true} = cualquiera del consultorio */
 
 /* ---------- dibujos ---------- */
 function garland(w, h){ w = w || 430; h = h || 74; let s = '', n = 0;
@@ -1606,10 +1610,12 @@ function medir(){ const s = el('site'), d = s && s.querySelector('.ndeco'); if(!
   const pon = (x, y, w) => d.insertAdjacentHTML('beforeend', `<img class="nde" src="${IMGB}de.webp" alt="" style="left:${(x/780*100).toFixed(2)}%;top:${Math.round(y)}px;width:${Math.round(w/2)}px">`);
   if(k){ const y = top(k) - 36; pon(262, y, 20); pon(500, y + 5, 18); }
   if(h2){ const y = top(h2) - 38; pon(330, y, 18); pon(452, y + 5, 22); } }
-async function decorarSitio(){ const s = el('site'), n = pantalla();
-  const deco = n ? (await compradas()).find(k => activa(k)) : null;
+async function decorarSitio(){ const s = el('site'), n = pantalla(), quien = n ? n + '|' + proDe(n) : '';
+  const deco = n ? (await compradas(n)).find(k => activa(k)) : null;
+  if(s && s.dataset.navq !== quien){ s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); s.dataset.navq = quien; }   /* cambió de pantalla o de profesional: se saca y se vuelve a decidir */
   document.documentElement.classList.toggle('navOn', !!deco);
-  if(!deco || !s || s.querySelector('.ndeco')) return;
+  if(!deco){ if(s) s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); return; }
+  if(!s || s.querySelector('.ndeco')) return;
   s.insertAdjacentHTML('afterbegin', piezas());
   if(n===1){ const c = s.querySelector('.pro2'), du = c && c.parentElement; if(du && !s.querySelector('.ncor')) du.insertAdjacentHTML('afterend', `<img class="ncor" src="${IMGB}co.webp" alt="" aria-hidden="true">`); }
   medir(); s.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', medir, {once:true})); }
