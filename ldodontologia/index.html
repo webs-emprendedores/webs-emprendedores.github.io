@@ -1583,8 +1583,17 @@ function bill(){ if(SIM) return SIM.bill; try{ return (typeof BILL!=='undefined'
    la página de cada profesional, solo con lo suyo (decoPub con su c). Se guarda por clave (profesional + pantalla) y se vuelve a pedir al cambiar. */
 const ON = {};
 function proDe(n){ if(typeof PROS==='undefined' || !PROS.length) return ''; const i = (n===2 && typeof CUR!=='undefined' && CUR!=null && PROS[CUR]) ? CUR : 0; return PROS[i].c; }
+/* NAV v4 (GERENCIA 04/12 14:18, velocidad): la última decoración que vio este celular se muestra al instante y se corrige con lo que diga el servidor. */
+const PEND = {};
+function guardada(k){ try{ const v = JSON.parse(localStorage.getItem('navdeco|' + k) || 'null'); return Array.isArray(v) ? v : null; }catch(e){ return null; } }
+function guarda(k, v){ try{ localStorage.setItem('navdeco|' + k, JSON.stringify(v)); }catch(e){} }
+async function pide(n, c, k, g){ try{ const q = {a:'decoPub', c}; if(n===1) q.portada = true; const j = await srv(q);
+    if(j && j.ok && Array.isArray(j.deco)){ ON[k] = j.deco; guarda(k, j.deco); } else ON[k] = g || []; }catch(e){ ON[k] = g || []; }
+  if(g && JSON.stringify(g) !== JSON.stringify(ON[k])) try{ run(); }catch(e){}   /* el servidor dijo otra cosa: se corrige ya */
+  return ON[k]; }
 async function compradas(n){ const c = proDe(n), k = c + '|' + n; if(ON[k]) return ON[k];
-  try{ const q = {a:'decoPub', c}; if(n===1) q.portada = true; const j = await srv(q); ON[k] = (j && j.ok && j.deco) || []; }catch(e){ ON[k] = []; } return ON[k]; }   /* servidor v79 (COBROS, Versión 74): {c} = lo de esa profesional; {c, portada:true} = cualquiera del consultorio */
+  const g = guardada(k); if(g){ if(!PEND[k]) PEND[k] = pide(n, c, k, g); return g; }
+  if(!PEND[k]) PEND[k] = pide(n, c, k, null); return PEND[k]; }   /* servidor v79+: {c} = lo de esa profesional; {c, portada:true} = la portada */
 
 /* ---------- dibujos ---------- */
 function garland(w, h){ w = w || 430; h = h || 74; let s = '', n = 0;
@@ -1605,6 +1614,7 @@ const STAR = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"
 const IMGB = window.NAV_IMG || 'deco/';
 function pantalla(){ const s = el('site'); if(!s || s.hidden || !s.firstElementChild) return 0;
   if(s.querySelector('.cover')) return 1;
+  if(typeof CUR!=='undefined' && CUR!==null && typeof S!=='undefined' && !S) return 2;   /* NAV v4.1: mientras carga la profesional elegida (Cargando…) ya es su pantalla: lo guardado se muestra y decoPub sale sin esperar a pub */
   if(s.querySelector('[data-ld="unpro"]') && (typeof P==='undefined' || P.step==='pick')) return 2;
   return 0; }
 
@@ -1624,6 +1634,7 @@ function medir(){ const s = el('site'), d = s && s.querySelector('.ndeco'); if(!
   if(h2){ const y = top(h2) - 38; pon(330, y, 18); pon(452, y + 5, 22); } }
 async function decorarSitio(){ const s = el('site'), n = pantalla(), quien = n ? n + '|' + proDe(n) : '';
   const deco = n ? (await compradas(n)).find(k => activa(k)) : null;
+  { const n2 = pantalla(); if((n2 ? n2 + '|' + proDe(n2) : '') !== quien) return; }   /* NAV v4.1 (04/12, Daniela en prueba se veía con la Navidad de la portada): si mientras se esperaba al servidor cambió la pantalla o la profesional, esta respuesta no decora nada; la pantalla nueva decide con lo suyo */
   if(s && s.dataset.navq !== quien){ s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); s.dataset.navq = quien; }   /* cambió de pantalla o de profesional: se saca y se vuelve a decidir */
   document.documentElement.classList.toggle('navOn', !!deco);
   if(!deco){ if(s) s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); return; }
