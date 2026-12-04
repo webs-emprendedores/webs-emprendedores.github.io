@@ -1664,12 +1664,16 @@ function hoja(id, html){ cerrar(); const d = document.createElement('div'); d.id
 async function opciones(dest){ const d = hoja('navD', '<h2>Decorá tu página</h2><p class="navLd">Cargando precios…</p>');
   let j = null; try{ j = await srv({a:'decoPrecios'}); }catch(e){}
   if(!j || !j.ok){ d.querySelector('.cb').innerHTML = '<h2>Decorá tu página</h2><p class="sb">No se pudieron cargar los precios. Probá de nuevo en un rato.</p><button type="button" class="btn o w gap" data-nav="x">Cerrar</button>'; return; }
-  const it = k => j.items.find(x => x.k===k) || {}, u = it('navidad'), f = it('festividades');
-  [u, f].forEach(x => { if(x.lanz && !x.antes && x.precio) x.antes = x.precio*2; });   /* si el servidor no manda el tachado, es el doble del precio */
-  const ahorro = (u.precio && f.incluye) ? u.precio*f.incluye.length - f.precio : 0;
+  /* PRECIOS v84 (Dardo 04/12 20:21): una tarjeta por cada fecha que ofrece el servidor (en temporada la prendida, fuera de temporada las 9) y el pack */
+  const fs = j.items.filter(x => x.k!=='festividades'), f = j.items.find(x => x.k==='festividades') || {};
+  fs.concat([f]).forEach(x => { if(x.lanz && !x.antes && x.precio) x.antes = x.precio*2; });   /* si el servidor no manda el tachado, es el doble del precio */
+  const ahorro = f.antes > f.precio ? f.antes - f.precio : 0, MS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const dm = s => { const p = String(s||'').split('-'); return p.length===3 ? Number(p[2]) + ' de ' + MS[Number(p[1])-1] : ''; };
+  const ven = x => x.desde && x.hasta ? `Se prende cada año del ${dm(x.desde)} al ${dm(x.hasta)}.` : '';
+  const fe = x => `<section class="navOp${dest===x.k?' dest':''}"><p class="navK">${fs.length>1?'Fecha suelta':'Solo esta fecha'}</p><h3>${x.nombre}</h3><p>${ven(x)}</p>${pr(x)}<p class="mu" style="font-size:15px">Queda para todos los años.</p><button type="button" class="btn w" data-nav="buy" data-k="${x.k}">Comprar ${x.nombre}</button></section>`;
   const pr = x => `<p class="pr">${x.antes>x.precio?`<s>${money(x.antes)}</s> `:''}${money(x.precio)} <small>pago único</small></p>${x.antes>x.precio&&x.lanz?`<span class="lz">${x.lanz}</span>`:''}`;
   d.querySelector('.cb').innerHTML = `<img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true"><h2>Decorá tu página</h2><img class="hco" src="${IMGB}co.webp" alt="" aria-hidden="true"><p class="sb">Así se ve en tu Link de turnos, en la portada y en la página de cada profesional. Se prende sola 30 días antes de la fecha y se apaga 7 días después.</p>
-    <section class="navOp${dest==='navidad'?' dest':''}"><p class="navK">Solo esta fecha</p><h3>Navidad</h3><p>Se prende cada año del 25 de noviembre al 1 de enero.</p>${pr(u)}<p class="mu" style="font-size:15px">Queda para todos los años.</p><button type="button" class="btn w" data-nav="buy" data-k="navidad">Comprar Navidad</button></section>
+    ${fs.map(fe).join('')}
     <section class="navOp${dest==='festividades'?' dest':''}"><p class="navK">Paquete completo</p><h3>Festividades</h3><ul class="navLs">${(f.incluye||[]).map(x => `<li>${x}</li>`).join('')}</ul>${pr(f)}${ahorro>0?`<span class="ah">Te ahorrás ${money(ahorro)}</span>`:''}<button type="button" class="btn w" data-nav="buy" data-k="festividades">Comprar Festividades</button></section>
     <button type="button" class="btn o w gap" data-nav="x">Ahora no</button>`; }
 function primeroPlan(k){ try{ sessionStorage.setItem('nav_volver', k); }catch(e){}
