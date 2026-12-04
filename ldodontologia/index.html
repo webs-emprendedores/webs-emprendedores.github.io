@@ -1267,7 +1267,7 @@ function viewMas(){ const c = S.cfg;
     <p class="mut" style="margin-top:18px">Los cambios quedan cuando tocás Guardar.</p><button class="btn w gap" data-a="msave">Guardar</button></div></section>`; }
 function showMsg(t, title, text){ const full = text + '\n' + S.cfg.name + ' – LD Odontología';
   if(S.cfg.ownWa){ A.msg = {title, text:full, own:true, href:t.phone ? waLink(t.phone, full) : ''}; return; }
-  A.msg = {title, text:full, queued:!!t.phone}; if(t.phone) queueAviso(t, title, full, NEXTFILL); NEXTFILL = ''; }
+  A.msg = {title, text:full, queued:!!t.phone}; if(t.phone) queueAviso(t, title, full, NEXTFILL || avFill(t)); NEXTFILL = ''; }
 function viewMsg(){ const m = A.msg; if(!m){ A.scr = 'home'; return viewHome(); }
   const note = m.own ? (m.href ? 'El mensaje ya está escrito. Tocá el botón y se abre tu WhatsApp para enviarlo.' : 'Esta persona no tiene WhatsApp cargado: avisale vos.') : (m.queued ? 'Este mensaje quedó en la lista de avisos. Se manda desde el celular del consultorio.' : 'Esta persona no tiene WhatsApp cargado: el aviso no se puede mandar desde el consultorio.');
   return `<div class="ptop"><h1>${esc(m.title)}</h1></div><p class="note">${note}</p><div class="bubble" style="margin:0 0 18px">${esc(m.text)}</div>${m.own && m.href ? `<a class="btn w" target="_blank" rel="noopener" href="${esc(m.href)}">Abrir WhatsApp</a><button class="btn o w gap" data-a="msgx">Listo, volver a mi agenda</button>` : `<button class="btn w" data-a="msgx">Listo, volver a mi agenda</button>`}`; }
@@ -1290,7 +1290,16 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 const PC = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 // la clave de Avisos no va en tu Link de turnos: se pide una vez y queda guardada en ese aparato
 const AVK = 'ld_avisos_clave'; const avGet = () => { try{ return localStorage.getItem(AVK)||''; }catch(e){ return ''; } }; const avSet = v => { try{ v ? localStorage.setItem(AVK, v) : localStorage.removeItem(AVK); }catch(e){} };
-const AV = {c:'ld-avisos', pin:avGet()}; let AVL = null, AVO = {};
+const AV = {c:'ld-avisos', pin:avGet()}; let AVL = null; /*AVF v1*/ const AVOK = AVK + '_abiertos';
+const avoGet = () => { try{ return JSON.parse(localStorage.getItem(AVOK)) || {}; }catch(e){ return {}; } }, avoSet = () => { try{ localStorage.setItem(AVOK, JSON.stringify(AVO)); }catch(e){} };
+let AVO = avoGet();
+const esSolicitud = o => /solicitud|pedido de turno|pidi[oó] turno|quiere turno/i.test((o.delivery||'') + ' ' + (o.product||''));
+/* fecha y hora del turno de un aviso: de fill (|AAAA-MM-DD HH:MM) o, en los viejos, del texto ("del lunes 1/12 a las 17:00") */
+function avTurno(o){ const f = String(o.fill||'').split('|')[1]; if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(f||'')) return f;
+  const m = String(o.notes||'').match(/(\d{1,2})\/(\d{1,2})\D{0,30}?a las (\d{1,2}):(\d{2})/); if(!m) return '';
+  const hoy = new Date(); let y = hoy.getFullYear(); const d = new Date(y, m[2]-1, m[1]); if(d - hoy > 200*864e5) y--; else if(hoy - d > 200*864e5) y++;
+  return y + '-' + pad(Number(m[2])) + '-' + pad(Number(m[1])) + ' ' + pad(Number(m[3])) + ':' + m[4]; }
+const avFill = t => { if(!t || !t.time) return ''; const d = (typeof A!=='undefined' && A.tid===t.id && A.tdate) || t.date; return d ? '|' + d + ' ' + padT(t.time) : ''; };
 const avApi = body => fetch(API, {method:'POST', body:JSON.stringify(Object.assign({c:AV.c}, body))}).then(r => r.json());
 const AQK = 'ld_avisos_pend'; let AQ = []; try{ AQ = JSON.parse(localStorage.getItem(AQK)) || []; }catch(e){} let AQT = null, AQB = false;
 const aqStore = () => { try{ localStorage.setItem(AQK, JSON.stringify(AQ)); }catch(e){} };
@@ -1313,7 +1322,10 @@ async function renderAvisos(load){ const el = $('#panel'); /* el logo animado si
   if(load || !AVL){ if(!AVL) el.innerHTML = head + '<p class="mut">Cargando…</p>'; try{ const d = await avApi({a:'all', pin:AV.pin}); if(!d.ok && /Clave/.test(d.msg||'')){ AV.pin = ''; avSet(''); toast('Esa no es la clave del Panel de Avisos. No es la de tu panel: es la del consultorio.'); return renderAvisos(false); } if(!d.ok && d.msg){ toast(d.msg); } if(d.ok){ avSet(AV.pin); AVL = d.orders; /* si después vino una cancelación o un rechazo, los avisos anteriores a esa persona ya no van */ const old = AVL.filter(o => AVL.some(n => n!==o && n.phone===o.phone && n.name===o.name && n.product===o.product && n.id>o.id && n.delivery.indexOf('Aviso para ')===0)).map(o => o.id); if(old.length){ AVL = AVL.filter(o => !old.includes(o.id)); avApi({a:'delOrders', pin:AV.pin, ids:old}).catch(()=>{}); }
       /* recordatorios: se borran si el turno se canceló (marca __anular) o si ya pasó la hora del turno */ const now = nowStamp(), mk = AVL.filter(o => o.delivery===ANUL);
       const gone = AVL.filter(o => o.delivery!==ANUL && o.delivery.indexOf('Aviso para ')!==0 && ((o.delivery===REM && (String(o.fill).split('|')[1]||'') < now) || mk.some(m => m.name===o.name && m.phone===o.phone && m.product===o.product && m.id>o.id && (m.fill==='ALL' ? o.delivery===REM : m.fill===String(o.fill).split('|')[1])))).map(o => o.id).concat(mk.map(o => o.id));
-      if(gone.length){ AVL = AVL.filter(o => !gone.includes(o.id)); avApi({a:'delOrders', pin:AV.pin, ids:gone}).catch(()=>{}); } } }catch(e){} if(location.hash!=='#avisos') return; }
+      if(gone.length){ AVL = AVL.filter(o => !gone.includes(o.id)); avApi({a:'delOrders', pin:AV.pin, ids:gone}).catch(()=>{}); }
+      /*AVF: todo aviso de un turno que ya pasó sale solo; las solicitudes y lo que no tiene fecha, nunca */ const pas = AVL.filter(o => o.delivery!==ANUL && !esSolicitud(o) && avTurno(o) && avTurno(o) < now).map(o => o.id);
+      if(pas.length){ AVL = AVL.filter(o => !pas.includes(o.id)); avApi({a:'delOrders', pin:AV.pin, ids:pas}).catch(()=>{}); }
+      Object.keys(AVO).forEach(k => { if(!AVL.some(o => o.id===k)) delete AVO[k]; }); avoSet(); } }catch(e){} if(location.hash!=='#avisos') return; }
   if(!AVL){ el.innerHTML = head + '<p class="note">No hay conexión. Probá de nuevo en un rato.</p>'; return; }
   const now = nowStamp(), VIS = AVL.filter(o => o.delivery!==ANUL && (o.delivery!==REM || String(o.fill).split('|')[0] <= now)), LATER = AVL.filter(o => o.delivery===REM && String(o.fill).split('|')[0] > now).length;
   el.innerHTML = head + (VIS.length ? `<p class="mut" style="margin-bottom:14px">${PC ? 'Tocá “Abrir WhatsApp”: se abre WhatsApp Web con el mensaje escrito. Envialo y volvé a esta pestaña.' : 'Tocá “Abrir WhatsApp”, enviá el mensaje y volvé acá.'}</p>` + VIS.map(o => `<section class="sheet av"><h3>${esc(o.name)}</h3><p class="kick l">${esc(o.product)}. ${esc(o.delivery)}</p><div class="bubble">${esc(o.notes)}</div>
@@ -1323,8 +1335,8 @@ async function renderAvisos(load){ const el = $('#panel'); /* el logo animado si
 document.addEventListener('click', e => { const b = e.target.closest('[data-ld="avopen"],[data-ld="avdone"],[data-ld="avskip"],[data-ld="avload"],[data-ld="avpin"],[data-ld="avnew"]'); if(!b) return; const id = b.dataset.id; if(b.dataset.ld==='avload'){ b.disabled = true; renderAvisos(true); return; }
   if(b.dataset.ld==='avpin'){ const v = $('#avPin').value.trim(); if(!v){ toast('Escribí la clave.'); return; } AV.pin = v; AVL = null; renderAvisos(true); return; }
   if(b.dataset.ld==='avnew'){ const n = $('#avNew').value.trim(); if(!/^\d{4,8}$/.test(n)){ toast('La clave tiene que tener entre 4 y 8 números.'); return; } b.disabled = true; avApi({a:'setPin', pin:AV.pin, newPin:n}).then(r => { if(!r.ok) throw 0; AV.pin = n; avSet(n); $('#avNew').value = ''; toast('Clave cambiada.'); }).catch(() => toast('No se pudo cambiar. Probá de nuevo.')).finally(() => { b.disabled = false; }); return; }
-  if(b.dataset.ld==='avopen'){ AVO[id] = true; setTimeout(() => renderAvisos(false), 400); }
-  else { AVL = AVL.filter(o => o.id!==id); renderAvisos(false); avApi({a:'delOrder', pin:AV.pin, id}).then(r => { if(!r.ok) throw 0; }).catch(() => toast('No se pudo sacar de la lista. Revisá la conexión.')); } });
+  if(b.dataset.ld==='avopen'){ AVO[id] = true; avoSet(); setTimeout(() => renderAvisos(false), 400); }
+  else { AVL = AVL.filter(o => o.id!==id); delete AVO[id]; avoSet(); renderAvisos(false); avApi({a:'delOrder', pin:AV.pin, id}).then(r => { if(!r.ok) throw 0; }).catch(() => toast('No se pudo sacar de la lista. Revisá la conexión.')); } });
 setInterval(() => { if(location.hash==='#avisos' && !document.hidden && AV.pin && AVL) renderAvisos(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if(document.hidden) return; if(location.hash==='#avisos'){ if(AV.pin && AVL) renderAvisos(true); } else if(A.ok && A.scr==='home') refresh(); });
 fetch('https://abacus.jasoncameron.dev/hit/websemprendedores/ldodontologia' + (location.hash.length>1?'-panel':'')).catch(()=>{});
