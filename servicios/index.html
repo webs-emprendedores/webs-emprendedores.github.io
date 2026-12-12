@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Webs Emprendedores · Fotos de producto y contenido listo para vender</title>
+<meta name="description" content="Fotos de producto y contenido listo para vender, para emprendedores de Argentina. Sin darnos acceso a tu cuenta. Pedí tu muestra gratis.">
+<meta name="theme-color" content="#F6EFE7">
+<meta property="og:title" content="Webs Emprendedores">
+<meta property="og:description" content="Fotos de producto y contenido listo para vender, sin darnos acceso a tu cuenta.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:FR;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:FR;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+:root{--cream:#F6EFE7;--ink:#3A2A22;--acc:#A9583F;--soft:#EADCCD;--sage:#55784F;--mut:#6F5E54;--card:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.5 MR,system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(246,239,231,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+header .w{padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.marca{display:flex;align-items:center;gap:9px;text-decoration:none;font:800 14px MR;min-width:0}
+.marca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+section{scroll-margin-top:62px}
+.marca img{width:36px;height:36px;border-radius:50%}
+.mini{font:800 14px MR;text-decoration:none;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;white-space:nowrap;flex:0 0 auto}
+.kick{display:block;font:800 13px MR;letter-spacing:2.6px;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+h1,h2,h3{font-family:FR,Georgia,serif;font-weight:600;letter-spacing:-.5px}
+h1{font-size:clamp(38px,9.5vw,68px);line-height:1.03;letter-spacing:-1.2px}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--acc)}
+h2{font-size:clamp(30px,7vw,46px);line-height:1.08}
+.lead{font-size:clamp(18px,4.4vw,21px);color:var(--mut);margin-top:18px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;font:800 17px MR;border-radius:16px;padding:17px 26px;box-shadow:0 10px 24px rgba(169,88,63,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(169,88,63,.32)}
+.btn:focus-visible,.mini:focus-visible,.rub:focus-visible,summary:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.btn.full{width:100%}
+.nota{font:600 14px MR;color:var(--mut);margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.nota span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:7px;vertical-align:1px}
+.hero{padding-top:52px;padding-bottom:46px}
+section{padding:54px 0}
+.sec-h{margin-bottom:28px;max-width:640px}
+.sec-h p{color:var(--mut);margin-top:10px}
+.ofertas{display:grid;gap:18px}
+.of{background:var(--card);border-radius:24px;padding:26px 24px 24px;box-shadow:0 12px 34px rgba(58,42,34,.09);display:flex;flex-direction:column;border:1px solid #EFE3D6}
+.of.dest{border:2px solid var(--acc)}
+.of h3{font-size:30px;line-height:1.1}
+.precio{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.precio b{font:800 34px MR;letter-spacing:-.5px}
+.precio small{font:700 14px MR;color:var(--sage);background:#E6EEE3;border-radius:999px;padding:4px 11px}
+.of ul{list-style:none;margin:16px 0 24px;flex:1}
+.of li{position:relative;padding:8px 0 8px 30px;border-top:1px solid #F0E6DB;color:var(--ink)}
+.of li:first-child{border-top:0}
+.of li::before{content:'';position:absolute;left:2px;top:14px;width:16px;height:9px;border-left:2.5px solid var(--sage);border-bottom:2.5px solid var(--sage);transform:rotate(-45deg)}
+.alt{background:var(--card);border-top:1px solid #EFE3D6;border-bottom:1px solid #EFE3D6}
+.pasos{list-style:none;display:grid;gap:14px;counter-reset:p}
+.pasos li{display:flex;gap:16px;align-items:flex-start;background:var(--cream);border-radius:20px;padding:20px}
+.pasos .n{flex:0 0 46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font:600 22px FR;display:flex;align-items:center;justify-content:center}
+.pasos b{display:block;font:800 18px MR;margin-bottom:2px}
+.pasos span{color:var(--mut)}
+.cta-c{margin-top:28px}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ad figure{background:var(--card);border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.ad img{width:100%;height:100%;object-fit:cover;display:block}
+.ad figcaption{font:800 12px MR;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding:8px 12px}
+.faq details{background:var(--card);border-radius:18px;margin-bottom:10px;border:1px solid #EFE3D6}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font:800 17px MR;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 26px FR;color:var(--acc)}
+.faq details[open] summary::after{content:'–'}
+.faq details p{padding:0 20px 18px;color:var(--mut)}
+.apps{background:var(--ink);color:#F6EFE7;border-radius:28px;padding:34px 24px}
+.apps .kick{color:#E8B9A6}
+.apps h2{color:#fff}
+.apps p{color:#D9CBBE;margin-top:10px;max-width:600px}
+.rubros{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rub{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px MR;color:#fff;border:1.5px solid rgba(246,239,231,.35);border-radius:999px;padding:11px 18px;transition:background .15s}
+.rub:hover{background:rgba(246,239,231,.12)}
+.final{padding-top:60px;padding-bottom:40px}
+footer{padding:26px 0 40px;color:var(--mut);font:600 14px MR;border-top:1px solid var(--soft)}
+footer .w{display:flex;align-items:center;gap:10px}
+footer img{width:26px;height:26px;border-radius:50%}
+@media(min-width:760px){
+  .hero{padding-top:90px;padding-bottom:70px}
+  .ofertas{grid-template-columns:repeat(3,1fr)}
+  .pasos{grid-template-columns:repeat(4,1fr)}
+  .pasos li{flex-direction:column}.pasos .n{flex:0 0 auto;width:46px}
+  .apps{padding:48px}
+  .ad{grid-template-columns:repeat(4,1fr)}
+  .btn.full{width:auto}
+}
+@media(max-width:380px){.marca{font-size:12.5px;gap:7px}.marca img{width:30px;height:30px}.mini{font-size:13px;padding:8px 12px}}
+</style></head><body>
+<header><div class="w"><a class="marca" href="#"><img src="logo.png" alt="webs." width="36" height="36"><span>@webs.emprendedores</span></a>
+<a class="mini" href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Muestra gratis</a></div></header>
+<main>
+<div class="w hero"><span class="kick">Para emprendedores de Argentina</span>
+<h1>Fotos de producto y contenido <em>listo para vender</em></h1>
+<p class="lead">Mandanos la foto como la tenés y te la devolvemos lista para publicar. Sin darnos acceso a tu cuenta.</p>
+<div class="cta-c"><a class="btn " href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="nota"><span>Muestra sin cargo</span><span>Sin contraseñas</span><span>Pago por transferencia</span></div></div>
+
+<section id="servicios"><div class="w"><div class="sec-h"><span class="kick">Servicios</span><h2>Elegí lo que necesitás</h2>
+<p>Precios fijos, sin sorpresas.</p></div><div class="ofertas"><article class="of"><span class="kick">Fotos de producto</span><h3>Fotos listas</h3><div class="precio"><b>$6.900</b><small>Entrega en el día</small></div><ul><li>5 fotos de tu producto</li><li>Fieles al original: solo cambiamos fondo y luz</li><li>Listas para publicar</li></ul><a class="btn full" href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="of dest"><span class="kick">Pack de temporada</span><h3>Navidad Comercial</h3><div class="precio"><b>$19.900</b><small>Entrega en 48 h</small></div><ul><li>10 fotos de producto</li><li>1 carrusel</li><li>3 historias</li><li>Textos listos para copiar</li></ul><a class="btn full" href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="of"><span class="kick">Perfil de Instagram</span><h3>Perfil listo</h3><div class="precio"><b>$14.900</b><small>Tu cuenta ordenada</small></div><ul><li>Bio escrita</li><li>3 publicaciones fijadas</li><li>Portadas de destacadas</li><li>Placa de cómo encargar</li></ul><a class="btn full" href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div></section>
+
+<section class="alt" id="como"><div class="w"><div class="sec-h"><span class="kick">Cómo trabajamos</span><h2>Cuatro pasos, todo por mensaje</h2></div>
+<ol class="pasos"><li><div class="n">1</div><div><b>Elegís el producto</b><span>Nos mandás una foto por mensaje, tal cual la tenés.</span></div></li><li><div class="n">2</div><div><b>Te hacemos una muestra</b><span>Sin cargo, para que veas cómo queda antes de decidir.</span></div></li><li><div class="n">3</div><div><b>Pagás por transferencia</b><span>Solo si te gustó la muestra.</span></div></li><li><div class="n">4</div><div><b>Te lo entregamos listo</b><span>Para subir directo a tu cuenta.</span></div></li></ol><div class="cta-c"><a class="btn " href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
+
+<section id="antes-despues" hidden><div class="w"><div class="sec-h"><span class="kick">Antes y después</span><h2>Así quedan</h2></div>
+<div class="ad"><!-- sin imágenes hasta tener una autorizada --></div></div></section>
+
+<section class="faq" id="preguntas"><div class="w"><div class="sec-h"><span class="kick">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+<details><summary>El producto queda igual?</summary><p>Sí. No tocamos tu producto: solo trabajamos el fondo y la luz.</p></details><details><summary>Necesitan mi contraseña?</summary><p>No. Nunca pedimos acceso a tu cuenta. Vos subís todo.</p></details><details><summary>En cuánto tiempo lo tengo?</summary><p>Fotos listas, en el día. Navidad Comercial, en 48 h. Perfil listo, te confirmamos el plazo al pedir la muestra.</p></details><details><summary>Cómo pago?</summary><p>Por transferencia, después de ver la muestra.</p></details></div></section>
+
+<section id="apps"><div class="w"><div class="apps"><span class="kick">También hacemos</span>
+<h2>Apps para pedidos y turnos sin WhatsApp</h2>
+<p>Tus clientes eligen, encargan o reservan solos desde un link. Mirá cómo queda en tu rubro.</p>
+<div class="rubros"><a class="rub" href="https://miwebsapp.netlify.app/rubro/pasteleria/" target="_blank" rel="noopener">Pastelería <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/viandas/" target="_blank" rel="noopener">Viandas <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/manicura/" target="_blank" rel="noopener">Manicura <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/estetica/" target="_blank" rel="noopener">Estética <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/peluqueria/" target="_blank" rel="noopener">Peluquería <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/dentista/" target="_blank" rel="noopener">Dentista <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rub" href="https://miwebsapp.netlify.app/rubro/psicologia/" target="_blank" rel="noopener">Psicología <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>
+
+<div class="w final"><span class="kick">Empezá por la muestra</span><h2>Mandanos una foto y te mostramos cómo queda</h2>
+<div class="cta-c"><a class="btn " href="https://ig.me/m/webs.emprendedores" target="_blank" rel="noopener">Pedí tu muestra gratis <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+</main>
+<footer><div class="w"><img src="logo.png" alt="" width="26" height="26">Webs Emprendedores · @webs.emprendedores</div></footer>
+</body></html>
