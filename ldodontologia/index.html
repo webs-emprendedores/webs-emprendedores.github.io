@@ -150,6 +150,12 @@ footer a{color:var(--mut)}
 .ptag{font-size:13px;font-weight:800;letter-spacing:.08em;background:#4a4a4a;color:#fff;border-radius:6px;padding:3px 7px}
 .plist{margin:10px 0 0;padding-left:22px;font-size:17px;line-height:1.5}.plist li{margin:4px 0}
 .fap{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.fap:first-child{border-top:0}.fap .mut{grid-column:1}.fap .btn{grid-row:1 / span 2;grid-column:2}
+details.cdd{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px;margin-top:6px}
+details.cdd>summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:600}
+details.cdd>summary::-webkit-details-marker{display:none}
+details.cdd>summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+details.cdd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.cdd[open]{padding-bottom:10px}
 </style>
 <style>/*NOV v1*/
 #nov{position:fixed;inset:0;z-index:90;background:rgba(20,20,20,.45);display:flex;align-items:flex-start;justify-content:center;padding:16px}
@@ -716,10 +722,15 @@ function siteReq(){ const c = S.cfg, f = P.f;
   if(!EST) h += covField(f);
   if(servOn().length) h += `<label for="fS">Qué servicio querés</label><select id="fS" data-f="sv"><option value="">Elegí un servicio</option>${servOn().map((x,i) => `<option value="${i}" ${String(i)===f.sv?'selected':''}>${esc(x.n)} (${esc(durTxt(x.d))}, ${esc(svPrecio(x))})</option>`).join('')}</select>`;
   const OP = cuandoOpts(c);
-  if(OP.length) h += `<label id="lA">Cuándo podés</label><p class="pick" style="margin:2px 0 6px">${esc(c.short)} atiende: ${esc(agendaTxt(c))}</p><p class="mut" style="margin-bottom:4px">Marcá todo lo que te quede bien.</p>${OP.map(o => `<label class="chk"><input type="checkbox" data-fc="${o.k}" ${f[o.k]?'checked':''}> ${esc(o.l)}</label>`).join('')}`;
+  if(OP.length) h += `<label id="lA">Cuándo podés</label><p class="pick" style="margin:2px 0 6px">${esc(c.short)} atiende: ${esc(agendaTxt(c))}</p><details class="cdd"${(window.CDDO||OP.some(o=>f[o.k]))?' open':''}><summary><span class="cddT">${cddTxt(OP.filter(o=>f[o.k]).map(o=>o.l))}</span></summary><p class="mut" style="margin:6px 0 4px">Marcá todo lo que te quede bien.</p>${OP.map(o => `<label class="chk"><input type="checkbox" data-fc="${o.k}" ${f[o.k]?'checked':''}> ${esc(o.l)}</label>`).join('')}</details>`;
   if(c.ask.motivo) h += `<label for="fM">${RW.mot}</label><textarea id="fM" data-f="motivo" rows="3">${esc(f.motivo||'')}</textarea>`;
   h += q2Field(f);
   return h + `<button class="btn w gap" data-a="sendreq">Pedir turno</button><p class="hint priv">Tus datos los ve solo el consultorio y se usan para darte el turno.</p></div></section>`; }
+/* COMPACTO v1 */
+function cddTxt(L){ if(!L.length) return 'Tocá para elegir los días'; const suf = [' por la mañana', ' por la tarde', ' por la noche'].find(s => L.every(x => x.endsWith(s)));
+  if(suf){ const d = L.map((x, i) => { x = x.slice(0, -suf.length); return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; }); return (d.length > 1 ? d.slice(0, -1).join(', ') + ' y ' + d[d.length - 1] : d[0]) + suf; } return L.join(', '); }
+document.addEventListener('change', e => { const d = e.target.closest && e.target.closest('details.cdd'); if(!d) return; const L = [...d.querySelectorAll('input[data-fc]')].filter(i => i.checked).map(i => i.parentNode.textContent.trim()); const t = d.querySelector('.cddT'); if(t) t.textContent = cddTxt(L); });
+document.addEventListener('toggle', e => { if(e.target.matches && e.target.matches('details.cdd')) window.CDDO = e.target.open; }, true);
 function msgReq(r, motivo){ return `Hola! Quiero pedir un turno con ${S.cfg.name}.\nNombre: ${r.name}${r.age?'\nEdad: '+r.age:''}${r.cov?'\nCobertura: '+(r.cov==='Particular'?'particular':r.cov):''}${svLine(r)}\nPuedo: ${r.avail||'a convenir'}${motivo?'\nMotivo: '+motivo:''}${q2Txt(r.pain)?'\n'+q2Txt(r.pain):''}\nMi WhatsApp: ${r.phone}`; }
 function renderSite0(){
   const c = S.cfg, f = P.f, nuevo = P.kind==='nuevo'; if(!P.mode || !c.modes.includes(P.mode)) P.mode = c.modes[0];
@@ -1077,7 +1088,7 @@ function fichaBtn(tu){ const fn = esc(tu.name.split(' ')[0]);
     : `<button class="btn w gap lockb" data-a="go" data-v="plus">${FB}${fn} <span class="ptag">PLUS</span></button>`; }
 function viewPlus(){ const p = PLUS.ficha, pr = BILL && BILL.precios && BILL.precios.plus;
   return back('turno') + `<section class="sheet"><h2>${p.t}</h2><div class="form" style="border:0;padding-top:0"><ul class="plist">${p.l.map(x => `<li>${x}</li>`).join('')}</ul>
-    <p class="big" style="margin-top:14px">${pr ? money(pr) : 'Lo mismo que un mes de tu app'}</p><p class="mut">Pago único, lo mismo que un mes. Queda activado para siempre.</p>
+    <p class="big" style="margin-top:14px">${pr ? money(pr) : 'Lo mismo que un mes de tu app'}</p><p class="mut">Cada 6 meses, lo mismo que un mes. Es un solo pago, sin renovación automática: si no te sirve, no lo renovás.</p>${BILL && BILL.plusVence && BILL.plusVence.ficha ? `<p class="mut">Activo hasta el ${BILL.plusVence.ficha.split('-').reverse().join('/')}. Si lo renovás ahora, los 6 meses se suman desde esa fecha.</p>` : ''}
     <button class="btn w gap" data-a="plusbuy" data-v="ficha">Activar el Plus</button><button class="btn o w gap" data-a="go" data-v="turno">Ahora no</button></div></section>`; }
 function plusBuy(k, b){ if(DEMO){ S.cfg.demoPlus = Object.assign({}, S.cfg.demoPlus, {[k]:true}); save(); toast('En la muestra se activa gratis para que lo veas.'); A.scr = 'turno'; renderPanel(); } }
 function fichasDe(tu){ return (S.fichas||[]).filter(f => samePac(f, tu)).sort((a,b) => b.date.localeCompare(a.date)); }
@@ -1250,7 +1261,17 @@ function renderPanel(){ const el = $('#panel'); if(OWN>=0 && CUR===null){ CUR = 
   renderPanel0();
   if(!A.ok) el.insertAdjacentHTML('afterbegin', brand(true) + (OWN>=0 ? '' : `<button class="back" data-ld="unwho">Volver</button>`));
   else if(A.scr==='home' && Date.now()-LAST>45000){ LAST = Date.now(); refresh(); }
+  if(A.ok && A.scr==='home') plusAvisoLD(el);
 }
+/*PLUS-SEM LD v1*/
+function plusAvisoLD(el){ if(DEMO || !BILL || BILL.prueba_hasta && !BILL.pagado_hasta || el.querySelector('#plusAviso')) return; const v = (BILL.plusVence || {}).ficha || '', p = PLUS.ficha;
+  const lim = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); let h = '';
+  if(hasPlus('ficha') && v && v <= lim) h = `<h2>Tu Plus vence el ${v.split('-').reverse().join('/')}</h2><p class="mut">Renovalo para seguir usándolo: son 6 meses más, que se suman desde el vencimiento.</p><button class="btn w gap" data-a="go" data-v="plus">Renovar el Plus</button>`;
+  else if(!hasPlus('ficha')){ let no = ''; try{ no = localStorage.getItem('ld_plus_no') || ''; }catch(e){} if(no && Date.now() - Number(no) < 30 * 864e5) return;
+    h = `<h2>Plus: ${esc(p.t)}</h2><ul class="plist">${p.l.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn w gap" data-a="go" data-v="plus">Ver el Plus</button><button class="btn o w gap" data-plusno="1">Ahora no</button>`; }
+  if(!h) return; const top = el.querySelector('.ptop'), d = document.createElement('section'); d.className = 'sheet'; d.id = 'plusAviso'; d.innerHTML = h;
+  if(top && top.nextSibling) top.parentNode.insertBefore(d, top.nextSibling); else el.prepend(d); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-plusno]'); if(!b) return; try{ localStorage.setItem('ld_plus_no', String(Date.now())); }catch(err){} const z = document.getElementById('plusAviso'); if(z) z.remove(); });
 // ----- Mis datos: foto, especialidades y WhatsApp propio (el nombre no se cambia) -----
 const tagRow = x => `<div class="orow tg"><span class="tgi">${esc(x)}</span><button class="btn del sm" data-ld="tagdel">Quitar</button></div>`;
 function viewMas(){ const c = S.cfg;
@@ -1566,14 +1587,91 @@ if(MUES){ new MutationObserver(() => { const m = [...D.querySelectorAll('#panel 
 addEventListener('online', subir); setInterval(subir, 30000); setTimeout(subir, 1500);
 if(pendientes()) setTimeout(() => { if(!SUBE && pendientes()) aviso('Sin conexión: se guarda cuando vuelva.'); }, 2500);
 })();</script>
-<script>/*NAV v1*/ (function(){
+<script>window.DECO3_IMG = window.DECO3_IMG || '/deco3/';
+/*DECO3 v1*/ /* DECORACIONES DE TEMPORADA, ESTILO NUEVO (Dardo 05/12 16:23-18:58): la pantalla cambia de clima entero.
+   Fondo, texto, tarjetas y botones toman la paleta de la fecha, abajo va una escena grande y arriba un adorno en cada esquina.
+   Piezas hechas con ChatGPT (deco3/<fecha>_escena.webp y <fecha>_esquina.webp). Un solo módulo para las tres familias de apps:
+   'nav' (LD y Andrea), 'pedidos' (encargo y menú) y 'turnos' (servicio y ficha). Cada familia nombra distinto sus colores: MAPA los traduce.
+   Salud (odontólogos, psicólogos y afines) usa 6 fechas; comercial, las 9 (Dardo 05/12 16:25). Lo decide el servidor; acá solo se dibuja.
+   No toca datos ni botones: las piezas son imágenes con pointer-events:none. Ventana: 30 días antes a 7 después (igual que el servidor). */
+(function(){ if(window.DECO3) return; var D = document;
+var TEMAS = {"navidad":{"fondo":"#062D21","texto":"#FFF5DB","suave":"#D9DFC5","tarjeta":"#103E2F","borde":"#78977E","boton":"#F1D697","botonTxt":"#142C20"},"pascuas":{"fondo":"#F9EFD9","texto":"#17372B","suave":"#3A5548","tarjeta":"#FFFAF0","borde":"#8E9B81","boton":"#1A4935","botonTxt":"#FFFAF0"},"sanvalentin":{"fondo":"#F9E2E6","texto":"#56152A","suave":"#743047","tarjeta":"#FFF2F4","borde":"#BB7888","boton":"#821632","botonTxt":"#FFF7F8"},"halloween":{"fondo":"#100D10","texto":"#FFF4E8","suave":"#E0C8B7","tarjeta":"#211820","borde":"#967263","boton":"#FFC076","botonTxt":"#2B1710"},"mayo25":{"fondo":"#E2F1FC","texto":"#102F50","suave":"#305676","tarjeta":"#F4FAFF","borde":"#749AB7","boton":"#153E67","botonTxt":"#FFFFFF"},"julio9":{"fondo":"#081C39","texto":"#FFF5DF","suave":"#CCDDF2","tarjeta":"#132F53","borde":"#7F9CBF","boton":"#F5D697","botonTxt":"#102747"}};
+var SALUD = ['navidad', 'sanvalentin', 'pascuas', 'mayo25', 'julio9', 'halloween'];
+var TODAS = ['navidad', 'sanvalentin', 'pascuas', 'mayo25', 'julio9', 'halloween'];   /* Dardo 05/12 21:12: sin Padre, Madre ni Niño */
+var NOMBRE = {navidad: 'Navidad', halloween: 'Halloween', pascuas: 'Pascuas', sanvalentin: 'San Valentín', mayo25: '25 de Mayo', julio9: '9 de Julio'};
+/* colores de cada familia -> clave de la paleta (fondo, texto, suave, tarjeta, borde, boton, botonTxt) */
+var MAPA = {
+  nav: {'--bg': 'fondo', '--paper': 'tarjeta', '--ink': 'texto', '--mut': 'suave', '--line': 'borde', '--pet': 'boton', '--pet2': 'boton', '--off': 'suave', '--ambbg': 'tarjeta', '--amb': 'boton'},
+  turnos: {'--we-m-fondo': 'fondo', '--we-m-tarjeta': 'tarjeta', '--we-m-tinta': 'texto', '--we-m-suave': 'suave', '--we-m-acento': 'boton', '--we-m-acento-txt': 'botonTxt', '--we-m-borde': 'borde', '--we-m-titulo': 'texto',
+    '--f': 'fondo', '--c': 'tarjeta', '--x': 'texto', '--s': 'suave', '--t': 'boton', '--at': 'botonTxt', '--l': 'borde', '--ti': 'texto'},
+  pedidos: {'--fondo': 'fondo', '--fondo2': 'tarjeta', '--fondo-2': 'tarjeta', '--tinta': 'texto', '--suave': 'suave', '--borde': 'borde', '--acento': 'boton', '--acento-txt': 'botonTxt', '--sobre-acento': 'botonTxt',
+    '--titulo': 'texto', '--we-tinta': 'texto', '--we-acento': 'boton', '--we-acento-txt': 'botonTxt', '--we-borde': 'borde', '--we-fondo': 'tarjeta'}};
+/* fecha de cada festividad (misma cuenta que el servidor: decoFecha) */
+function pascua(y){ var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+  l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mes - 1, dia); }
+function domingo(y, mes, n){ var d1 = new Date(y, mes - 1, 1), w = d1.getDay(); return new Date(y, mes - 1, 1 + ((7 - w) % 7) + (n - 1) * 7); }
+function fecha(id, y){ return {navidad: new Date(y, 11, 25), halloween: new Date(y, 9, 31), pascuas: pascua(y), sanvalentin: new Date(y, 1, 14), padre: domingo(y, 6, 3), madre: domingo(y, 10, 3), nino: domingo(y, 8, 3), mayo25: new Date(y, 4, 25), julio9: new Date(y, 6, 9)}[id]; }
+function ventana(id, hoy){ hoy = hoy || new Date(); var t = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()); if(!NOMBRE[id]) return null;
+  for(var y = t.getFullYear() - 1; y <= t.getFullYear() + 1; y++){ var f = fecha(id, y), a = new Date(f.getFullYear(), f.getMonth(), f.getDate() - 30), b = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 7); if(t >= a && t <= b) return {desde: a, hasta: b, fecha: f}; }
+  return null; }
+function activa(id, hoy){ return !!ventana(id, hoy); }
+/* la temporada de hoy (para "No me interesa por ahora"): '<fecha>-<año de la fecha>' o '' */
+function temporada(lista, hoy){ lista = lista || TODAS; for(var i = 0; i < lista.length; i++){ var v = ventana(lista[i], hoy); if(v) return lista[i] + '-' + v.fecha.getFullYear(); } return ''; }
+function activaDe(lista, hoy){ lista = lista || TODAS; for(var i = 0; i < lista.length; i++) if(ventana(lista[i], hoy)) return lista[i]; return ''; }
+var BASE = window.DECO3_IMG || 'deco3/';
+var CSS = 'html.d3on body{overflow-x:clip}html.d3on .cPie{background:transparent!important;border-color:transparent!important}html.d3on .wefoot,html.d3on .wefoot a{color:var(--d3-texto)!important}html.d3on .d3esq{position:absolute;top:0;width:min(24vw,112px);height:auto;pointer-events:none;z-index:1}html.d3on .d3esq.i{left:-12px}html.d3on .d3esq.d{right:-12px;transform:scaleX(-1)}'
+  + 'html.d3on .d3esc{display:block;width:100%;max-width:560px;height:auto;margin:18px auto 0;pointer-events:none;position:relative;z-index:0}'
+  + 'html.d3on body{background:var(--d3-fondo);color:var(--d3-texto)}html.d3on .d3raiz{position:relative}'
+  + 'html.d3on body.d3raiz,html.d3on body.d3raiz #tv,html.d3on body.d3raiz main{background-image:none!important;background-color:var(--d3-fondo)!important}';
+var ACT = '', FAM = '', RAIZ = null;
+function hex(h){ h = String(h || '').replace('#', ''); return h.length === 3 ? h.split('').map(function(x){ return x + x; }).join('') : h; }
+function lum(h){ h = hex(h); var c = [0, 2, 4].map(function(i){ var x = parseInt(h.substr(i, 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function estilo(id, fam){ var T = TEMAS[id], M = MAPA[fam] || {}, v = ['--d3-fondo:' + T.fondo, '--d3-texto:' + T.texto], w = [];
+  Object.keys(M).forEach(function(k){ v.push(k + ':' + T[M[k]]); w.push(k + ':' + T[M[k]] + '!important'); });
+  /* pedidos y turnos redefinen sus colores en contenedores de adentro (la familia del estilo): ahí también manda la paleta */
+  if(fam !== 'nav') return 'html.d3on{' + v.join(';') + '}html.d3on body,html.d3on body *:not(.we-cartel-caja):not(.we-cartel-caja *){' + w.join(';') + '}';
+  var extra = fam === 'nav' ? 'html.d3on #site .btn,html.d3on #site button.pri,html.d3on #site [data-prim="1"]{color:' + T.botonTxt + '}' : '';
+  return 'html.d3on{' + v.join(';') + '}' + extra; }
+/* aplicar(id, {familia, raiz, logo}) — raiz: el contenedor de la pantalla del cliente; logo: selector de un logo de un solo color (LD) que se invierte en las paletas oscuras */
+function aplicar(id, op){ op = op || {}; if(!TEMAS[id]) return quitar(); var raiz = op.raiz || D.body, fam = op.familia || 'turnos';
+  if(ACT === id && FAM === fam && RAIZ === raiz && raiz.querySelector('.d3esc')) return true;
+  quitar(); ACT = id; FAM = fam; RAIZ = raiz; var T = TEMAS[id], osc = lum(T.fondo) < .2;
+  var s = D.getElementById('d3Css'); if(!s){ s = D.createElement('style'); s.id = 'd3Css'; D.head.appendChild(s); } s.textContent = CSS + estilo(id, fam);
+  D.documentElement.classList.add('d3on'); D.documentElement.classList.toggle('d3osc', osc); D.documentElement.dataset.d3 = id;
+  raiz.classList.add('d3raiz');
+  raiz.insertAdjacentHTML('afterbegin', '<img class="d3esq i" src="' + BASE + id + '_esquina.webp" alt="" aria-hidden="true"><img class="d3esq d" src="' + BASE + id + '_esquina.webp" alt="" aria-hidden="true">');
+  if(op.debajo){ var dj = D.querySelector(op.debajo); if(dj){ var y = dj.getBoundingClientRect().bottom + (window.scrollY || 0); [].forEach.call(raiz.querySelectorAll('.d3esq'), function(x){ x.style.top = Math.max(0, Math.round(y)) + 'px'; }); } }   /* las esquinas no tapan el cartel de instalar */
+  var antes = op.antes ? raiz.querySelector(op.antes) : null, esc = '<img class="d3esc" src="' + BASE + id + '_escena.webp" alt="" aria-hidden="true">';
+  if(antes) antes.insertAdjacentHTML('beforebegin', esc); else raiz.insertAdjacentHTML('beforeend', esc);
+  /* logos: por CSS (la pantalla se redibuja y las clases se pierden). Un logo de un solo color (LD) se invierte en las paletas oscuras; los demás llevan una placa clara */
+  if(osc) s.textContent += (op.logo ? op.logo.split(',').map(function(x){ return 'html.d3osc ' + x.trim(); }).join(',') + '{filter:invert(1) hue-rotate(180deg)}' : '')
+    + (op.placa ? op.placa.split(',').map(function(x){ return 'html.d3osc ' + x.trim(); }).join(',') + '{background:#fff;border-radius:14px;padding:6px}' : '');
+  var mt = D.querySelector('meta[name="theme-color"]'); if(mt){ if(!mt.dataset.d3) mt.dataset.d3 = mt.content; mt.content = T.fondo; }
+  capas(raiz, T); setTimeout(function(){ if(ACT === id) capas(raiz, T); }, 400);
+  return true; }
+/* Dardo 05/12 21:09: los adornos de las esquinas van DETRÁS del logo y de los textos. Lo de la pantalla queda en una capa de arriba;
+   si un contenedor tiene el mismo color que el fondo de la fecha, se vuelve transparente para que el adorno se vea detrás (no cambia nada a la vista). */
+function rgbTxt(h){ h = h.replace('#', ''); return 'rgb(' + parseInt(h.slice(0, 2), 16) + ', ' + parseInt(h.slice(2, 4), 16) + ', ' + parseInt(h.slice(4, 6), 16) + ')'; }
+function capas(raiz, T){ var f = rgbTxt(T.fondo); [].forEach.call(raiz.children, function(e){ if(e.matches('.d3esq,.d3esc,script,style')) return; var cs = getComputedStyle(e);
+  if(cs.position === 'static'){ e.style.position = 'relative'; e.style.zIndex = '2'; e.dataset.d3z = '1'; } }); [].forEach.call(raiz.querySelectorAll('*'), function(e){ if(e.matches('.d3esq,.d3esc') || e.dataset.d3b) return; if(getComputedStyle(e).backgroundColor === f){ e.style.setProperty('background-color', 'transparent', 'important'); e.dataset.d3b = '1'; } }); }
+function quitar(){ var h = D.documentElement; if(!h.classList.contains('d3on') && !ACT) return false;
+  [].forEach.call(D.querySelectorAll('.d3esq,.d3esc'), function(x){ x.remove(); });
+  [].forEach.call(D.querySelectorAll('[data-d3z]'), function(x){ x.style.position = ''; x.style.zIndex = ''; delete x.dataset.d3z; }); [].forEach.call(D.querySelectorAll('[data-d3b]'), function(x){ x.style.removeProperty('background-color'); delete x.dataset.d3b; }); [].forEach.call(D.querySelectorAll('.d3raiz'), function(x){ x.classList.remove('d3raiz'); });
+  h.classList.remove('d3on', 'd3osc'); delete h.dataset.d3; var s = D.getElementById('d3Css'); if(s) s.textContent = '';
+  var mt = D.querySelector('meta[name="theme-color"]'); if(mt && mt.dataset.d3){ mt.content = mt.dataset.d3; delete mt.dataset.d3; }
+  ACT = ''; FAM = ''; RAIZ = null; return false; }
+window.DECO3 = {TEMAS: TEMAS, SALUD: SALUD, TODAS: TODAS, NOMBRE: NOMBRE, ventana: ventana, activa: activa, activaDe: activaDe, temporada: temporada, aplicar: aplicar, quitar: quitar, actual: function(){ return ACT; }, lum: lum};
+})(); /*DECO3 fin*/
+
+/*NAV v1*/ (function(){
 /* Decoración festiva. Precios y compra SIEMPRE desde el servidor (acciones decoPrecios y decoLink).
    En la vista previa (window.NAV_SIM) el servidor se simula acá; nunca se llama al real. */
 const $ = s => document.querySelector(s), el = id => document.getElementById(id);
 const money = n => '$' + Number(n||0).toLocaleString('es-AR');
 const SIM = window.NAV_SIM || null;
 const FEST = {navidad:{n:'Navidad', d:[11,25], h:[0,1]}};   /* se prende 30 días antes (25/11) y se apaga 7 días después (1/1) */
-function activa(k){ const f = FEST[k]; if(!f) return false; const t = new Date(), y = t.getFullYear();
+function activa(k){ if(k!=='navidad') return !!(window.DECO3 && DECO3.activa(k));   /* DECO3 (05/12): las otras fechas de salud */
+  const f = FEST[k]; if(!f) return false; const t = new Date(), y = t.getFullYear();
   const ini = new Date(t.getMonth() < 6 ? y-1 : y, f.d[0]-1, f.d[1]), fin = new Date(t.getMonth() < 6 ? y : y+1, f.h[0], f.h[1], 23, 59);
   return t >= ini && t <= fin; }
 async function srv(body){
@@ -1638,8 +1736,10 @@ function medir(){ const s = el('site'), d = s && s.querySelector('.ndeco'); if(!
 async function decorarSitio(){ const s = el('site'), n = pantalla(), quien = n ? n + '|' + proDe(n) : '';
   const deco = n ? (await compradas(n)).find(k => activa(k)) : null;
   { const n2 = pantalla(); if((n2 ? n2 + '|' + proDe(n2) : '') !== quien) return; }   /* NAV v4.1 (04/12, Daniela en prueba se veía con la Navidad de la portada): si mientras se esperaba al servidor cambió la pantalla o la profesional, esta respuesta no decora nada; la pantalla nueva decide con lo suyo */
-  if(s && s.dataset.navq !== quien){ s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); s.dataset.navq = quien; }   /* cambió de pantalla o de profesional: se saca y se vuelve a decidir */
-  document.documentElement.classList.toggle('navOn', !!deco);
+  if(s && s.dataset.navq !== quien){ s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); s.dataset.navq = quien; if(window.DECO3) DECO3.quitar(); }   /* cambió de pantalla o de profesional: se saca y se vuelve a decidir */
+  document.documentElement.classList.toggle('navOn', deco==='navidad');
+  if(deco && deco!=='navidad'){ if(s) s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); if(window.DECO3 && s) DECO3.aplicar(deco, {familia:'nav', raiz:s, logo:LOGO3, antes:'.addr'}); return; }   /* DECO3: paleta entera + escena + esquinas */
+  if(window.DECO3) DECO3.quitar();
   if(!deco){ if(s) s.querySelectorAll('.ndeco,.ncor').forEach(x => x.remove()); return; }
   if(!s || s.querySelector('.ndeco')) return;
   s.insertAdjacentHTML('afterbegin', piezas());
@@ -1647,13 +1747,21 @@ async function decorarSitio(){ const s = el('site'), n = pantalla(), quien = n ?
   medir(); s.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', medir, {once:true})); }
 addEventListener('resize', () => { clearTimeout(medir.t); medir.t = setTimeout(medir, 120); });
 
+/* DECO3 (05/12): ayudas de la tarjeta y de las hojas para las fechas que no son Navidad */
+const LOGO3 = '#site .lg';   /* el logo de LD es de un solo color: en las paletas oscuras se invierte */
+const nomF = k => (window.DECO3 && DECO3.NOMBRE[k]) || 'Navidad';
+const fa3 = () => activa('navidad') || !window.DECO3 ? '' : DECO3.activaDe(DECO3.SALUD);
+const IMG3 = () => window.DECO3_IMG || '/deco3/';
+const mini3 = k => { const T = DECO3.TEMAS[k] || {}; return `<div class="navMini d3m" aria-hidden="true" style="background:${T.fondo};overflow:hidden;position:relative"><img src="${IMG3()}${k}_escena.webp" alt="" style="position:absolute;left:0;bottom:0;width:100%;height:auto"></div>`; };
+const cab3 = () => { const k = fa3(); return k ? `<img class="hgi" src="${IMG3()}${k}_esquina.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMG3()}${k}_esquina.webp" alt="" aria-hidden="true" style="transform:scaleX(-1)">` : `<img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true">`; };
+const co3 = () => { const k = fa3(); return k ? `<img class="hco" src="${IMG3()}${k}_escena.webp" alt="" aria-hidden="true">` : `<img class="hco" src="${IMGB}co.webp" alt="" aria-hidden="true">`; };
 /* ---------- panel: tarjeta ---------- */
 const NOMBRE = 'Decorá tu página para Navidad';
 function mini(){ const ps = (typeof PROS!=='undefined' ? PROS.filter(p => p.alta===undefined || p.alta==='activo') : []).slice(0,2);
   const nom = (document.title || '').split(/[·.|]/)[0].trim() || 'Tu consultorio';
   return `<div class="navMini" aria-hidden="true"><img class="mgi" src="${IMGB}gi.webp" alt=""><img class="mgd" src="${IMGB}gd.webp" alt=""><img class="mes" src="${IMGB}ed.webp" alt=""><img class="mes r" src="${IMGB}ed.webp" alt=""><p>${nom}</p><div class="md">${ps.map(p => `<div class="mc"><i>${p.mono||p.name[0]}</i><b>${p.name.split(' ')[0]}</b><u></u></div>`).join('')}</div><img class="mco" src="${IMGB}co.webp" alt=""></div>`; }
 /* NAV v5 (Dardo 04/12 21:48): 'No me interesa por ahora' achica la tarjeta a una línea hasta la próxima temporada (servidor decoAchica + este celular) */
-const tempK = () => { if(!activa('navidad')) return ''; const t = new Date(); return 'navidad-' + (t.getMonth() < 6 ? t.getFullYear()-1 : t.getFullYear()); };
+const tempK = () => { if(activa('navidad')){ const t = new Date(); return 'navidad-' + (t.getMonth() < 6 ? t.getFullYear()-1 : t.getFullYear()); } return window.DECO3 ? DECO3.temporada(DECO3.SALUD) : ''; };   /* DECO3: la temporada de cualquier fecha de salud */
 const cliK = () => { try{ const i = (typeof OWN!=='undefined' && OWN>=0) ? OWN : (typeof CUR!=='undefined' && CUR!=null ? CUR : 0); return (typeof UNA!=='undefined' && UNA) ? CLIENT : PROS[i].c; }catch(e){ return 'x'; } };   /* el NAV de LD en vivo no tiene UNA (es de Andrea) */
 const achL = () => { try{ return localStorage.getItem('navach|' + cliK()) || ''; }catch(e){ return ''; } };
 const achG = k => { try{ localStorage.setItem('navach|' + cliK(), k); }catch(e){} };
@@ -1665,15 +1773,15 @@ async function achSrv(){ const c = cliK(); if(ACHS[c]) return; ACHS[c] = 1; let 
 async function noInteresa(){ const k = tempK() || 'navidad'; achG(k); cerrar(); retarjeta(); try{ await srv({a:'decoAchica', k}); }catch(e){} }
 function tarjeta(){ const pn = el('panel'); if(!pn || pn.hidden || pn.querySelector('.navCard,.navLine')) return;
   const h = pn.querySelector('.ptop h1'); if(!h || !/agenda/i.test(h.textContent)) return;
-  if(!activa('navidad') && !SIM) return;
+  const FA = activa('navidad') ? 'navidad' : (window.DECO3 ? DECO3.activaDe(DECO3.SALUD) : ''); if(!FA && !SIM) return; const FN = nomF(FA || 'navidad');
   const ref = pn.querySelector('h2.sec') || pn.querySelector('[data-a="wnew"]'); if(!ref) return;
   if(achicada()){ ref.insertAdjacentHTML('beforebegin', `<section class="navLine" aria-label="Decorá tu página"><p>Decorá tu página</p><button type="button" class="btn o sm" data-nav="ver">Ver</button></section>`); achSrv(); return; } achSrv();
-  ref.insertAdjacentHTML('beforebegin', `<section class="navCard" aria-label="${NOMBRE}"><p class="navK">Nuevo · Navidad</p><div class="navRow">${mini()}<h2>${NOMBRE}</h2></div><p class="navTx">Tu Link de turnos con detalles navideños, en la portada y en la página de cada profesional. Se prende y se apaga sola.</p><button type="button" class="btn w" data-nav="ver">Ver opciones</button></section>`); }
+  ref.insertAdjacentHTML('beforebegin', `<section class="navCard" aria-label="Decorá tu página para ${FN}"><p class="navK">Nuevo · ${FN}</p><div class="navRow">${!FA || FA==='navidad' ? mini() : mini3(FA)}<h2>Decorá tu página para ${FN}</h2></div><p class="navTx">Tu Link de turnos ${!FA || FA==='navidad' ? 'con detalles navideños' : 'decorado para ' + FN}, en la portada y en la página de cada profesional. Se prende y se apaga sola.</p><button type="button" class="btn w" data-nav="ver">Ver opciones</button></section>`); }
 
 /* ---------- hojas ---------- */
 function cerrar(){ ['navD','navP'].forEach(i => { const e = el(i); if(e) e.remove(); }); }
 function hoja(id, html){ cerrar(); const d = document.createElement('div'); d.id = id; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
-  d.innerHTML = `<div class="cb"><img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true">${html}</div>`; d.addEventListener('click', e => { if(e.target===d) cerrar(); }); document.body.appendChild(d); return d; }
+  d.innerHTML = `<div class="cb">${cab3()}${html}</div>`; d.addEventListener('click', e => { if(e.target===d) cerrar(); }); document.body.appendChild(d); return d; }
 async function opciones(dest){ const d = hoja('navD', '<h2>Decorá tu página</h2><p class="navLd">Cargando precios…</p>');
   let j = null; try{ j = await srv({a:'decoPrecios'}); }catch(e){}
   if(!j || !j.ok){ d.querySelector('.cb').innerHTML = '<h2>Decorá tu página</h2><p class="sb">No se pudieron cargar los precios. Probá de nuevo en un rato.</p><button type="button" class="btn o w gap" data-nav="x">Cerrar</button>'; return; }
@@ -1685,7 +1793,7 @@ async function opciones(dest){ const d = hoja('navD', '<h2>Decorá tu página</h
   const ven = x => x.desde && x.hasta ? `Se prende cada año del ${dm(x.desde)} al ${dm(x.hasta)}.` : '';
   const fe = x => `<section class="navOp${dest===x.k?' dest':''}"><p class="navK">${fs.length>1?'Fecha suelta':'Solo esta fecha'}</p><h3>${x.nombre}</h3><p>${ven(x)}</p>${pr(x)}<p class="mu" style="font-size:15px">Queda para todos los años.</p><button type="button" class="btn w" data-nav="buy" data-k="${x.k}">Comprar ${x.nombre}</button></section>`;
   const pr = x => `<p class="pr">${x.antes>x.precio?`<s>${money(x.antes)}</s> `:''}${money(x.precio)} <small>pago único</small></p>${x.antes>x.precio&&x.lanz?`<span class="lz">${x.lanz}</span>`:''}`;
-  d.querySelector('.cb').innerHTML = `<img class="hgi" src="${IMGB}gi.webp" alt="" aria-hidden="true"><img class="hgd" src="${IMGB}gd.webp" alt="" aria-hidden="true"><h2>Decorá tu página</h2><img class="hco" src="${IMGB}co.webp" alt="" aria-hidden="true"><p class="sb">Así se ve en tu Link de turnos, en la portada y en la página de cada profesional. Se prende sola 30 días antes de la fecha y se apaga 7 días después.</p>
+  d.querySelector('.cb').innerHTML = `${cab3()}<h2>Decorá tu página</h2>${co3()}<p class="sb">Así se ve en tu Link de turnos, en la portada y en la página de cada profesional. Se prende sola 30 días antes de la fecha y se apaga 7 días después.</p>
     ${fs.map(fe).join('')}
     <section class="navOp${dest==='festividades'?' dest':''}"><p class="navK">Paquete completo</p><h3>Festividades</h3><ul class="navLs">${(f.incluye||[]).map(x => `<li>${x}</li>`).join('')}</ul>${pr(f)}${ahorro>0?`<span class="ah">Te ahorrás ${money(ahorro)}</span>`:''}<button type="button" class="btn w" data-nav="buy" data-k="festividades">Comprar Festividades</button></section>
     <button type="button" class="btn o w gap" data-nav="no">No me interesa por ahora</button>`; }
