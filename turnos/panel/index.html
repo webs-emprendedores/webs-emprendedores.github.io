@@ -898,6 +898,7 @@ html.tu3-prev #weCartel{display:none!important}
 .tu3act-in h2{margin:0 0 6px;font-size:24px}.tu3act-in label{display:block;margin:14px 0 6px;font-size:15px;color:#c9ccd6}
 .tu3act-in input{width:100%;min-height:48px;border-radius:12px;border:1px solid #3a3f4d;background:#12141b;color:#fff;font-size:18px;padding:0 14px;box-sizing:border-box}
 .tu3act-in .btn{display:block;width:100%;min-height:50px;margin-top:12px}.tu3act-err{color:#ff9b9b;min-height:1em;margin:10px 0 0}.tu3act-sub{text-align:center;color:#a9adba;font-size:14px;margin:8px 0 0}
+.tu3act-bases{margin:14px 0 0;font-size:14px;color:#c9ccd6}.tu3act-bases summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tu3act-bases ol{padding-left:20px;margin:4px 0 0}
 </style>
 </head><body><div id="weCartel"></div><div id="cuenta" hidden></div>
 <main>
@@ -2149,6 +2150,7 @@ tu3IdnCarga();
 if(ROL === 'panel'){
   const tu3P = 'we_' + (WE.cfg.c || 'x') + '_', tu3Al = (() => { try{ const a = new URLSearchParams(location.search).get('alta') || ''; return /^[A-Za-z0-9]{8}$/.test(a) ? a.toUpperCase() : ''; }catch(e){ return ''; } })();
   const tu3LG = k => { try{ return JSON.parse(localStorage.getItem(tu3P + k)); }catch(e){ return null; } }, tu3LS = (k, v) => { try{ v === null ? localStorage.removeItem(tu3P + k) : localStorage.setItem(tu3P + k, JSON.stringify(v)); }catch(e){} };
+  const bases0 = bases; bases = function(){ if(D.documentElement.classList.contains('tu3-prev')){ APP.hidden = false; return panRender(); } return bases0(); };   /* en modo prueba las bases se aceptan al activar */
   const tu3Barra = () => { if(q('#tu3prev')) return; D.documentElement.classList.add('tu3-prev'); const b = D.createElement('div'); b.id = 'tu3prev'; b.className = 'tu3prev-b';
     b.innerHTML = '<div><b>Modo prueba</b><span>Tus cambios están guardados.</span></div><button type="button" class="btn" data-tu3="activar">Activar mi página</button>'; D.body.insertBefore(b, D.body.firstChild); };
   const tu3SacaBarra = () => { const b = q('#tu3prev'); if(b) b.remove(); D.documentElement.classList.remove('tu3-prev'); tu3LS('altaprev', null); };
@@ -2164,7 +2166,7 @@ if(ROL === 'panel'){
     x.innerHTML = `<div class="tu3act-in" role="dialog" aria-label="Hacé tuya esta página"><h2>Hacé tuya esta página</h2><p>Creá una clave para proteger tu agenda y empezá tu prueba gratis.</p>
       <label for="tu3n1">Tu clave (6 a 8 números)</label><input id="tu3n1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
       <label for="tu3n2">Repetí tu clave</label><input id="tu3n2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
-      <p class="tu3act-err" id="tu3aerr" role="alert"></p><button type="button" class="btn" id="tu3ago">Activar mi prueba gratis</button><p class="tu3act-sub">Sin tarjeta. Sin compromiso.</p><button type="button" class="btn o" id="tu3ano">Ahora no</button></div>`;
+      <details class="tu3act-bases"><summary>Al activar aceptás las bases y condiciones</summary><ol><li>Tu link es para que tus clientes saquen turno. Cada pedido queda pendiente hasta que lo aceptás o lo rechazás.</li><li>Los datos de tus clientes los ves solo vos y se usan únicamente para darles el turno.</li><li>La app usa servicios de terceros, como Google. Si alguno falla, la app guarda lo pedido y lo manda sola cuando vuelve.</li><li>Podés dejar de usar el servicio cuando quieras.</li></ol></details><p class="tu3act-err" id="tu3aerr" role="alert"></p><button type="button" class="btn" id="tu3ago">Activar mi prueba gratis</button><p class="tu3act-sub">Sin tarjeta. Sin compromiso.</p><button type="button" class="btn o" id="tu3ano">Ahora no</button></div>`;
     D.body.appendChild(x); const er = m => { q('#tu3aerr').textContent = m; };
     q('#tu3ano').onclick = () => x.remove(); setTimeout(() => { try{ q('#tu3n1').focus(); }catch(e){} }, 50);
     q('#tu3ago').onclick = async ev => { const a = q('#tu3n1').value.trim(), b2 = q('#tu3n2').value.trim();
@@ -2173,7 +2175,7 @@ if(ROL === 'panel'){
       if(!al) return er('Tu link para activar venció. Escribinos a @webs.emprendedores y te mandamos uno nuevo.');
       const bt = ev.target; bt.disabled = true; bt.textContent = 'Activando…'; const r = await WE.red({a: 'pinAlta', c: WE.cfg.c, codigo: al, newPin: a, dev: WE.dev}); bt.disabled = false; bt.textContent = 'Activar mi prueba gratis';
       if(!r || !r.ok) return er(r && r.offline ? 'Sin conexión. Probá de nuevo.' : (r && r.msg) || 'No se pudo activar.');
-      if(r.pses) tu3LS('pses', r.pses); tu3SacaBarra();
+      if(r.pses) tu3LS('pses', r.pses); tu3SacaBarra(); try{ await WE.api({a: 'tnBases', acepto: true, version: T.basesV}, {panel: true}); }catch(e){}
       x.querySelector('.tu3act-in').innerHTML = '<h2>Ya podés recibir turnos</h2><p>Tu página está activa. Compartila con tus clientes.</p><button type="button" class="btn" data-we-copiar-link>Compartir mi página</button><button type="button" class="btn o" id="tu3fin">Ir a mi agenda</button>';
       q('#tu3fin').onclick = () => location.reload(); }; }
 }
