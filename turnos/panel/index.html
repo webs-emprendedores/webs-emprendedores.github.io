@@ -2090,7 +2090,6 @@ if(ROL === 'cli' || ROL === 'cons'){ D.documentElement.classList.add('tu3-pub');
    bg fondo), un fondo propio (leopardo, puntos o liso), su logo en un círculo con destellos, las frases de su bio (etiqueta, f1, f2 y sub), los servicios
    en tarjetas con ícono y descripción, y fotos de sus trabajos. El funcionamiento (agenda, datos, avisos, Mis turnos, panel) es el mismo de siempre.
    /turnos/idn/<cliente>.json = {c1, c2, c3, bg, fondo, etiqueta, f1, f2, sub, titulo, bajada, galTit, fotos:['1.jpg'], sv:{<id del servicio>: {d: descripción, i: ícono}}} */
-tu3IdnCarga();
 const TU3_ICO = {esmalte: '<path d="M9 3h6v6H9zM7 9h10l2 3v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8zM8 15h8"/>', brillo: '<path d="M12 2c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9zM19 3v4M17 5h4"/>',
   una: '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M7 13c3-2 7-2 10 0"/>', estrella: '<path d="M12 2l2.7 6.5 7 .5-5.4 4.7 1.7 6.8-6-3.6-6 3.6 1.7-6.8L2.3 9l7-.5z"/>',
   tijera: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/>', corazon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -2126,6 +2125,7 @@ function tu3CabIdn(i){ const nom = tu3Nom(), lg = tu3Logo(), logo = tu3LogoHTML(
 function tu3GalIdn(i){ const F = (Array.isArray(i.fotos) ? i.fotos : []).filter(f => /^[a-z0-9_-]{1,40}\.(jpe?g|png|webp)$/.test(String(f || ''))).slice(0, 4).map(f => '/turnos/idn/' + TU3_IDN_ID + '/' + f); if(!F.length) return '';
   const ig = String(negocio().ig || '').replace(/^@/, '').replace(/[\/?#].*$/, '');
   return `<section class="idn-gal"><div class="idn-gh"><h2>${E(i.galTit || 'Nuestros trabajos')}</h2>${ig ? `<a href="https://instagram.com/${E(ig)}" target="_blank" rel="noopener">Ver más ↗</a>` : ''}</div><div class="idn-g">${F.map(f => `<img src="${E(f)}" alt="Trabajo de ${E(tu3Nom())}" loading="lazy">`).join('')}</div></section>`; }
+tu3IdnCarga();
 
 if(ROL === 'cons'){ WE.alVolver(() => {}); consInicio(); }
 else if(ROL === 'sec'){ APP.hidden = true; WE.panel.arranque(q('#clave'), secCargar); setInterval(() => { if(!D.hidden && SEC.P && !ocupado()) secCargar(); }, 60000); }
