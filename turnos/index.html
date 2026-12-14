@@ -882,6 +882,11 @@ html.idn .btn:not(.o){background:var(--i1);color:#fff;border-color:var(--i1);box
 .idn-gal{margin:30px 0 8px}.idn-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .idn-gh h2{font-family:var(--tu3san);font-weight:800;font-size:25px;letter-spacing:-.02em;margin:0}.idn-gh a{color:var(--i1);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .idn-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idn-g img{width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:18px;display:block}
+html.idn .idn-sv button span{padding:0;border:0;min-height:0;font-size:inherit;background:transparent}
+html.idn .idn-sv button .idn-ic{background:color-mix(in srgb,var(--i2) 55%,#fff);border-radius:14px;width:44px;height:44px}
+html.idn .idn-sv button .idn-ra{border:1.5px solid var(--l);border-radius:50%;width:22px;height:22px;background:#fff}
+html.idn .idn-sv button[aria-pressed=true] .idn-ra{border:6px solid var(--i1)}
+html.idn .idn-sv button .idn-pr{font-size:15px}
 </style>
 </head><body><div id="weCartel"></div><div id="cuenta" hidden></div>
 <main>
@@ -2104,7 +2109,7 @@ async function tu3IdnCarga(){ if(!TU3_IDN_ID || ROL !== 'cli') return; let j = n
 function tu3Idn(){ const i = TU3.idn; return i && typeof i === 'object' && i.c1 ? i : null; }
 function tu3Hex(v, d){ return /^#[0-9a-f]{6}$/i.test(String(v || '')) ? String(v) : d; }
 function tu3Fondo(i){ const c = tu3Hex(i.c2, '#f6dbea'), k = encodeURIComponent(c);
-  if(i.fondo === 'leopardo') return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='${k}' stroke-width='5' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M14 22c6-8 18-6 20 2M22 34c-6 4-12 2-14-4'/%3E%3Cpath d='M70 14c8-4 16 2 14 10M66 26c2 6 10 8 16 4'/%3E%3Cpath d='M96 62c8 2 12 10 6 16M92 80c-6 2-12-2-12-8'/%3E%3Cpath d='M30 74c6-6 16-4 18 4M28 88c4 6 14 6 18 0'/%3E%3Cpath d='M64 100c6-4 14 0 14 8'/%3E%3C/g%3E%3Cg fill='${k}' opacity='.45'%3E%3Cellipse cx='24' cy='27' rx='5' ry='4'/%3E%3Cellipse cx='75' cy='21' rx='4' ry='5'/%3E%3Cellipse cx='94' cy='71' rx='4' ry='5'/%3E%3Cellipse cx='38' cy='81' rx='5' ry='4'/%3E%3Cellipse cx='110' cy='22' rx='3' ry='3'/%3E%3Cellipse cx='56' cy='54' rx='3' ry='4'/%3E%3C/g%3E%3C/svg%3E")`;
+  if(i.fondo === 'leopardo') return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='${k}' stroke-width='4' stroke-linecap='round' opacity='.38'%3E%3Cpath d='M14 22c6-8 18-6 20 2M22 34c-6 4-12 2-14-4'/%3E%3Cpath d='M70 14c8-4 16 2 14 10M66 26c2 6 10 8 16 4'/%3E%3Cpath d='M96 62c8 2 12 10 6 16M92 80c-6 2-12-2-12-8'/%3E%3Cpath d='M30 74c6-6 16-4 18 4M28 88c4 6 14 6 18 0'/%3E%3Cpath d='M64 100c6-4 14 0 14 8'/%3E%3C/g%3E%3Cg fill='${k}' opacity='.3'%3E%3Cellipse cx='24' cy='27' rx='5' ry='4'/%3E%3Cellipse cx='75' cy='21' rx='4' ry='5'/%3E%3Cellipse cx='94' cy='71' rx='4' ry='5'/%3E%3Cellipse cx='38' cy='81' rx='5' ry='4'/%3E%3Cellipse cx='110' cy='22' rx='3' ry='3'/%3E%3Cellipse cx='56' cy='54' rx='3' ry='4'/%3E%3C/g%3E%3C/svg%3E")`;
   if(i.fondo === 'puntos') return `radial-gradient(${c} 1.6px, transparent 1.8px) 0 0/18px 18px`;
   return 'none'; }
 function tu3IdnAplica(){ const i = tu3Idn(), r = D.documentElement, s = D.body.style; r.classList.toggle('idn', !!i); if(!i) return;
