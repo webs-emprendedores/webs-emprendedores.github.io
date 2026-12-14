@@ -2160,6 +2160,7 @@ if(ROL === 'panel'){
     if(tu3Al && !WE.panel.sesion()){ el.hidden = true; const r = await WE.red({a: 'altaEntrar', c: WE.cfg.c, codigo: tu3Al, dev: WE.dev});
       if(r && r.ok && r.pses){ tu3LS('pses', r.pses); tu3LS('altaprev', tu3Al); tu3Barra(); await alEntrar(); return; }
       if(r && r.vencido) setTimeout(() => { try{ WE.panel.mostrar('clave', r.msg); }catch(e){} }, 0); }
+    if(WE.panel.sesion() && (tu3LG('altaprev') || tu3Al)){ if(!tu3LG('altaprev')) tu3LS('altaprev', tu3Al); tu3Barra(); }   /* ya había entrado con el link: sigue en modo prueba hasta que el servidor diga que tiene clave */
     await arr0(el, async () => { await alEntrar(); tu3Revisa(); }); };
   D.addEventListener('click', ev => { const b = ev.target.closest('[data-tu3="activar"]'); if(!b) return; ev.preventDefault(); tu3Activar(); });
   function tu3Activar(){ const al = tu3LG('altaprev') || tu3Al; let x = q('#tu3act'); if(x) x.remove(); x = D.createElement('div'); x.id = 'tu3act'; x.className = 'tu3act';
