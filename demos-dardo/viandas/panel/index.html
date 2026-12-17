@@ -2251,5 +2251,6 @@ D.addEventListener('click', async function(e){ var b = e.target.closest && e.tar
 var S = C.S;
 })();
 </script>
-<style>body{padding-bottom:64px!important}</style><div id="muestraNota" style="position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none;padding:6px 12px;text-align:center;font:12px system-ui;background:#2f6a2b;color:#fff;opacity:.94">Panel de prueba (con logo y fotos). Para crear tu clave, código ALTA2026.</div>
+<style>body{padding-bottom:64px!important}</style><div id="muestraNota" style="position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none;padding:6px 12px;text-align:center;font:12px system-ui;background:#2f6a2b;color:#fff;opacity:.94">Panel de prueba (con logo y fotos). El código de alta ya viene puesto: elegí tu clave.</div>
+<script>setInterval(function(){var e=document.getElementById("weCod");if(e&&!e.value&&window.SIM_DB)e.value=window.SIM_DB().alta;},300);</script>
 </body></html>
