@@ -30,12 +30,14 @@ button{font-family:inherit;cursor:pointer}
 .saleIzq{animation:saleIzq .45s .62s ease-in forwards}
 .entraDer{animation:entraDer .55s cubic-bezier(.3,.7,.3,1)}
 .desliza{animation:desliza .9s cubic-bezier(.25,.8,.3,1) forwards}
+@keyframes empuja{0%{transform:translateX(0) rotate(0)}45%{transform:translateX(-16px) rotate(-3deg)}70%{transform:translateX(4px) rotate(1deg)}100%{transform:translateX(0) rotate(var(--g,0deg))}}
+.empuja{animation:empuja .6s cubic-bezier(.3,.7,.3,1) forwards}
 .cae{animation:cae .9s cubic-bezier(.3,.6,.35,1)}
 .baja{animation:baja 1.35s cubic-bezier(.3,.7,.3,1)}
 .vapor{animation:vapor 1.4s 1.15s ease-out both}
 .rebota{animation:rebota .4s 1.3s ease-out}
 .salta{animation:salta .45s ease-out}
-@media (prefers-reduced-motion: reduce){.cierra,.saleIzq,.entraDer,.desliza,.cae,.baja,.vapor,.rebota,.salta,.entra,.escribe,.asoma{animation:none}.vapor{opacity:0}}
+@media (prefers-reduced-motion: reduce){.empuja,.cierra,.saleIzq,.entraDer,.desliza,.cae,.baja,.vapor,.rebota,.salta,.entra,.escribe,.asoma{animation:none}.vapor{opacity:0}}
 </style>
 <style>html,body{background:#fbf7ef;-webkit-tap-highlight-color:transparent}</style></head>
 <body><template id="tpl">
@@ -50,10 +52,10 @@ button{font-family:inherit;cursor:pointer}
     <h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:29px;line-height:1.05;font-weight:700">Armá tu semana</h1>
   </div>
 
-  <div style="margin:12px 12px 0;padding:12px 0 12px;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden">
-    <div style="padding:0 16px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7a5a2b">{{bandejaTitulo}}</div>
-    <div style="position:relative;height:186px;margin-top:6px">
-      <div class="{{trayAnim}}" style="position:absolute;left:16px;top:4px;width:226px;height:178px">
+  <div style="margin:12px 14px 0;padding:12px 0 12px;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden">
+    <div style="padding:0 17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7a5a2b"><span>{{bandejaTitulo}}</span><span style="flex:none;width:96px;text-align:center;color:#c62828">Sumale</span></div>
+    <div style="position:relative;height:190px;margin-top:6px">
+      <div class="{{trayAnim}}" style="position:absolute;left:17px;top:4px;width:226px;height:178px">
         <div style="position:absolute;left:10px;right:10px;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.28),transparent 70%)"></div>
         <button onClick="{{tocarBandeja}}" aria-label="{{bandejaAria}}" class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border:0;padding:0;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff;cursor:pointer">
           <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22),inset 0 0 0 1px rgba(150,140,120,.2);overflow:hidden">
@@ -83,14 +85,18 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <div style="position:absolute;left:6px;right:6px;top:60px;height:4px;border-radius:2px;background:linear-gradient(#d9d4c7,#f7f5ef)"></div>
       </div>
-      <div style="position:absolute;right:10px;top:20px;width:96px;display:flex;flex-direction:column;gap:4px">
-        <sc-for list="{{enMesa}}" as="x" hint-placeholder-count="1">
-          <div class="papel desliza" style="--g:{{x.giro}};position:relative;width:92px;height:48px;border-radius:7px;box-shadow:0 6px 12px rgba(70,50,20,.22),inset 0 0 0 1px rgba(120,110,90,.18)">
-            <div style="position:absolute;left:0;right:0;top:20px;height:2px;background:#b08a5a"></div>
-            <div style="position:absolute;top:0;bottom:0;left:45px;width:2px;background:#b08a5a"></div>
-            <div style="position:absolute;left:39px;top:14px;width:14px;height:12px;border:2px solid #b08a5a;border-radius:50% 50% 40% 40%;box-sizing:border-box"></div>
-            <div style="position:absolute;left:4px;right:4px;bottom:3px;text-align:center;font-family:'Caveat',cursive;font-size:18px;font-weight:700;color:#3d3326;line-height:1">{{x.corto}}</div>
-          </div>
+      <div style="position:absolute;right:17px;top:2px;width:96px;display:flex;flex-direction:column;gap:5px">
+        <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
+          <button onClick="{{x.toggle}}" aria-pressed="{{x.on}}" aria-label="{{x.accion}}" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#2a2118">
+            <div class="papel {{x.anim}}" style="--g:{{x.giro}};position:relative;width:92px;height:42px;border-radius:7px;transform:rotate({{x.giroQuieto}});opacity:{{x.op}};box-shadow:{{x.sombra}};transition:opacity .25s,box-shadow .25s">
+              <div style="position:absolute;left:0;right:0;top:17px;height:2px;background:#b08a5a"></div>
+              <div style="position:absolute;top:0;bottom:0;left:45px;width:2px;background:#b08a5a"></div>
+              <div style="position:absolute;left:39px;top:11px;width:14px;height:12px;border:2px solid #b08a5a;border-radius:50% 50% 40% 40%;box-sizing:border-box"></div>
+              <div style="position:absolute;left:4px;right:4px;bottom:2px;text-align:center;font-family:'Caveat',cursive;font-size:18px;font-weight:700;color:#3d3326;line-height:1">{{x.corto}}</div>
+              <div style="position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:{{x.badgeFondo}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;box-shadow:0 2px 4px rgba(0,0,0,.2)">{{x.badge}}</div>
+            </div>
+            <span style="font-size:11px;font-weight:700;color:{{x.tinta}}">{{x.precio}}</span>
+          </button>
         </sc-for>
       </div>
     </div>
@@ -174,23 +180,6 @@ button{font-family:inherit;cursor:pointer}
       <div style="height:100%;width:{{pct}};background:{{barra}};border-radius:4px;transition:width .5s"></div>
     </div>
     <div style="margin-top:6px;font-size:13px;line-height:1.35">{{promoTexto}}</div>
-  </div>
-
-  <div style="padding:18px 18px 0">
-    <div style="font-size:15px;font-weight:800">Sumale a tu semana</div>
-    <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-      <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
-        <button onClick="{{x.toggle}}" aria-pressed="{{x.on}}" style="position:relative;border:0;background:transparent;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#2a2118">
-          <div class="papel" style="position:relative;width:100%;height:70px;border-radius:8px;transform:rotate({{x.giro}}) translateY({{x.sube}});opacity:{{x.op}};box-shadow:0 4px 10px rgba(70,50,20,.16),inset 0 0 0 1px rgba(120,110,90,.2);transition:transform .25s,opacity .25s">
-            <div style="position:absolute;left:0;right:0;top:30px;height:2px;background:#b08a5a"></div>
-            <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#b08a5a"></div>
-            <div style="position:absolute;left:calc(50% - 7px);top:24px;width:16px;height:13px;border:2px solid #b08a5a;border-radius:50% 50% 40% 40%;box-sizing:border-box"></div>
-            <div style="position:absolute;left:4px;right:4px;bottom:4px;text-align:center;font-family:'Caveat',cursive;font-size:22px;font-weight:700;color:#3d3326;line-height:1;transform:rotate(-3deg)">{{x.corto}}</div>
-          </div>
-          <span style="font-size:13px;font-weight:800;color:{{x.tinta}};text-align:center;line-height:1.2">{{x.accion}}<br><span style="font-size:11.5px;font-weight:600;color:#7a6a55">{{x.precio}}</span></span>
-        </button>
-      </sc-for>
-    </div>
   </div>
 
   <div id="ticket" style="padding:18px 18px 0">
@@ -298,8 +287,11 @@ class Component extends DCLogic {
     const plata = v => '$' + Math.round(v).toLocaleString('es-AR');
     const semana = M.map((d, i) => ({ dia: d[0], ops: d[2].map((o, k) => ({ plato: o[0], marca: elec[i] === k ? '✓ ' : '', peso: elec[i] === k ? 800 : 500, elegir: () => { this.op++; const e2 = Object.assign({}, s.elec); e2[i] = k; const c2 = Object.assign({}, s.cant); if (!c2[i]) c2[i] = 1; this.setState({ elec: e2, cant: c2, t: i, m: this.sigVacio(e2, i), fase: null }); } })) }));
     const EX = [['Sopa del día','sopa','-4deg'], ['Postre','postre','3deg'], ['Jugo natural','jugo','-2deg']];
-    const extras = EX.map(x => { const l = x[0], on = !!s.extras[l]; return { label: l, corto: x[1], on: on ? 'true' : 'false', precio: plata(PX[l]) + ' por día', giro: x[2], sube: on ? '-6px' : '0px', op: on ? 1 : .8,
-      tinta: on ? '#2f6a2b' : '#2a2118', accion: on ? '✓ ' + l : '+ ' + l,
+    const ultimo = Object.keys(s.extras).sort((a, b) => s.extras[b] - s.extras[a])[0];
+    const extras = EX.map(x => { const l = x[0], on = !!s.extras[l]; return { label: l, corto: x[1], on: on ? 'true' : 'false', precio: on ? '✓ ' + plata(PX[l]) + '/día' : '+ ' + plata(PX[l]) + '/día',
+      anim: on && l === ultimo ? 'empuja' : '', giroQuieto: on ? x[2] : '0deg', badge: on ? '✓' : '+', badgeFondo: on ? '#2f6a2b' : '#c62828',
+      sombra: on ? '0 6px 12px rgba(70,50,20,.22),inset 0 0 0 1px rgba(120,110,90,.18)' : '0 2px 5px rgba(70,50,20,.12),inset 0 0 0 1px rgba(120,110,90,.18)', giro: x[2], sube: on ? '-6px' : '0px', op: on ? 1 : .92,
+      tinta: on ? '#2f6a2b' : '#7a5a2b', accion: on ? 'Sacar ' + l : 'Sumar ' + l,
       toggle: () => { const ne = Object.assign({}, s.extras); if (on) delete ne[l]; else ne[l] = Date.now(); this.setState({ extras: ne }); } }; });
     const orden = Object.keys(s.extras).sort((a, b) => s.extras[a] - s.extras[b]);
     const enMesa = orden.map(l => { const x = EX.find(y => y[0] === l); return { corto: x[1], giro: x[2] }; });
@@ -313,7 +305,7 @@ class Component extends DCLogic {
       toggleTodo: () => this.setState({ verTodo: !s.verTodo }), precioVianda: plata(PV), hayPedido: nv > 0, hayAhorro: ahorroN > 0, ahorro: plata(ahorroN), total: plata(totalN),
       barraCant: nv ? nv + (nv === 1 ? ' vianda' : ' viandas') + (orden.length ? ' + extras' : '') : 'Tu pedido está vacío',
       verPedido: () => { const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, llenas: n, pct: (n * 20) + '%',
-      bandejaTitulo: t === null ? 'Tu bandeja del ' + M[m === null ? 0 : m][0].toLowerCase() : (f === 'cerrada' ? 'Semana lista' : 'Bandeja del ' + M[t][0].toLowerCase() + (sel ? ' · tocala para cambiar' : '')),
+      bandejaTitulo: t === null ? 'Tu bandeja del ' + M[m === null ? 0 : m][0].toLowerCase() : (f === 'cerrada' ? 'Semana lista' : 'Bandeja del ' + M[t][0].toLowerCase()),
       bandejaAria: sel ? 'Sacar el plato del ' + M[t][0].toLowerCase() + ' para cambiarlo' : 'Bandeja vacía',
       tocarBandeja: () => { if (f === 'cambia' || f === 'entra') return; if (f === 'cerrada') { this.setState({ fase: null }); return; } if (sel) { const e2 = Object.assign({}, elec); delete e2[t]; this.setState({ elec: e2, m: t }); } },
       trayVacia: !sel, trayFoto: sel && sel[1] ? sel[1] : '', traySinFoto: !!sel && !sel[1], trayPlato: sel ? sel[0] : '', trayDia: t === null ? '' : M[t][0],
