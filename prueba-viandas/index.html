@@ -569,11 +569,11 @@ class Component extends DCLogic {
     const pasoVals = { hayDia: m !== null, diaTitulo: m === null ? 'Semana completa' : M[m][0] + ' · día ' + (m + 1) + ' de 5',
       paso1Fondo: hoyTot ? '#2f6a2b' : '#c62828', paso2Fondo: hoyTot ? '#c62828' : '#c9bda6', paso2Op: hoyTot ? 1 : .45,
       pasarFondo: hoyTot ? '#2f6a2b' : '#c9bda6',
-      pasarTexto: !hoyTot ? 'Elegí un plato para seguir' : (sigDia === null ? 'Listo, ver mi pedido' : 'Listo, pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
+      pasarTexto: !hoyTot ? 'Elegí un plato' : (sigDia === null ? 'Ver mi pedido →' : 'Pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
       pasar: () => { if (!hoyTot || f === 'cambia' || f === 'entra') return; if (sigDia === null) { this.op++; this.setState({ fase: 'cerrada', m: null }); const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } this.pasarA(sigDia); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } };
     pasoVals.accionTexto = m !== null ? pasoVals.pasarTexto : 'Confirmar pedido';
     pasoVals.accionFondo = m !== null ? pasoVals.pasarFondo : '#c62828';
-    pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { if (!nv) return; if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } this.setState({ hoja: 'pedido' }); };
     return { ...pasoVals, ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
       trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
       verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
