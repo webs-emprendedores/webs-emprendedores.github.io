@@ -223,6 +223,7 @@ button{font-family:inherit;cursor:pointer}
             <sc-if value="{{d.texto}}" hint-placeholder-val="{{false}}">
               <div style="position:absolute;left:4px;right:4px;top:4px;bottom:5px;border-radius:4px 4px 7px 7px;background:#f3ead7;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:12px;font-weight:700;color:#7a5a2b;line-height:.9;text-align:center;overflow:hidden">{{d.texto}}</div>
             </sc-if>
+            <sc-if value="{{d.ok}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:-6px;top:-7px;z-index:2;width:18px;height:18px;border-radius:50%;background:#2f6a2b;box-shadow:0 0 0 2px #fbf7ef;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></sc-if>
           </div>
           <span style="font-size:12px;font-weight:800;color:{{d.diaColor}}">{{d.corto}}</span>
         </button>
@@ -467,18 +468,18 @@ class Component extends DCLogic {
     this.op++; this.set({ q, ult, ex, fase: s.fase === 'cerrada' && this.sigVacio(q, d) !== null ? null : (s.fase === 'cambia' || s.fase === 'entra' ? null : s.fase), t: this.tot(q, d) === 0 && s.t === d ? d : s.t });
   }
   animarEleccion(d, q, ult, ex) {
-    const s = this.state; const op = ++this.op; const sig = this.sigVacio(q, d);
-    const cerrarSiTermina = () => { if (sig === null) this.luego(1300, () => { if (op === this.op) this.setState({ fase: 'cerrada' }); }); };
-    if (s.t === null || s.t === d || this.tot(s.q, s.t) === 0) {
-      this.set({ q, ult, ex, t: d, m: sig, fase: null, recien: null });
-      this.luego(20, () => { if (op === this.op) this.setState({ fase: 'cae' }); });
-      this.luego(950, () => { if (op !== this.op) return; this.setState({ fase: null }); cerrarSiTermina(); });
-    } else {
-      const viejo = s.t;
-      this.set({ q, ult, ex, fase: 'cambia', recien: null });
-      this.luego(1080, () => { if (op === this.op) this.setState({ t: d, m: sig, fase: 'entra', recien: viejo }); });
-      this.luego(1700, () => { if (op !== this.op) return; this.setState({ fase: null }); cerrarSiTermina(); });
-    }
+    const op = ++this.op; const sig = this.sigVacio(q, d);
+    this.set({ q, ult, ex, t: d, m: d, fase: null, recien: null });
+    this.luego(20, () => { if (op === this.op) this.setState({ fase: 'cae' }); });
+    this.luego(950, () => { if (op !== this.op) return; this.setState({ fase: null }); if (sig === null) this.luego(1300, () => { if (op === this.op) this.setState({ fase: 'cerrada' }); }); });
+  }
+  pasarA(i) {
+    const s = this.state, op = ++this.op, viejo = s.t;
+    if (viejo !== null && viejo !== i && this.tot(s.q, viejo) > 0 && s.fase !== 'cerrada') {
+      this.setState({ fase: 'cambia', recien: null });
+      this.luego(1080, () => { if (op === this.op) this.setState({ t: i, m: i, fase: 'entra', recien: viejo }); });
+      this.luego(1700, () => { if (op === this.op) this.setState({ fase: null }); });
+    } else this.setState({ t: i, m: i, fase: null });
   }
   cargar(q, ult) { this.op++; const d = this.diasCon(q); this.set({ q, ult, ex: {}, t: d[d.length - 1], m: this.sigVacio(q, d[d.length - 1]), fase: this.sigVacio(q, 0) === null && this.tot(q, 0) ? 'cerrada' : null, hoja: null, recien: null }); }
   usuario() { try { return JSON.parse(localStorage.getItem('viandas-usuario') || 'null'); } catch (e) { return null; } }
@@ -494,11 +495,11 @@ class Component extends DCLogic {
     const selK = t !== null && this.tot(q, t) > 0 ? (s.ult[t] !== undefined ? s.ult[t] : ((q[t] || [0, 0])[0] > 0 ? 0 : 1)) : null;
     const sel = selK !== null ? M[t][2][selK] : null;
     const dias = M.map((d, i) => { const tt = this.tot(q, i), abierta = i === t && f !== 'cerrada' && f !== 'cambia', k = s.ult[i] !== undefined ? s.ult[i] : ((q[i] || [0, 0])[0] > 0 ? 0 : 1), pl = tt ? M[i][2][k] : null, cerr = tt > 0 && !abierta;
-      return { nombre: d[0], corto: d[1], marcado: tt > 0 && abierta, foto: cerr && pl[1] ? pl[1] : '', texto: cerr && !pl[1] ? pl[0].split(' ')[0] : '', badge: tt > 1 ? 'x' + tt : '',
+      return { nombre: d[0], corto: d[1], marcado: false, ok: tt > 0 && !abierta, foto: cerr && pl[1] ? pl[1] : '', texto: cerr && !pl[1] ? pl[0].split(' ')[0] : '', badge: tt > 1 ? 'x' + tt : '',
         anim: s.recien === i ? 'rebota' : '',
-        sombra: i === m ? '0 0 0 2.5px #2f6a2b,0 4px 10px rgba(70,50,20,.18)' : (tt ? '0 0 0 1.5px #b7cbb3,0 3px 8px rgba(70,50,20,.12)' : '0 0 0 1px #e2dccd,0 3px 8px rgba(70,50,20,.12)'),
-        diaColor: i === m ? '#2f6a2b' : (tt ? '#2a2118' : '#9a8b73'),
-        ir: () => { this.op++; if (tt) this.setState({ t: i, m: i, fase: null }); else if (t === null || this.tot(q, t) === 0) this.setState({ t: i, m: i, fase: null }); else this.setState({ m: i, fase: f === 'cerrada' ? null : f }); } }; });
+        sombra: i === t && f !== 'cerrada' ? '0 0 0 2.5px #2f6a2b,0 4px 10px rgba(70,50,20,.18)' : (tt ? '0 0 0 1.5px #b7cbb3,0 3px 8px rgba(70,50,20,.12)' : '0 0 0 1px #e2dccd,0 3px 8px rgba(70,50,20,.12)'),
+        diaColor: i === t && f !== 'cerrada' ? '#2f6a2b' : (tt ? '#2a2118' : '#9a8b73'),
+        ir: () => { if (f === 'cambia' || f === 'entra') return; this.pasarA(i); } }; });
     const opciones = m === null ? [] : M[m][2].map((o, k) => { const c = (q[m] || [0, 0])[k] || 0;
       return { plato: o[0], foto: o[1] || '', sinFoto: !o[1], tipo: k === 0 ? 'Menú clásico' : 'Como en casa, más liviano', elegido: c > 0, noElegido: c === 0, cant: c, subtotal: (c === 1 ? '1 vianda' : c + ' viandas') + ' · ' + plata(PV * c),
         borde: c > 0 ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6',
@@ -561,7 +562,7 @@ class Component extends DCLogic {
         const clave = String(1000 + Math.floor(Math.random() * 9000)); const nu = { nombre, dir, cel, mail, clave };
         try { localStorage.setItem('viandas-usuario', JSON.stringify(nu)); } catch (e) {}
         this.setState({ pantalla: 'alta', alta: nu, errorRegistro: '' }); },
-      entrar: () => { const n = this.norm(this.val('inNombre')), c = this.val('inClave');
+      entrar: () => { const n = this.norm(this.val('inNombre')), c = this.val('inClave'); const u = this.usuario();
         if (!u) return this.setState({ errorLogin: 'Todavía no tenés cuenta. Tocá "No tengo clave, soy nuevo".' });
         const reg = this.norm(u.nombre);
         if (!n.length || !n.every(w => reg.includes(w)) || c !== u.clave) return this.setState({ errorLogin: 'El nombre o la clave no coinciden.' });
@@ -581,7 +582,7 @@ class Component extends DCLogic {
       tocarBandeja: () => { if (f === 'cambia' || f === 'entra') return; this.op++; if (t !== null) this.setState({ m: t, fase: null, verTodo: false }); },
       trayVacia: !sel, trayFoto: sel && sel[1] ? sel[1] : '', traySinFoto: !!sel && !sel[1], trayPlato: sel ? sel[0] : '', trayDia: t === null ? '' : M[t][0],
       comidaAnim: f === 'cae' || f === 'entra' ? 'cae' : '', tapaAnim: f === 'cambia' || f === 'cerrada' ? 'cierra' : '', trayAnim: f === 'cambia' ? 'saleIzq' : (f === 'entra' ? 'entraDer' : ''),
-      semanaLista: m === null, diaLargo: m === null ? 'Semana completa' : 'Ahora elegí tu plato para el ' + M[m][0].toUpperCase(),
+      semanaLista: m === null, diaLargo: m === null ? 'Semana completa' : (m < 4 ? 'Elegí menú y extras, después andá al ' + M[m + 1][0].toUpperCase() : 'Elegí menú y extras del VIERNES'),
       promoFondo: completa ? '#2f6a2b' : '#fffdf8', promoTinta: completa ? '#fff' : '#2a2118', barra: completa ? '#fff' : '#2f6a2b',
       promoTitulo: completa ? 'Semana completa: ahorrás ' + plata(ahorroN) : 'Completá los 5 días y ahorrás ' + plata(ahorroPosible),
       promoTexto: completa ? 'El descuento ya está en tu total.' : (5 - n === 1 ? 'Te falta 1 día.' : 'Te faltan ' + (5 - n) + ' días.') + ' Se aplica solo.',
