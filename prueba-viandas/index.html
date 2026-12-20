@@ -159,6 +159,7 @@ button{font-family:inherit;cursor:pointer}
   </sc-if>
   <sc-if value="{{enArmador}}" hint-placeholder-val="{{false}}">
 
+  <div style="min-height:{{altoPrimera}}px;display:flex;flex-direction:column;justify-content:space-evenly;padding-bottom:6px;box-sizing:border-box">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 0">
     <div><h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.05;font-weight:700;white-space:nowrap">Armá tu semana</h1><div style="margin-top:2px;font-size:11.5px;font-weight:600;color:#7a6a55">Semana 21 al 25/12 · pedí hasta el dom 20 h</div></div>
     <button onClick="{{abrirListas}}" style="flex:none;border:1.5px solid #2f6a2b;background:#fffdf8;color:#2f6a2b;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;white-space:nowrap">⚡ En 1 toque</button>
@@ -292,6 +293,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
 
+  </div>
   <div id="ticket" style="padding:18px 18px 0">
     <div class="papel" style="position:relative;padding:14px 16px 22px;border-radius:4px 4px 0 0;box-shadow:0 6px 14px rgba(70,50,20,.14)">
       <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed #cfc5b2;padding-bottom:6px">
@@ -426,9 +428,9 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(p){ super(p); this.op = 0;
     let g = null; try { localStorage.removeItem('viandas-semana'); } catch (e) {}
-    this.state = { pantalla: 'inicio', errorLogin: '', errorRegistro: '', alta: null, t: null, m: 0, q: (g && g.q) || {}, ult: (g && g.ult) || {}, ex: (g && g.ex) || {}, exOrden: (g && g.exOrden) || {}, golpeN: 0, fase: null, recien: null, verTodo: false, hoja: null, exAnim: null, ancho: (typeof window !== 'undefined' ? window.innerWidth : 390) };
+    this.state = { pantalla: 'inicio', errorLogin: '', errorRegistro: '', alta: null, t: null, m: 0, q: (g && g.q) || {}, ult: (g && g.ult) || {}, ex: (g && g.ex) || {}, exOrden: (g && g.exOrden) || {}, golpeN: 0, fase: null, recien: null, verTodo: false, hoja: null, exAnim: null, ancho: (typeof window !== 'undefined' ? window.innerWidth : 390), alto: (typeof window !== 'undefined' ? window.innerHeight : 760) };
     if (g && g.q) { const d = this.diasCon(this.state.q); if (d.length) { this.state.t = d[d.length - 1]; this.state.m = this.sigVacio(this.state.q, d[d.length - 1]); if (this.state.m === null) this.state.fase = 'cerrada'; } }
-    if (typeof window !== 'undefined') window.addEventListener('resize', () => this.setState({ ancho: window.innerWidth }));
+    if (typeof window !== 'undefined') window.addEventListener('resize', () => this.setState({ ancho: window.innerWidth, alto: window.innerHeight }));
   }
   M() {
     
@@ -535,7 +537,7 @@ class Component extends DCLogic {
     ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(PV * 5 * 0.9), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
     const lineas = []; dc.forEach(d => { lineas.push('*' + M[d][0] + '*'); M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) lineas.push(c + ' x ' + o[0]); }); EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) lineas.push(c + ' x ' + x[0]); }); });
     const mensaje = 'Hola! Soy ' + (u ? u.nombre : '') + '. Quiero pedir para la semana del 21 al 25/12:\n\n' + lineas.join('\n') + '\n\n' + (completa ? 'Promo semana completa: -' + plata(ahorroN) + '\n' : '') + 'Total: ' + plata(totalN) + (u ? '\n\nEntrega: ' + u.dir + '\nCel: ' + u.cel : '');
-    const escala = 0.84 * Math.min(1, Math.max(0.78, (Math.min(s.ancho, 430) - 28) / 362));
+    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 372) / 259)); const altoPrimera = Math.max(0, s.alto - 74);
     const fmtCel = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('54')) d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); if (d.startsWith('0')) d = d.slice(1); d = d.replace(/^(\d{3})15/, '$1').slice(0, 10); let r = '+54 9'; if (d.length) r += ' ' + d.slice(0, 3); if (d.length > 3) r += ' ' + d.slice(3, 6); if (d.length > 6) r += '-' + d.slice(6); return r; };
     const pantallaVals = { enInicio: s.pantalla === 'inicio', enRegistro: s.pantalla === 'registro', enAlta: s.pantalla === 'alta', enArmador: s.pantalla === 'armador', conEnvio: true,
       nombreGuardado: s.alta ? s.alta.nombre.split(' ')[0] : '', errorLogin: s.errorLogin, errorRegistro: s.errorRegistro,
@@ -565,6 +567,7 @@ class Component extends DCLogic {
     pasoVals.accionTexto = m !== null ? pasoVals.pasarTexto : 'Confirmar pedido';
     pasoVals.accionFondo = m !== null ? pasoVals.pasarFondo : '#c62828';
     pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { if (!nv) return; if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } this.setState({ hoja: 'pedido' }); };
+    pasoVals.altoPrimera = altoPrimera;
     return { ...pasoVals, ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
       trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
       verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
