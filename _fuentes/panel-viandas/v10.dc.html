@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Viandas Caseras – Armá tu semana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2f6a2b}a:hover{color:#1f4a1c}
+button{font-family:inherit;cursor:pointer}
+.telgo{background-color:#fbfaf6;background-image:linear-gradient(155deg,#ffffff 0%,#f6f4ee 45%,#e9e5da 100%)}
+@keyframes cae{0%{transform:translateY(-230px) rotate(-14deg) scale(1.15)}55%{transform:translateY(10px) rotate(3deg) scale(1)}72%{transform:translateY(-14px) rotate(-1deg)}86%{transform:translateY(3px)}100%{transform:none}}
+@keyframes baja{0%{transform:rotateX(-112deg)}55%{transform:rotateX(-112deg)}82%{transform:rotateX(8deg)}92%{transform:rotateX(-3deg)}100%{transform:none}}
+@keyframes vapor{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:.85}100%{transform:translateY(-60px) scale(1.5);opacity:0}}
+@keyframes rebota{0%,100%{transform:none}50%{transform:scale(1.18)}}
+@keyframes salta{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+.papel{background-color:#fbfaf6;background-image:linear-gradient(118deg,transparent 38%,rgba(90,80,60,.07) 40%,transparent 45%),linear-gradient(64deg,transparent 52%,rgba(90,80,60,.06) 54%,transparent 59%),linear-gradient(15deg,transparent 70%,rgba(90,80,60,.05) 72%,transparent 76%),radial-gradient(circle at 28% 22%,rgba(255,255,255,.95),transparent 45%),linear-gradient(160deg,#ffffff,#ece7dc)}
+@keyframes entra{0%{transform:translateX(320px) rotate(18deg)}60%{transform:translateX(-10px) rotate(-5deg)}80%{transform:translateX(4px) rotate(2deg)}100%{transform:none}}
+@keyframes escribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes asoma{from{transform:translateY(-18px);opacity:.4}to{transform:none;opacity:1}}
+.entra{animation:entra .75s cubic-bezier(.3,.7,.3,1)}
+.escribe{animation:escribe .7s steps(18,end)}
+.asoma{animation:asoma .35s ease-out}
+.tapaIn{background-color:#f3f1ea;background-image:linear-gradient(180deg,#e2ddd0 0%,#f1eee6 35%,#fdfcf9 100%)}
+@keyframes cierra{0%{transform:rotateX(58deg)}100%{transform:rotateX(180deg)}}
+@keyframes saleIzq{from{transform:none}to{transform:translateX(-420px) rotate(-6deg)}}
+@keyframes entraDer{0%{transform:translateX(420px) rotate(6deg)}70%{transform:translateX(-8px)}100%{transform:none}}
+@keyframes desliza{0%{transform:translateX(260px) rotate(10deg)}62%{transform:translateX(-5px) rotate(-1deg)}78%{transform:translateX(7px) rotate(1deg)}100%{transform:translateX(5px) rotate(var(--g,0deg))}}
+@keyframes vuelve{0%{transform:none;opacity:1}100%{transform:translateY(260px) scale(.5);opacity:0}}
+.cierra{animation:cierra .6s cubic-bezier(.5,0,.3,1) forwards}
+.saleIzq{animation:saleIzq .45s .62s ease-in forwards}
+.entraDer{animation:entraDer .55s cubic-bezier(.3,.7,.3,1)}
+.desliza{animation:desliza .9s cubic-bezier(.25,.8,.3,1) forwards}
+@keyframes empuja{0%{transform:translateX(0) rotate(0)}45%{transform:translateX(-16px) rotate(-3deg)}70%{transform:translateX(4px) rotate(1deg)}100%{transform:translateX(0) rotate(var(--g,0deg))}}
+.empuja{animation:empuja .6s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes llega{0%{transform:translateX(330px) rotate(14deg)}55%{transform:translateX(-9px) rotate(-4deg)}72%{transform:translateX(5px) rotate(2deg)}86%{transform:translateX(-2px) rotate(-1deg)}100%{transform:none}}
+@keyframes vcGiro{to{transform:rotate(360deg)}}
+.vc-giro{animation:vcGiro 24s linear infinite}
+@keyframes vcLate{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+.vc-corazon{animation:vcLate 1.8s ease-in-out infinite}
+@keyframes vcVapor{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.vc-vapor path{animation:vcVapor 2.4s ease-out infinite}.vc-vapor .v2{animation-delay:.6s}.vc-vapor .v3{animation-delay:1.2s}
+@keyframes vcTen{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}@keyframes vcCuc{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+.vc-tenedor{animation:vcTen 3s ease-in-out infinite}.vc-cuchara{animation:vcCuc 3s ease-in-out infinite}
+@keyframes vcEntra{from{transform:scale(.6) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.vc-entra{animation:vcEntra .9s cubic-bezier(.3,1.4,.5,1)}
+.campo{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9ceb8;background:#fffdf8;font-family:inherit;font-size:16px;color:#2a2118;outline:none}
+.campo:focus{border-color:#2f6a2b;box-shadow:0 0 0 3px rgba(47,106,43,.15)}
+@keyframes caeTray{0%{transform:translateY(-320px) rotate(-6deg);opacity:0}12%{opacity:1}62%{transform:translateY(8px) rotate(1deg)}78%{transform:translateY(-6px) rotate(-.5deg)}90%{transform:translateY(2px)}100%{transform:none}}
+@keyframes tapaCae{0%{transform:translateY(-56px) scaleY(.35);transform-origin:50% 0;opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+.tapaCae{animation:tapaCae .55s cubic-bezier(.5,0,.3,1) both}
+.caeTray{animation:caeTray .9s cubic-bezier(.3,.6,.35,1) both}
+.llega{animation:llega .8s cubic-bezier(.25,.75,.35,1) both}
+@keyframes golpe{0%,48%{transform:none}58%{transform:translateX(-7px) rotate(-1.2deg)}74%{transform:translateX(3px) rotate(.5deg)}100%{transform:none}}
+.golpe{animation:golpe .8s ease-out}
+.golpe2{animation:golpe .8s ease-out}
+.cae{animation:cae .9s cubic-bezier(.3,.6,.35,1)}
+.baja{animation:baja 1.35s cubic-bezier(.3,.7,.3,1)}
+.vapor{animation:vapor 1.4s 1.15s ease-out both}
+.rebota{animation:rebota .4s 1.3s ease-out}
+.salta{animation:salta .45s ease-out}
+@media (prefers-reduced-motion: reduce){.tapaCae,.caeTray,.vc-giro,.vc-corazon,.vc-vapor path,.vc-tenedor,.vc-cuchara,.vc-entra,.llega,.golpe,.golpe2,.empuja,.cierra,.saleIzq,.entraDer,.desliza,.cae,.baja,.vapor,.rebota,.salta,.entra,.escribe,.asoma{animation:none}.vapor{opacity:0}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;min-height:1330px;box-sizing:border-box;background:#fbf7ef;color:#2a2118;font-family:'Manrope',system-ui,sans-serif;display:flex;flex-direction:column">
+  <sc-if value="{{enInicio}}" hint-placeholder-val="{{true}}">
+    <div style="flex:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;gap:18px">
+      <div class="vc-entra" style="width:220px;height:220px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="220" height="220" class="vc-logo">
+  <defs>
+    <path id="vcArco" d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/>
+    <radialGradient id="vcFondo" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3eadb"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="116" fill="#2a2118"/>
+  <circle cx="120" cy="120" r="108" fill="url(#vcFondo)"/>
+  <g class="vc-giro" style="transform-origin:120px 120px">
+    <text font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#2f6a2b"><textPath href="#vcArco" textLength="572" lengthAdjust="spacing">RICAS · CASERAS · HECHAS CON AMOR · RICAS · CASERAS · HECHAS CON AMOR ·</textPath></text>
+  </g>
+  <circle cx="120" cy="120" r="80" fill="none" stroke="#e4d6bd" stroke-width="1.5"/>
+  <g class="vc-vapor" fill="none" stroke="#c9b48f" stroke-width="3" stroke-linecap="round">
+    <path class="v1" d="M104,62 c-6,-8 6,-12 0,-20"/>
+    <path class="v2" d="M120,58 c-6,-8 6,-12 0,-20"/>
+    <path class="v3" d="M136,62 c-6,-8 6,-12 0,-20"/>
+  </g>
+  <g class="vc-cubiertos">
+    <g class="vc-tenedor" style="transform-origin:120px 92px">
+      <path d="M96,66 v14 M101,66 v14 M106,66 v14 M96,80 q5,8 10,0 M101,86 L128,112" stroke="#2f6a2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="vc-cuchara" style="transform-origin:120px 92px">
+      <ellipse cx="141" cy="74" rx="7" ry="10" transform="rotate(40 141 74)" fill="#c62828"/>
+      <path d="M137,82 L112,112" stroke="#c62828" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <path class="vc-corazon" d="M120,106 c-4,-6 -14,-4 -12,4 c1,5 8,9 12,12 c4,-3 11,-7 12,-12 c2,-8 -8,-10 -12,-4z" fill="#c62828" style="transform-origin:120px 112px"/>
+  </g>
+  <text x="120" y="150" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#c62828" letter-spacing="1">VIANDAS</text>
+  <text x="120" y="182" text-anchor="middle" font-family="Caveat,'Brush Script MT',cursive" font-size="36" font-weight="700" fill="#2f6a2b">Caseras</text>
+</svg></div>
+      <div style="text-align:center;font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;line-height:1.15">Tu vianda casera,<br>armada en un minuto</div>
+      <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px">
+        <input id="inNombre" class="campo" placeholder="Tu nombre" autocomplete="given-name" value="{{nombreGuardado}}">
+        <input id="inClave" class="campo" placeholder="Tu clave" type="password" inputmode="numeric" autocomplete="current-password">
+        <sc-if value="{{errorLogin}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;font-weight:700;color:#c62828">{{errorLogin}}</div></sc-if>
+        <button onClick="{{entrar}}" style="min-height:52px;border:0;border-radius:14px;background:#c62828;color:#fff;font-size:16px;font-weight:800">Entrar</button>
+        <button onClick="{{irRegistro}}" style="border:0;background:transparent;padding:8px;font-size:14px;font-weight:700;color:#2f6a2b;text-decoration:underline">No tengo clave, soy nuevo</button>
+        <button onClick="{{verSinCuenta}}" style="border:0;background:transparent;padding:2px 8px;font-size:13px;font-weight:600;color:#7a6a55">Ver el menú sin registrarme</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{enRegistro}}" hint-placeholder-val="{{false}}">
+    <div style="padding:22px 22px 30px;display:flex;flex-direction:column;gap:12px;max-width:390px;box-sizing:border-box;width:100%;margin:0 auto">
+      <div style="display:flex;align-items:center;gap:12px"><div style="width:56px;height:56px;flex:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="56" height="56" class="vc-logo">
+  <defs>
+    <path id="vcArco" d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/>
+    <radialGradient id="vcFondo" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3eadb"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="116" fill="#2a2118"/>
+  <circle cx="120" cy="120" r="108" fill="url(#vcFondo)"/>
+  <g class="vc-giro" style="transform-origin:120px 120px">
+    <text font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#2f6a2b"><textPath href="#vcArco" textLength="572" lengthAdjust="spacing">RICAS · CASERAS · HECHAS CON AMOR · RICAS · CASERAS · HECHAS CON AMOR ·</textPath></text>
+  </g>
+  <circle cx="120" cy="120" r="80" fill="none" stroke="#e4d6bd" stroke-width="1.5"/>
+  <g class="vc-vapor" fill="none" stroke="#c9b48f" stroke-width="3" stroke-linecap="round">
+    <path class="v1" d="M104,62 c-6,-8 6,-12 0,-20"/>
+    <path class="v2" d="M120,58 c-6,-8 6,-12 0,-20"/>
+    <path class="v3" d="M136,62 c-6,-8 6,-12 0,-20"/>
+  </g>
+  <g class="vc-cubiertos">
+    <g class="vc-tenedor" style="transform-origin:120px 92px">
+      <path d="M96,66 v14 M101,66 v14 M106,66 v14 M96,80 q5,8 10,0 M101,86 L128,112" stroke="#2f6a2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="vc-cuchara" style="transform-origin:120px 92px">
+      <ellipse cx="141" cy="74" rx="7" ry="10" transform="rotate(40 141 74)" fill="#c62828"/>
+      <path d="M137,82 L112,112" stroke="#c62828" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <path class="vc-corazon" d="M120,106 c-4,-6 -14,-4 -12,4 c1,5 8,9 12,12 c4,-3 11,-7 12,-12 c2,-8 -8,-10 -12,-4z" fill="#c62828" style="transform-origin:120px 112px"/>
+  </g>
+  <text x="120" y="150" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#c62828" letter-spacing="1">VIANDAS</text>
+  <text x="120" y="182" text-anchor="middle" font-family="Caveat,'Brush Script MT',cursive" font-size="36" font-weight="700" fill="#2f6a2b">Caseras</text>
+</svg></div><div style="font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;line-height:1.1">Creá tu cuenta</div></div>
+      <div style="font-size:13.5px;color:#7a6a55;line-height:1.4">Así el negocio te tiene agendado y tus pedidos llegan con tus datos.</div>
+      <label style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">Nombre y apellido</label>
+      <input id="rgNombre" class="campo" placeholder="Ej: Laura Gómez" autocomplete="name">
+      <sc-if value="{{conEnvio}}" hint-placeholder-val="{{true}}">
+        <label style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">Dirección de entrega</label>
+        <input id="rgDir" class="campo" placeholder="Calle, número, piso" autocomplete="street-address">
+      </sc-if>
+      <label style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">Celular (WhatsApp)</label>
+      <input id="rgCel" class="campo" placeholder="+54 9 370 412-3456" inputmode="tel" autocomplete="tel" onInput="{{formatoCel}}">
+      <label style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">Mail</label>
+      <input id="rgMail" class="campo" placeholder="Te mandamos tu clave acá" type="email" inputmode="email" autocomplete="email">
+      <sc-if value="{{errorRegistro}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;font-weight:700;color:#c62828">{{errorRegistro}}</div></sc-if>
+      <button onClick="{{registrar}}" style="margin-top:4px;min-height:52px;border:0;border-radius:14px;background:#c62828;color:#fff;font-size:16px;font-weight:800">Crear mi cuenta</button>
+      <button onClick="{{volverInicio}}" style="border:0;background:transparent;padding:8px;font-size:14px;font-weight:700;color:#7a6a55">Volver</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{enAlta}}" hint-placeholder-val="{{false}}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;gap:14px;text-align:center">
+      <div class="salta" style="width:72px;height:72px;border-radius:50%;background:#2f6a2b;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div style="font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:700">Listo, {{altaNombre}}</div>
+      <div style="font-size:15px;line-height:1.45;max-width:320px">Ya estás dado de alta. Te mandamos tu clave a <b>{{altaMail}}</b>.</div>
+      <div style="font-size:12.5px;color:#7a6a55;max-width:300px">En esta prueba no se manda el mail: tu clave es <b style="font-size:15px;color:#2a2118">{{altaClave}}</b></div>
+      <button onClick="{{volverInicio}}" style="margin-top:6px;min-width:220px;min-height:52px;border:0;border-radius:14px;background:#c62828;color:#fff;font-size:16px;font-weight:800">Entrar con mi clave</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{enArmador}}" hint-placeholder-val="{{false}}">
+
+  <div style="min-height:{{altoPrimera}}px;display:flex;flex-direction:column;justify-content:flex-start;padding-bottom:10px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 0">
+    <div><h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.05;font-weight:700;white-space:nowrap">Armá tu semana</h1><div style="margin-top:2px;font-size:11.5px;font-weight:600;color:#7a6a55">Semana 28/12 al 1/1 · pedí hasta el sáb 12 h</div></div>
+    <button onClick="{{abrirListas}}" style="flex:none;border:1.5px solid #2f6a2b;background:#fffdf8;color:#2f6a2b;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;white-space:nowrap">⚡ En 1 toque</button>
+  </div>
+
+  <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
+  <div>
+  <div style="padding:0 16px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#2a2118">{{diaTitulo}}</span><button onClick="{{toggleTodo}}" style="flex:none;white-space:nowrap;border:0;background:transparent;padding:2px 0;font-size:13px;font-weight:700;color:#2f6a2b;text-decoration:underline">{{todoTexto}}</button></div>
+  <div style="margin:6px 16px 0;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden"><div style="margin:0 auto;width:362px;zoom:{{escala}};padding:9px 0 8px">
+    <div style="position:relative;height:192px;margin-top:2px">
+      <div style="position:absolute;left:68px;top:6px;width:226px;height:178px;transform:translateX({{trayShift}}) {{pilaTransf}};transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,.7,.3,1)"><div class="{{trayGolpe}}" style="position:absolute;inset:0"><div class="{{trayAnim}}" style="position:absolute;inset:0">
+        <sc-for list="{{trasBandejas}}" as="tb" hint-placeholder-count="0">
+          <div style="position:absolute;inset:0;transform:{{tb.pos}};z-index:0">
+            <div class="{{tb.anim}}" style="position:absolute;inset:0">
+              <div style="position:absolute;left:12px;right:12px;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.25),transparent 70%)"></div>
+              <div class="tapaIn" style="position:absolute;left:4px;right:4px;top:10px;height:52px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 2px #fff"><div style="position:absolute;left:22%;right:22%;top:12px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.22)"></div></div>
+              <div class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff">
+                <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22);overflow:hidden"><img src="{{tb.foto}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+                <sc-if value="{{tb.cerrada}}" hint-placeholder-val="{{false}}"><div class="telgo tapaCae" style="position:absolute;inset:0;border-radius:8px 8px 20px 20px;box-shadow:inset 0 0 0 2px #fff,0 3px 8px rgba(70,50,20,.18)"><div style="position:absolute;left:16px;right:16px;top:12px;bottom:16px;border-radius:8px 8px 14px 14px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.22)"></div></div></sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="position:absolute;inset:0;z-index:1">
+        <div style="position:absolute;left:10px;right:10px;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.28),transparent 70%)"></div>
+        <button onClick="{{tocarBandeja}}" aria-label="{{bandejaAria}}" class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border:0;padding:0;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff;cursor:pointer">
+          <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22),inset 0 0 0 1px rgba(150,140,120,.2);overflow:hidden">
+            <sc-if value="{{trayVacia}}" hint-placeholder-val="{{true}}">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6f604b;font-size:13px;font-weight:700">Tocá un plato y va acá</div>
+            </sc-if>
+            <sc-if value="{{trayFoto}}" hint-placeholder-val="{{false}}">
+              <img src="{{trayFoto}}" alt="" class="{{comidaAnim}}" style="position:absolute;left:0;top:0;bottom:0;width:{{trayAncho1}};height:100%;object-fit:cover">
+              <sc-if value="{{trayFoto2}}" hint-placeholder-val="{{false}}">
+                <img src="{{trayFoto2}}" alt="" class="{{comidaAnim}}" style="position:absolute;right:0;top:0;bottom:0;width:50%;height:100%;object-fit:cover;border-left:3px solid #f3f1ea">
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{traySinFoto}}" hint-placeholder-val="{{false}}">
+              <div class="{{comidaAnim}}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:#f3ead7;font-family:'Caveat',cursive;font-size:22px;font-weight:700;color:#7a5a2b;text-align:center;line-height:1.05">{{trayPlato}}</div>
+            </sc-if>
+          </div>
+        </button>
+        <div style="position:absolute;left:0;top:-50px;width:226px;height:112px;perspective:520px;perspective-origin:50% 100%;pointer-events:none">
+          <div class="{{tapaAnim}}" style="position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(58deg)">
+            <div class="tapaIn" style="position:absolute;inset:0;border-radius:20px 20px 8px 8px;box-shadow:0 2px 0 #e7e3d8,inset 0 0 0 2px #fff,inset 0 -6px 10px rgba(90,70,40,.12);backface-visibility:hidden">
+              <div style="position:absolute;left:14px;right:14px;top:16px;bottom:12px;border-radius:12px 12px 6px 6px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 2px 6px rgba(90,70,40,.16)"></div>
+              <div style="position:absolute;left:30px;right:30px;top:30px;bottom:26px;border-radius:8px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.18)"></div>
+              <div style="position:absolute;left:88px;top:-7px;width:50px;height:12px;border-radius:6px 6px 3px 3px;background:#f7f6f1;box-shadow:0 0 0 1px rgba(150,140,120,.2)"></div>
+            </div>
+            <div class="telgo" style="position:absolute;inset:0;border-radius:8px 8px 20px 20px;transform:rotateX(180deg);backface-visibility:hidden;box-shadow:inset 0 0 0 2px #fff,0 3px 8px rgba(70,50,20,.18)">
+              <div style="position:absolute;left:16px;right:16px;top:12px;bottom:16px;border-radius:8px 8px 14px 14px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.22),0 1px 0 #fff"></div>
+              <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:'Caveat',cursive;font-size:24px;font-weight:700;color:#7a5a2b">{{trayDia}}</div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;left:6px;right:6px;top:60px;height:4px;border-radius:2px;background:linear-gradient(#d9d4c7,#f7f5ef)"></div>
+      </div>
+      </div></div></div>
+      <div style="position:absolute;left:{{colLeft}};top:6px;width:84px;height:176px;transition:left .45s cubic-bezier(.3,.7,.3,1)">
+        <sc-for list="{{enEscena}}" as="e" hint-placeholder-count="0">
+          <div class="{{e.anim}}" style="position:absolute;left:{{e.x}};top:{{e.y}};width:{{e.w}};height:{{e.h}}">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img src="{{e.img}}" alt="{{e.nombre}}" style="flex:none;width:{{e.iw}};height:{{e.ih}};object-fit:contain;transform:{{e.rot}};filter:drop-shadow(0 6px 6px rgba(70,50,20,.28))"></div>
+            <sc-if value="{{e.cant}}" hint-placeholder-val="{{false}}"><div style="position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#2f6a2b;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{e.cant}}</div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:8px;justify-content:center">
+      <sc-for list="{{dias}}" as="d" hint-placeholder-count="5">
+        <button onClick="{{d.ir}}" aria-label="{{d.nombre}}" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="telgo {{d.anim}}" style="position:relative;width:50px;height:28px;border-radius:7px 7px 10px 10px;box-shadow:{{d.sombra}}">
+            <sc-if value="{{d.badge}}" hint-placeholder-val="{{false}}"><div style="position:absolute;right:-7px;top:-8px;z-index:2;min-width:20px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#c62828;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{d.badge}}</div></sc-if>
+            <sc-if value="{{d.marcado}}" hint-placeholder-val="{{false}}">
+              <div class="salta" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:22px;height:22px;border-radius:50%;background:#2f6a2b;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(47,106,43,.35)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+            </sc-if>
+            <sc-if value="{{d.foto}}" hint-placeholder-val="{{false}}">
+              <img src="{{d.foto}}" alt="" style="position:absolute;left:4px;right:4px;top:4px;bottom:5px;width:42px;height:23px;object-fit:cover;border-radius:4px 4px 7px 7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)">
+            </sc-if>
+            <sc-if value="{{d.texto}}" hint-placeholder-val="{{false}}">
+              <div style="position:absolute;left:4px;right:4px;top:4px;bottom:5px;border-radius:4px 4px 7px 7px;background:#f3ead7;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:12px;font-weight:700;color:#7a5a2b;line-height:.9;text-align:center;overflow:hidden">{{d.texto}}</div>
+            </sc-if>
+            <sc-if value="{{d.ok}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:-6px;top:-7px;z-index:2;width:18px;height:18px;border-radius:50%;background:#2f6a2b;box-shadow:0 0 0 2px #fbf7ef;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></sc-if>
+          </div>
+          <span style="font-size:12px;font-weight:800;color:{{d.diaColor}}">{{d.corto}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div></div></div>
+
+  <div style="padding:6px 16px 0;flex:2 1 auto;display:flex;flex-direction:column">
+    <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
+    <sc-if value="{{verTodo}}" hint-placeholder-val="{{false}}">
+      <div style="margin-top:8px;padding:4px 12px;border-radius:16px;background:#fffdf8;border:1.5px solid #e3d9c6">
+        <sc-for list="{{semana}}" as="w" hint-placeholder-count="5">
+          <div style="padding:8px 0;border-bottom:1px dashed #e3d9c6">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">{{w.dia}}</div>
+            <sc-for list="{{w.ops}}" as="q" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:8px;padding:4px 0">
+                <span style="flex:1;min-width:0;font-size:13.5px;line-height:1.3;font-weight:{{q.peso}}">{{q.plato}}</span>
+                <span style="display:flex;align-items:center;gap:2px;flex:none">
+                  <button onClick="{{q.menos}}" aria-label="Una menos" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;border-radius:50%;border:1.5px solid #c9bda6;color:#7a5a2b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">−</span></button>
+                  <span style="min-width:16px;text-align:center;font-size:14px;font-weight:800">{{q.cant}}</span>
+                  <button onClick="{{q.mas}}" aria-label="Una más" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;border-radius:50%;background:#2f6a2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">+</span></button>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{verTarjetas}}" hint-placeholder-val="{{true}}">
+    <sc-if value="{{semanaLista}}" hint-placeholder-val="{{false}}">
+      <div style="margin-top:8px;padding:14px;border-radius:16px;background:#fffdf8;border:1.5px solid #e3d9c6;font-size:14px;line-height:1.4">Tu semana está lista. Para cambiar un día, tocá su bandejita.</div>
+    </sc-if>
+    <sc-if value="{{hayDia}}" hint-placeholder-val="{{true}}">
+    <div style="margin-top:2px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso1Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">1</span>Elegí tu plato</div>
+    <div style="margin-top:5px;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{opciones}}" as="o" hint-placeholder-count="2">
+        <div onClick="{{o.elegir}}" role="button" style="display:flex;gap:9px;align-items:center;width:100%;box-sizing:border-box;padding:6px 6px 6px 6px;border-radius:14px;border:{{o.borde}};background:#fffdf8;color:#2a2118;cursor:pointer">
+          <img src="{{o.foto}}" alt="" class="telgo" style="width:50px;height:50px;box-sizing:border-box;padding:4px;border-radius:10px;object-fit:cover;flex:none;box-shadow:inset 0 0 0 1px #e7e1d3,inset 0 3px 6px rgba(90,70,40,.15)">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:10px;font-weight:800;color:#c62828;text-transform:uppercase;letter-spacing:.05em">{{o.tipo}}</div>
+            <div style="font-size:13.5px;font-weight:700;line-height:1.2;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{o.plato}}</div>
+            <div style="font-size:12.5px;font-weight:800;color:#2a2118;margin-top:2px">{{precioVianda}}</div>
+          </div>
+          <sc-if value="{{o.noElegido}}" hint-placeholder-val="{{true}}">
+            <span style="flex:none;width:32px;height:32px;margin-right:6px;border-radius:50%;border:1.5px solid #2f6a2b;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1">+</span>
+          </sc-if>
+          <sc-if value="{{o.elegido}}" hint-placeholder-val="{{false}}">
+            <span style="flex:none;display:flex;align-items:center">
+              <button onClick="{{o.menos}}" aria-label="{{o.menosAria}}" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;border:1.5px solid #2f6a2b;background:#fff;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">{{o.menosIcono}}</span></button>
+              <span style="min-width:18px;text-align:center;font-size:15px;font-weight:800">{{o.cant}}</span>
+              <button onClick="{{o.mas}}" aria-label="Una más" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;background:#2f6a2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">+</span></button>
+            </span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
+    <div style="margin-top:6px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b;opacity:{{paso2Op}}"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso2Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">2</span>Sumá extras<span style="margin-left:5px;text-transform:none;letter-spacing:0;font-weight:600;color:#9a8b73">(si querés)</span></div>
+    <div style="margin-top:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;opacity:{{paso2Op}}">
+      <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
+        <button onClick="{{x.toggle}}" aria-label="{{x.accion}}" style="position:relative;display:flex;flex-direction:row;align-items:center;gap:5px;padding:6px 5px;border-radius:12px;text-align:left;border:{{x.borde}};background:{{x.fondo}};color:#2a2118">
+          <img src="{{x.img}}" alt="" style="flex:none;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(70,50,20,.2))">
+          <span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:12.5px;font-weight:800;line-height:1.1">{{x.nombre}}</span><span style="font-size:11px;font-weight:700;color:#7a6a55">{{x.precio}}</span></span>
+          <span style="position:absolute;right:4px;top:4px;width:16px;height:16px;border-radius:5px;border:{{x.checkBorde}};background:{{x.checkFondo}};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{x.check}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    </sc-if>
+    </sc-if>
+  </div>
+
+
+  </div>
+  <div id="ticket" style="padding:18px 18px 0">
+    <div class="papel" style="position:relative;padding:14px 16px 22px;border-radius:4px 4px 0 0;box-shadow:0 6px 14px rgba(70,50,20,.14)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed #cfc5b2;padding-bottom:6px">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7a5a2b">Tu pedido</span>
+        <span style="font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:#7a5a2b">Viandas Caseras</span>
+      </div>
+      <sc-if value="{{ticketVacio}}" hint-placeholder-val="{{true}}">
+        <div style="margin-top:8px;font-size:14px;color:#8a7b63">Todavía nada. Elegí tu primer plato.</div>
+      </sc-if>
+      <sc-for list="{{ticketDias}}" as="g" hint-placeholder-count="2">
+        <div style="padding:8px 0 6px;border-bottom:1px dashed #e3d9c6">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2b">{{g.dia}}</div>
+          <sc-for list="{{g.items}}" as="t" hint-placeholder-count="1">
+            <div style="display:flex;align-items:center;gap:4px;font-size:13.5px;line-height:1.3">
+              <span style="flex:1;min-width:0">{{t.nombre}}</span>
+              <button onClick="{{t.menos}}" aria-label="Una menos" style="width:32px;height:32px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #c9bda6;color:#7a5a2b;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">{{t.menosIcono}}</span></button>
+              <span style="min-width:14px;text-align:center;font-weight:800">{{t.cant}}</span>
+              <button onClick="{{t.mas}}" aria-label="Una más" style="width:32px;height:32px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#2f6a2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">+</span></button>
+              <span style="flex:none;width:62px;text-align:right;font-weight:700">{{t.precio}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{sugerencia}}" hint-placeholder-val="{{false}}">
+        <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff6e8;border:1.5px dashed #e0b77a;display:flex;align-items:center;gap:10px">
+          <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800">{{sugTitulo}}</div><div style="font-size:12.5px;color:#7a6a55">{{sugTexto}}</div></div>
+          <button onClick="{{sugAgregar}}" style="flex:none;border:0;border-radius:12px;background:#c62828;color:#fff;padding:9px 11px;font-size:13px;font-weight:800">{{sugBoton}}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{hayPedido}}" hint-placeholder-val="{{false}}">
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:13.5px">
+          <sc-if value="{{hayAhorro}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;color:#2f6a2b;font-weight:700"><span>Promo semana completa (10%)</span><span>−{{ahorro}}</span></div></sc-if>
+          <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800"><span>Total</span><span>{{total}}</span></div>
+        </div>
+        <button onClick="{{confirmar}}" style="margin-top:12px;width:100%;min-height:52px;border:0;border-radius:14px;background:#c62828;color:#fff;font-size:16px;font-weight:800">Confirmar pedido</button>
+      </sc-if>
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(-45deg,transparent 6px,#ece7dc 0),linear-gradient(45deg,transparent 6px,#ece7dc 0);background-size:12px 10px;background-repeat:repeat-x"></div>
+    </div>
+  </div>
+
+  <div style="margin:14px 18px 0;padding:12px 14px;border-radius:16px;background:{{promoFondo}};color:{{promoTinta}}">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+      <strong style="font-size:15px">{{promoTitulo}}</strong>
+      <span style="font-size:13px;font-weight:700">{{llenas}}/5</span>
+    </div>
+    <div style="margin-top:8px;height:8px;border-radius:4px;background:rgba(0,0,0,.12);overflow:hidden">
+      <div style="height:100%;width:{{pct}};background:{{barra}};border-radius:4px;transition:width .5s"></div>
+    </div>
+    <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span style="font-size:13px;line-height:1.35">{{promoTexto}}</span>
+      <sc-if value="{{puedeCompletar}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{completar}}" style="flex:none;border:0;border-radius:12px;background:#2f6a2b;color:#fff;padding:9px 12px;font-size:13px;font-weight:800">Completar mi semana</button>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="padding:18px 18px 0">
+    <button onClick="{{compartir}}" style="width:100%;min-height:56px;padding:12px 14px;border-radius:16px;border:1.5px solid #d9ceb8;background:#fffdf8;color:#2a2118;text-align:left;font-size:14px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:10px"><span style="font-size:20px">↗</span><span>Pasá el link a tus compañeros de trabajo, familiares o amigos!</span></button>
+  </div>
+  <div style="padding:22px 18px 0;display:flex;justify-content:center">
+    <div style="width:84px;height:84px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="84" height="84" class="vc-logo">
+  <defs>
+    <path id="vcArco" d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/>
+    <radialGradient id="vcFondo" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3eadb"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="116" fill="#2a2118"/>
+  <circle cx="120" cy="120" r="108" fill="url(#vcFondo)"/>
+  <g class="vc-giro" style="transform-origin:120px 120px">
+    <text font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#2f6a2b"><textPath href="#vcArco" textLength="572" lengthAdjust="spacing">RICAS · CASERAS · HECHAS CON AMOR · RICAS · CASERAS · HECHAS CON AMOR ·</textPath></text>
+  </g>
+  <circle cx="120" cy="120" r="80" fill="none" stroke="#e4d6bd" stroke-width="1.5"/>
+  <g class="vc-vapor" fill="none" stroke="#c9b48f" stroke-width="3" stroke-linecap="round">
+    <path class="v1" d="M104,62 c-6,-8 6,-12 0,-20"/>
+    <path class="v2" d="M120,58 c-6,-8 6,-12 0,-20"/>
+    <path class="v3" d="M136,62 c-6,-8 6,-12 0,-20"/>
+  </g>
+  <g class="vc-cubiertos">
+    <g class="vc-tenedor" style="transform-origin:120px 92px">
+      <path d="M96,66 v14 M101,66 v14 M106,66 v14 M96,80 q5,8 10,0 M101,86 L128,112" stroke="#2f6a2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="vc-cuchara" style="transform-origin:120px 92px">
+      <ellipse cx="141" cy="74" rx="7" ry="10" transform="rotate(40 141 74)" fill="#c62828"/>
+      <path d="M137,82 L112,112" stroke="#c62828" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <path class="vc-corazon" d="M120,106 c-4,-6 -14,-4 -12,4 c1,5 8,9 12,12 c4,-3 11,-7 12,-12 c2,-8 -8,-10 -12,-4z" fill="#c62828" style="transform-origin:120px 112px"/>
+  </g>
+  <text x="120" y="150" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#c62828" letter-spacing="1">VIANDAS</text>
+  <text x="120" y="182" text-anchor="middle" font-family="Caveat,'Brush Script MT',cursive" font-size="36" font-weight="700" fill="#2f6a2b">Caseras</text>
+</svg></div>
+  </div>
+
+  <div style="height:22px"></div>
+  <div style="position:sticky;bottom:0;z-index:5;margin-top:auto;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(251,247,239,.96);backdrop-filter:blur(6px);border-top:1px solid #e3d9c6;display:flex;align-items:center;gap:12px">
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;font-weight:700;color:#7a6a55">{{barraCant}}</div>
+      <div style="font-size:19px;font-weight:800;line-height:1.1">{{total}}</div>
+      <button onClick="{{verPedido}}" style="border:0;background:transparent;padding:2px 0 0;font-size:12.5px;font-weight:700;color:#2f6a2b;text-decoration:underline">Ver mi pedido</button>
+    </div>
+    <button onClick="{{accionBarra}}" style="flex:none;max-width:62%;min-height:52px;padding:0 14px;border:0;border-radius:14px;background:{{accionFondo}};color:#fff;font-size:15px;font-weight:800;line-height:1.15;display:flex;align-items:center;gap:8px;text-align:left"><sc-if value="{{hayDia}}" hint-placeholder-val="{{true}}"><span style="flex:none;display:inline-flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);align-items:center;justify-content:center;font-size:12px">3</span></sc-if><span>{{accionTexto}}</span></button>
+  </div>
+
+  </sc-if>
+  <sc-if value="{{hoja}}" hint-placeholder-val="{{false}}">
+    <div onClick="{{cerrarHoja}}" style="position:fixed;inset:0;z-index:20;background:rgba(42,33,24,.45);display:flex;align-items:flex-end;justify-content:center">
+      <div onClick="{{nada}}" class="asoma" style="width:100%;max-width:430px;box-sizing:border-box;background:#fbf7ef;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))">
+        <sc-if value="{{hojaListas}}" hint-placeholder-val="{{true}}">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700">Resolvé tu semana</div>
+          <div style="font-size:13px;color:#7a6a55;margin-top:2px">Elegí una y después la cambiás a tu gusto.</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{listas}}" as="l" hint-placeholder-count="4">
+              <button onClick="{{l.usar}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1.5px solid #e3d9c6;background:#fffdf8;color:#2a2118;text-align:left">
+                <span style="font-size:24px">{{l.icono}}</span>
+                <span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">{{l.nombre}}</span><span style="display:block;font-size:12.5px;color:#7a6a55">{{l.detalle}}</span></span>
+                <span style="font-size:14px;font-weight:800">{{l.precio}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{hojaPedido}}" hint-placeholder-val="{{false}}">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700">Pedido confirmado ✓</div>
+          <div style="font-size:13px;color:#7a6a55;margin-top:2px">Le llegó a Viandas Caseras. Te avisamos desde la app cuando esté listo.</div>
+          <pre style="margin:12px 0 0;padding:12px;border-radius:12px;background:#e7f5e4;white-space:pre-wrap;font-family:'Manrope',system-ui,sans-serif;font-size:13px;line-height:1.45;max-height:50vh;overflow:auto">{{mensaje}}</pre>
+          <button onClick="{{cerrarHoja}}" style="margin-top:12px;width:100%;min-height:48px;border:0;border-radius:14px;background:#2a2118;color:#fff;font-size:15px;font-weight:800">Listo</button>
+          <a href="panel/" style="display:block;text-align:center;margin-top:12px;font-size:13px;font-weight:700">Ver cómo le llega al viandero →</a>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1330}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.op = 0;
+    let g = null; try { localStorage.removeItem('viandas-semana'); } catch (e) {}
+    this.state = { pantalla: 'inicio', errorLogin: '', errorRegistro: '', alta: null, t: null, m: 0, q: (g && g.q) || {}, ult: (g && g.ult) || {}, ex: (g && g.ex) || {}, exOrden: (g && g.exOrden) || {}, golpeN: 0, fase: null, recien: null, verTodo: false, hoja: null, exAnim: null, ancho: (typeof window !== 'undefined' ? window.innerWidth : 390), alto: (typeof window !== 'undefined' ? window.innerHeight : 760) };
+    if (g && g.q) { const d = this.diasCon(this.state.q); if (d.length) { this.state.t = d[d.length - 1]; this.state.m = this.sigVacio(this.state.q, d[d.length - 1]); if (this.state.m === null) this.state.fase = 'cerrada'; } }
+    if (typeof window !== 'undefined') window.addEventListener('resize', () => this.setState({ ancho: window.innerWidth, alto: window.innerHeight }));
+  }
+  M() {
+    
+    return [
+      ['Lunes','Lun',[['Arroz amarillo con trocitos de pechuga y parmesano','IMG:p1'],['Canastitas de verduras con arroz integral','IMG:p2']]],
+      ['Martes','Mar',[['Milanesas de carne a caballo con puré de papas','IMG:p3'],['Napolitana de berenjena con puré de calabaza','IMG:p4']]],
+      ['Miércoles','Mié',[['Tallarines caseros con bolognesa y parmesano','IMG:p5'],['Milanesas de pollo con revuelto de zapallitos','IMG:p6']]],
+      ['Jueves','Jue',[['Hamburguesas de carne al plato con omelette','IMG:p7'],['Filete de merluza con boniato y ensalada','IMG:p8']]],
+      ['Viernes','Vie',[['Fiambre alemán','IMG:p9'],['Hamburguesas al plato con papas, zucchini y cherrys','IMG:p10']]]
+    ];
+  }
+  tot(q, d) { const a = q[d] || [0, 0]; return (a[0] || 0) + (a[1] || 0); }
+  diasCon(q) { return [0, 1, 2, 3, 4].filter(d => this.tot(q, d) > 0); }
+  sigVacio(q, desde) { for (let j = 1; j <= 5; j++) { const c = (desde + j) % 5; if (this.tot(q, c) === 0) return c; } return null; }
+  quieto() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  luego(ms, f) { this.tt = this.tt || []; this.tt.push(setTimeout(f, this.quieto() ? 0 : ms)); }
+  componentWillUnmount() { (this.tt || []).forEach(clearTimeout); }
+  guardar(s) { try { localStorage.setItem('viandas-semana', JSON.stringify({ q: s.q, ult: s.ult, ex: s.ex, exOrden: s.exOrden })); } catch (e) {} }
+  set(o) { this.setState(o); this.guardar(Object.assign({}, this.state, o)); }
+  ponerCant(d, k, n, mover) {
+    const s = this.state; const q = Object.assign({}, s.q); const a = (q[d] || [0, 0]).slice(); const antes = this.tot(s.q, d);
+    const totAntes = this.tot(s.q, d); a[k] = Math.max(0, Math.min(20, n)); q[d] = a; if (this.tot(q, d) > totAntes && totAntes > 0) { this.setState({ trayNueva: Math.min(this.tot(q, d), 3) - 1 }); this.luego(950, () => this.setState({ trayNueva: null })); } const ult = Object.assign({}, s.ult); if (a[k] > 0 && !(ult[d] !== undefined && (a[ult[d]] || 0) > 0)) ult[d] = k; else if (a[k] === 0 && ult[d] === k) ult[d] = a[1 - k] > 0 ? 1 - k : undefined;
+    const ex = Object.assign({}, s.ex); if (this.tot(q, d) === 0) { delete q[d]; delete ex[d]; delete ult[d]; }
+    if (mover && antes === 0 && a[k] > 0) { this.animarEleccion(d, q, ult, ex); return; }
+    this.op++; this.set({ q, ult, ex, fase: s.fase === 'cerrada' && this.sigVacio(q, d) !== null ? null : (s.fase === 'cambia' || s.fase === 'entra' ? null : s.fase), t: this.tot(q, d) === 0 && s.t === d ? d : s.t });
+  }
+  animarEleccion(d, q, ult, ex) {
+    const op = ++this.op; const sig = this.sigVacio(q, d);
+    this.set({ q, ult, ex, t: d, m: d, fase: null, recien: null });
+    this.luego(20, () => { if (op === this.op) this.setState({ fase: 'cae' }); });
+    this.luego(950, () => { if (op !== this.op) return; this.setState({ fase: null }); if (sig === null) this.luego(1300, () => { if (op === this.op) this.setState({ fase: 'cerrada' }); }); });
+  }
+  pasarA(i) {
+    const s = this.state, op = ++this.op, viejo = s.t;
+    if (viejo !== null && viejo !== i && this.tot(s.q, viejo) > 0 && s.fase !== 'cerrada') {
+      this.setState({ fase: 'cambia', recien: null });
+      this.luego(1080, () => { if (op === this.op) this.setState({ t: i, m: i, fase: 'entra', recien: viejo }); });
+      this.luego(1700, () => { if (op === this.op) this.setState({ fase: null }); });
+    } else this.setState({ t: i, m: i, fase: null });
+  }
+  cargar(q, ult) { this.op++; const d = this.diasCon(q); this.set({ q, ult, ex: {}, t: d[d.length - 1], m: this.sigVacio(q, d[d.length - 1]), fase: this.sigVacio(q, 0) === null && this.tot(q, 0) ? 'cerrada' : null, hoja: null, recien: null }); }
+  usuario() { try { return JSON.parse(localStorage.getItem('viandas-usuario') || 'null'); } catch (e) { return null; } }
+  norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().split(/\s+/).filter(Boolean); }
+  val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  renderVals() {
+    const u = this.usuario();
+    const M = this.M(), s = this.state, q = s.q, t = s.t, m = s.m, f = s.fase;
+    const PV = 6500, EX = [['Sopa del día', 'Sopa', 'IMG:x1', 1200, 64, 64], ['Postre', 'Postre', 'IMG:x2', 1500, 54, 54], ['Jugo natural', 'Jugo', 'IMG:x3', 1000, 74, 26]];
+    const plata = v => '$' + Math.round(v).toLocaleString('es-AR');
+    const parar = e => { e && e.stopPropagation && e.stopPropagation(); };
+    const dc = this.diasCon(q), n = dc.length;
+    const selK = t !== null && this.tot(q, t) > 0 ? (s.ult[t] !== undefined ? s.ult[t] : ((q[t] || [0, 0])[0] > 0 ? 0 : 1)) : null;
+    const sel = selK !== null ? M[t][2][selK] : null;
+    const dias = M.map((d, i) => { const tt = this.tot(q, i), abierta = i === t && f !== 'cerrada' && f !== 'cambia', k = s.ult[i] !== undefined ? s.ult[i] : ((q[i] || [0, 0])[0] > 0 ? 0 : 1), pl = tt ? M[i][2][k] : null, cerr = tt > 0 && !abierta;
+      return { nombre: d[0], corto: d[1], marcado: false, ok: tt > 0 && !abierta, foto: cerr && pl[1] ? pl[1] : '', texto: cerr && !pl[1] ? pl[0].split(' ')[0] : '', badge: tt > 1 ? 'x' + tt : '',
+        anim: s.recien === i ? 'rebota' : '',
+        sombra: i === t && f !== 'cerrada' ? '0 0 0 2.5px #2f6a2b,0 4px 10px rgba(70,50,20,.18)' : (tt ? '0 0 0 1.5px #b7cbb3,0 3px 8px rgba(70,50,20,.12)' : '0 0 0 1px #e2dccd,0 3px 8px rgba(70,50,20,.12)'),
+        diaColor: i === t && f !== 'cerrada' ? '#2f6a2b' : (tt ? '#2a2118' : '#9a8b73'),
+        ir: () => { if (f === 'cambia' || f === 'entra') return; this.pasarA(i); } }; });
+    const opciones = m === null ? [] : M[m][2].map((o, k) => { const c = (q[m] || [0, 0])[k] || 0;
+      return { plato: o[0], foto: o[1] || '', sinFoto: !o[1], tipo: k === 0 ? 'Menú clásico' : 'Más liviano', elegido: c > 0, noElegido: c === 0, cant: c, subtotal: (c === 1 ? '1 vianda' : c + ' viandas') + ' · ' + plata(PV * c),
+        borde: c > 0 ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6', foto: o[1] || '',
+        elegir: () => { if (c === 0) this.ponerCant(m, k, 1, this.tot(q, m) === 0); },
+        menos: (e) => { parar(e); this.ponerCant(m, k, c - 1, false); }, mas: (e) => { parar(e); this.ponerCant(m, k, c + 1, false); },
+        menosIcono: c <= 1 ? '✕' : '−', menosAria: c <= 1 ? 'Sacar este plato' : 'Una menos' }; });
+    const semana = M.map((d, i) => ({ dia: d[0], ops: d[2].map((o, k) => { const c = (q[i] || [0, 0])[k] || 0; return { plato: o[0], cant: c, peso: c ? 800 : 500,
+      menos: () => this.ponerCant(i, k, c - 1, false), mas: () => { this.ponerCant(i, k, c + 1, false); if (!c && this.tot(q, i) === 0) this.setState({ t: i }); } }; }) }));
+    // extras del día de la bandeja
+    const exDia = t !== null && this.tot(q, t) > 0 ? t : null;
+    const nomDia = exDia !== null ? M[exDia][0].toLowerCase() : '';
+    const extras = EX.map(x => { const l = x[0], c = exDia !== null ? (((s.ex[exDia] || {})[l]) || 0) : 0, on = c > 0;
+      return { nombre: x[1], img: x[2], precio: '+ ' + plata(x[3]), accion: (on ? 'Sacar ' : 'Sumar ') + l,
+        borde: on ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6', fondo: on ? '#f1f7ef' : '#fffdf8', op: exDia === null ? .5 : 1,
+        check: on ? '✓' : '', checkBorde: on ? '0' : '1.5px solid #c9bda6', checkFondo: on ? '#2f6a2b' : '#fff',
+        toggle: () => { if (exDia === null) return; const ex = Object.assign({}, s.ex), e2 = Object.assign({}, ex[exDia] || {}), ord = Object.assign({}, s.exOrden), o2 = (ord[exDia] || []).filter(z => z !== l);
+          if (on) { delete e2[l]; } else { e2[l] = this.tot(q, exDia); o2.push(l); }
+          ex[exDia] = e2; ord[exDia] = o2; this.set({ ex, exOrden: ord, exAnim: on ? null : l + '|' + exDia, golpeN: (s.golpeN || 0) + (on ? 0 : 1) });
+          if (!on) this.luego(900, () => this.setState({ exAnim: null })); } }; });
+    const ordDia = exDia !== null ? ((s.exOrden || {})[exDia] || []).filter(l => (((s.ex[exDia] || {})[l]) || 0) > 0) : [];
+    let yy = 0; const enEscena = ordDia.map(l => { const x = EX.find(z => z[0] === l); const e = { nombre: l, img: x[2], w: x[4] + 'px', h: x[5] + 'px', rot: x[1] === 'Jugo' ? 'rotate(-90deg)' : 'none', iw: x[1] === 'Jugo' ? x[5] + 'px' : '100%', ih: x[1] === 'Jugo' ? x[4] + 'px' : '100%', x: ((84 - x[4]) / 2) + 'px', y: yy + 'px', cant: '',
+      anim: s.exAnim === l + '|' + exDia ? 'llega' : (s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '') }; yy += x[5] + 4; return e; });
+    const nEsc = enEscena.length, offY = Math.max(0, (176 - yy) / 2); enEscena.forEach(e => { e.y = (parseFloat(e.y) + offY) + 'px'; });
+    // totales
+    let nv = 0, subX = 0; dc.forEach(d => { nv += this.tot(q, d); EX.forEach(x => { subX += (((s.ex[d] || {})[x[0]]) || 0) * x[3]; }); });
+    const subV = PV * nv, completa = n === 5, ahorroN = completa ? subV * 0.1 : 0, totalN = subV + subX - ahorroN;
+    const ahorroPosible = (subV + (5 - n) * PV) * 0.1;
+    // ticket por día
+    const ticketDias = dc.map(d => { const items = [];
+      M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) items.push({ nombre: o[0], cant: c, precio: plata(PV * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => this.ponerCant(d, k, c - 1, false), mas: () => this.ponerCant(d, k, c + 1, false) }); });
+      EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) { const cambia = v => { const ex = Object.assign({}, s.ex); const e2 = Object.assign({}, ex[d] || {}); if (v > 0) e2[x[0]] = v; else delete e2[x[0]]; ex[d] = e2; this.set({ ex }); };
+        items.push({ nombre: '+ ' + x[0], cant: c, precio: plata(x[3] * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => cambia(c - 1), mas: () => cambia(c + 1) }); } });
+      return { dia: M[d][0], items }; });
+    // sugerencia antes de confirmar
+    const falta = EX.find(x => dc.some(d => (((s.ex[d] || {})[x[0]]) || 0) < this.tot(q, d)) && x[1] === 'postre') || EX.find(x => x[1] === 'jugo' && dc.some(d => (((s.ex[d] || {})[x[0]]) || 0) < this.tot(q, d)));
+    let sugN = 0; if (falta) dc.forEach(d => { sugN += Math.max(0, this.tot(q, d) - (((s.ex[d] || {})[falta[0]]) || 0)); });
+    const sugerencia = !!falta && nv > 0 && sugN > 0;
+    // listas prearmadas
+    const lista = (ks) => { const qq = {}, uu = {}; ks.forEach((k, d) => { const a = [0, 0]; a[k] = 1; qq[d] = a; uu[d] = k; }); return [qq, uu]; };
+    const listas = [
+      { icono: '🍲', nombre: 'Semana clásica', detalle: 'Los 5 menús clásicos', ks: [0, 0, 0, 0, 0] },
+      { icono: '🥗', nombre: 'Semana liviana', detalle: 'Los 5 menús más livianos', ks: [1, 1, 1, 1, 1] },
+      { icono: '🍱', nombre: 'Semana variada', detalle: 'Un poco de cada uno', ks: [1, 0, 1, 0, 1] },
+      { icono: '↻', nombre: 'Como la semana pasada', detalle: 'Repetí tu último pedido', ks: [1, 0, 1, 0, 1] }
+    ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(PV * 5 * 0.9), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
+    const lineas = []; dc.forEach(d => { lineas.push((lineas.length ? '\n' : '') + M[d][0].toUpperCase()); M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) lineas.push(c + ' x ' + o[0]); }); EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) lineas.push(c + ' x ' + x[0]); }); });
+    const mensaje = 'Hola! Soy ' + (u ? u.nombre : '') + '. Pedido para la semana del 28/12 al 1/1:\n\n' + lineas.join('\n') + '\n\n' + (completa ? 'Promo semana completa: -' + plata(ahorroN) + '\n' : '') + 'Total: ' + plata(totalN) + (u ? '\n\nEntrega: ' + u.dir + '\nCel: ' + u.cel : '');
+    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 416) / 285)); const altoPrimera = Math.max(0, s.alto - 74);
+    const fmtCel = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('54')) d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); if (d.startsWith('0')) d = d.slice(1); d = d.replace(/^(\d{3})15/, '$1').slice(0, 10); let r = '+54 9'; if (d.length) r += ' ' + d.slice(0, 3); if (d.length > 3) r += ' ' + d.slice(3, 6); if (d.length > 6) r += '-' + d.slice(6); return r; };
+    const pantallaVals = { enInicio: s.pantalla === 'inicio', enRegistro: s.pantalla === 'registro', enAlta: s.pantalla === 'alta', enArmador: s.pantalla === 'armador', conEnvio: true,
+      nombreGuardado: s.alta ? s.alta.nombre.split(' ')[0] : '', errorLogin: s.errorLogin, errorRegistro: s.errorRegistro,
+      altaNombre: s.alta ? s.alta.nombre.split(' ')[0] : '', altaMail: s.alta ? s.alta.mail : '', altaClave: s.alta ? s.alta.clave : '',
+      irRegistro: () => this.setState({ pantalla: 'registro', errorRegistro: '' }), volverInicio: () => this.setState({ pantalla: 'inicio', errorLogin: '' }),
+      formatoCel: (e) => { const el = e && e.target; if (!el) return; const v = el.value; if (!v.replace(/\D/g, '')) { el.value = ''; return; } el.value = fmtCel(v); },
+      registrar: () => { const nombre = this.val('rgNombre'), dir = this.val('rgDir'), cel = this.val('rgCel'), mail = this.val('rgMail');
+        if (this.norm(nombre).length < 2) return this.setState({ errorRegistro: 'Poné tu nombre y apellido.' });
+        if (!dir) return this.setState({ errorRegistro: 'Poné la dirección de entrega.' });
+        if (cel.replace(/\D/g, '').length < 12) return this.setState({ errorRegistro: 'Revisá el celular: con código de área, sin el 0 ni el 15.' });
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return this.setState({ errorRegistro: 'Revisá el mail.' });
+        const clave = String(1000 + Math.floor(Math.random() * 9000)); const nu = { nombre, dir, cel, mail, clave };
+        try { localStorage.setItem('viandas-usuario', JSON.stringify(nu)); } catch (e) {}
+        this.setState({ pantalla: 'alta', alta: nu, errorRegistro: '' }); },
+      entrar: () => { const n = this.norm(this.val('inNombre')), c = this.val('inClave'); if (n.length && n.every(w => ['dardo'].includes(w)) && /^0{3,4}$/.test(c)) { try { localStorage.setItem('viandas-usuario', JSON.stringify({ nombre: 'Dardo', dir: 'Demo', cel: '', mail: '', clave: '000' })); } catch (e) {} this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} return; } const u = this.usuario();
+        if (!u) return this.setState({ errorLogin: 'Todavía no tenés cuenta. Tocá "No tengo clave, soy nuevo".' });
+        const reg = this.norm(u.nombre);
+        if (!n.length || !n.every(w => reg.includes(w)) || c !== u.clave) return this.setState({ errorLogin: 'El nombre o la clave no coinciden.' });
+        this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} },
+      verSinCuenta: () => { this.setState({ pantalla: 'armador', errorLogin: '' }); try { window.scrollTo(0, 0); } catch (e) {} } };
+    const hoyTot = m !== null ? this.tot(q, m) : 0, sigDia = m !== null ? this.sigVacio(q, m) : null;
+    const pasoVals = { hayDia: m !== null, diaTitulo: m === null ? 'Semana completa' : M[m][0] + ' · día ' + (m + 1) + ' de 5',
+      paso1Fondo: hoyTot ? '#2f6a2b' : '#c62828', paso2Fondo: hoyTot ? '#c62828' : '#c9bda6', paso2Op: hoyTot ? 1 : .45,
+      pasarFondo: hoyTot ? '#2f6a2b' : '#c9bda6',
+      pasarTexto: !hoyTot ? 'Elegí un plato' : (sigDia === null ? 'Ver mi pedido →' : 'Pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
+      pasar: () => { if (!hoyTot || f === 'cambia' || f === 'entra') return; if (sigDia === null) { this.op++; this.setState({ fase: 'cerrada', m: null }); const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } this.pasarA(sigDia); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } };
+    pasoVals.accionTexto = m !== null ? pasoVals.pasarTexto : 'Confirmar pedido';
+    pasoVals.accionFondo = m !== null ? pasoVals.pasarFondo : '#c62828';
+    pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { if (!nv) return; if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } this.setState({ hoja: 'pedido' }); };
+    pasoVals.altoPrimera = altoPrimera;
+    return { ...pasoVals, ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
+      trasBandejas: (() => { if (t === null) return []; const it = []; const a = q[t] || [0, 0]; const mk = selK === null ? 0 : selK; [mk, 1 - mk].forEach(k => { for (let c = 0; c < (a[k] || 0); c++) it.push(M[t][2][k][1]); }); it.shift(); return it.slice(0, 2).map((foto, i) => ({ foto, pos: 'translate(' + (62 + i * 50) + 'px,' + (-30 - i * 24) + 'px) scale(' + (0.97 - i * 0.03) + ')', anim: s.trayNueva === i + 1 ? 'caeTray' : '', cerrada: f === 'cambia' })).reverse(); })(),
+      pilaTransf: (t !== null && this.tot(q, t) > 1) ? 'translate(-' + (this.tot(q, t) > 2 ? 22 : 30) + 'px,' + (this.tot(q, t) > 2 ? 4 : 2) + 'px) scale(' + (this.tot(q, t) > 2 ? 0.76 : 0.82) + ')' : '',
+      trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
+      verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
+      precioVianda: plata(PV), ticketDias, ticketVacio: nv === 0, hayPedido: nv > 0, hayAhorro: ahorroN > 0, ahorro: plata(ahorroN), total: plata(totalN),
+      sugerencia, sugTitulo: falta && falta[1] === 'postre' ? '¿Algo dulce para después?' : '¿Y para tomar?', sugTexto: falta ? falta[0] + ' para tus ' + sugN + (sugN === 1 ? ' almuerzo' : ' almuerzos') : '', sugBoton: falta ? '+ ' + plata(falta[3] * sugN) : '',
+      sugAgregar: () => { if (!falta) return; const ex = Object.assign({}, s.ex), ord = Object.assign({}, s.exOrden || {}); dc.forEach(d => { const e2 = Object.assign({}, ex[d] || {}); e2[falta[0]] = Math.max(e2[falta[0]] || 0, this.tot(q, d)); ex[d] = e2; const o2 = (ord[d] || []).filter(z => z !== falta[0]); o2.push(falta[0]); ord[d] = o2; }); this.set({ ex, exOrden: ord }); },
+      llenas: n, pct: (n * 20) + '%', puedeCompletar: n > 0 && n < 5,
+      completar: () => { const q2 = Object.assign({}, q), u2 = Object.assign({}, s.ult); [0, 1, 2, 3, 4].forEach(d => { if (!this.tot(q2, d)) { q2[d] = [1, 0]; u2[d] = 0; } }); this.op++; this.set({ q: q2, ult: u2, m: null, t: 4, fase: 'cerrada' }); },
+      barraCant: nv ? nv + (nv === 1 ? ' vianda' : ' viandas') + (subX ? ' + extras' : '') : 'Tu pedido está vacío',
+      verPedido: () => { const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      bandejaTitulo: 'Bandeja del ' + M[t === null ? (m === null ? 0 : m) : t][0].toLowerCase(),
+      bandejaAria: sel ? 'Ver y cambiar el plato del ' + M[t][0].toLowerCase() : 'Bandeja vacía',
+      tocarBandeja: () => { if (f === 'cambia' || f === 'entra') return; this.op++; if (t !== null) this.setState({ m: t, fase: null, verTodo: false }); },
+      trayVacia: !sel, trayFoto: sel && sel[1] ? sel[1] : '', trayFoto2: '', trayAncho1: '100%', traySinFoto: !!sel && !sel[1], trayPlato: sel ? sel[0] : '', trayDia: t === null ? '' : M[t][0],
+      comidaAnim: f === 'cae' || f === 'entra' ? 'cae' : '', tapaAnim: f === 'cambia' || f === 'cerrada' ? 'cierra' : '', trayAnim: f === 'cambia' ? 'saleIzq' : (f === 'entra' ? 'entraDer' : ''),
+      semanaLista: m === null, diaLargo: m === null ? 'Semana completa' : (m < 4 ? 'Elegí menú y extras, después andá al ' + M[m + 1][0].toUpperCase() : 'Elegí menú y extras del VIERNES'),
+      promoFondo: completa ? '#2f6a2b' : '#fffdf8', promoTinta: completa ? '#fff' : '#2a2118', barra: completa ? '#fff' : '#2f6a2b',
+      promoTitulo: completa ? 'Semana completa: ahorrás ' + plata(ahorroN) : 'Completá los 5 días y ahorrás ' + plata(ahorroPosible),
+      promoTexto: completa ? 'El descuento ya está en tu total.' : (5 - n === 1 ? 'Te falta 1 día.' : 'Te faltan ' + (5 - n) + ' días.') + ' Se aplica solo.',
+      ctaFondo: nv ? '#c62828' : '#7a6a55',
+      hoja: !!s.hoja, hojaListas: s.hoja === 'listas', hojaPedido: s.hoja === 'pedido', listas, mensaje,
+      abrirListas: () => this.setState({ hoja: 'listas' }), cerrarHoja: () => this.setState({ hoja: null }), nada: (e) => parar(e),
+      confirmar: () => { if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } try { const L = JSON.parse(localStorage.getItem('vc-app-pedidos') || '[]'); const dias = {}; dc.forEach(d => { const a = q[d] || [0, 0]; const x = EX.map(e => ((s.ex[d] || {})[e[0]]) || 0); dias[d] = { q: [a[0] || 0, a[1] || 0], x }; }); L.push({ t: Date.now(), nombre: u ? u.nombre : 'Cliente', dir: u ? u.dir : '', dias, total: Math.round(totalN) }); localStorage.setItem('vc-app-pedidos', JSON.stringify(L)); } catch (e) {} this.setState({ hoja: 'pedido' }); },
+      compartirTexto: 'Mandales el link y cada uno arma su semana',
+      compartir: () => { const u = location.href; try { if (navigator.share) navigator.share({ title: 'Viandas Caseras', text: 'Armá tu semana de viandas acá:', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {} } };
+  }
+}
+</script>
+</body>
+</html>
