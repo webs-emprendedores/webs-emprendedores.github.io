@@ -167,8 +167,8 @@ button{font-family:inherit;cursor:pointer}
 
   <div style="margin:8px 16px 0;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden"><div style="margin:0 auto;width:362px;zoom:{{escala}};padding:9px 0 8px">
     <div style="padding:0 17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;color:#2a2118">{{diaTitulo}}</span><button onClick="{{toggleTodo}}" style="flex:none;white-space:nowrap;border:0;background:transparent;padding:2px 0;font-size:14px;font-weight:700;color:#2f6a2b;text-decoration:underline">{{todoTexto}}</button></div>
-    <div style="position:relative;height:170px;margin-top:0">
-      <div style="position:absolute;left:68px;top:-6px;width:226px;height:178px;transform:translateX({{trayShift}});transition:transform .45s cubic-bezier(.3,.7,.3,1)"><div class="{{trayGolpe}}" style="position:absolute;inset:0"><div class="{{trayAnim}}" style="position:absolute;inset:0">
+    <div style="position:relative;height:192px;margin-top:2px">
+      <div style="position:absolute;left:68px;top:6px;width:226px;height:178px;transform:translateX({{trayShift}});transition:transform .45s cubic-bezier(.3,.7,.3,1)"><div class="{{trayGolpe}}" style="position:absolute;inset:0"><div class="{{trayAnim}}" style="position:absolute;inset:0">
         <div style="position:absolute;left:10px;right:10px;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.28),transparent 70%)"></div>
         <button onClick="{{tocarBandeja}}" aria-label="{{bandejaAria}}" class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border:0;padding:0;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff;cursor:pointer">
           <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22),inset 0 0 0 1px rgba(150,140,120,.2);overflow:hidden">
@@ -208,7 +208,7 @@ button{font-family:inherit;cursor:pointer}
         </sc-for>
       </div>
     </div>
-    <div style="margin-top:0;display:flex;gap:8px;justify-content:center">
+    <div style="margin-top:8px;display:flex;gap:8px;justify-content:center">
       <sc-for list="{{dias}}" as="d" hint-placeholder-count="5">
         <button onClick="{{d.ir}}" aria-label="{{d.nombre}}" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px">
           <div class="telgo {{d.anim}}" style="position:relative;width:50px;height:28px;border-radius:7px 7px 10px 10px;box-shadow:{{d.sombra}}">
@@ -537,7 +537,7 @@ class Component extends DCLogic {
     ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(PV * 5 * 0.9), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
     const lineas = []; dc.forEach(d => { lineas.push('*' + M[d][0] + '*'); M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) lineas.push(c + ' x ' + o[0]); }); EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) lineas.push(c + ' x ' + x[0]); }); });
     const mensaje = 'Hola! Soy ' + (u ? u.nombre : '') + '. Quiero pedir para la semana del 21 al 25/12:\n\n' + lineas.join('\n') + '\n\n' + (completa ? 'Promo semana completa: -' + plata(ahorroN) + '\n' : '') + 'Total: ' + plata(totalN) + (u ? '\n\nEntrega: ' + u.dir + '\nCel: ' + u.cel : '');
-    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 372) / 259)); const altoPrimera = Math.max(0, s.alto - 74);
+    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 372) / 300)); const altoPrimera = Math.max(0, s.alto - 74);
     const fmtCel = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('54')) d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); if (d.startsWith('0')) d = d.slice(1); d = d.replace(/^(\d{3})15/, '$1').slice(0, 10); let r = '+54 9'; if (d.length) r += ' ' + d.slice(0, 3); if (d.length > 3) r += ' ' + d.slice(3, 6); if (d.length > 6) r += '-' + d.slice(6); return r; };
     const pantallaVals = { enInicio: s.pantalla === 'inicio', enRegistro: s.pantalla === 'registro', enAlta: s.pantalla === 'alta', enArmador: s.pantalla === 'armador', conEnvio: true,
       nombreGuardado: s.alta ? s.alta.nombre.split(' ')[0] : '', errorLogin: s.errorLogin, errorRegistro: s.errorRegistro,
