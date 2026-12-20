@@ -306,6 +306,7 @@ button{font-family:inherit;cursor:pointer}
           </sc-if>
         </div>
       </sc-for>
+      <sc-if value="{{diaCerrado}}" hint-placeholder-val="{{false}}"><div style="padding:14px;border-radius:14px;border:1.5px dashed #c9bda6;color:#7a6a55;font-size:13.5px;font-weight:700;text-align:center">Este día no hay servicio. Pasá al siguiente.</div></sc-if>
     </div>
     <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
     <div style="margin-top:6px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b;opacity:{{paso2Op}}"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso2Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">2</span>Sumá extras<span style="margin-left:5px;text-transform:none;letter-spacing:0;font-weight:600;color:#9a8b73">(si querés)</span></div>
@@ -474,7 +475,7 @@ class Component extends DCLogic {
     // Si el viandero publicó el menú en su panel (mismo navegador en la demo; en la app real lo da el servidor), se usa ese.
     try { const P = JSON.parse(localStorage.getItem('vc-panel-v3') || 'null');
       if (P && P.publicado && P.N) { const fotos = {}; base.forEach((d, i) => d[2].forEach((o, k) => { fotos['p' + (i * 2 + k + 1)] = o[1]; }));
-        return base.map((d, i) => { const ops = (P.N.MENU[i] || []).map(id => { const p = id && (P.PL || []).find(x => x.id === id); return p ? [p.n, fotos[p.f] || (P.FOTOS || {})[p.f] || '', p.p] : null; }).filter(Boolean); return ops.length ? [d[0], d[1], ops] : d; }); } } catch (e) {}
+        return base.map((d, i) => { const ops = (P.N.MENU[i] || []).map(id => { const p = id && (P.PL || []).find(x => x.id === id); return p ? [p.n, fotos[p.f] || (P.FOTOS || {})[p.f] || '', p.p] : null; }).filter(Boolean); return [d[0], d[1], (P.N.sin && P.N.sin[i]) ? [] : ops]; }); } } catch (e) {}
     return base;
   }
   tot(q, d) { const a = q[d] || [0, 0]; return (a[0] || 0) + (a[1] || 0); }
@@ -594,11 +595,12 @@ class Component extends DCLogic {
         this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} },
       verSinCuenta: () => { this.setState({ pantalla: 'armador', errorLogin: '' }); try { window.scrollTo(0, 0); } catch (e) {} } };
     const hoyTot = m !== null ? this.tot(q, m) : 0, sigDia = m !== null ? this.sigVacio(q, m) : null;
-    const pasoVals = { hayDia: m !== null, diaTitulo: m === null ? 'Semana completa' : M[m][0] + ' · día ' + (m + 1) + ' de 5',
+    const cerrado = m !== null && !(M[m][2] || []).length, okDia = hoyTot || cerrado;
+    const pasoVals = { hayDia: m !== null, diaCerrado: cerrado, diaTitulo: m === null ? 'Semana completa' : M[m][0] + ' · día ' + (m + 1) + ' de 5',
       paso1Fondo: hoyTot ? '#2f6a2b' : '#c62828', paso2Fondo: hoyTot ? '#c62828' : '#c9bda6', paso2Op: hoyTot ? 1 : .45,
-      pasarFondo: hoyTot ? '#2f6a2b' : '#c9bda6',
-      pasarTexto: !hoyTot ? 'Elegí un plato' : (sigDia === null ? 'Ver mi pedido →' : 'Pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
-      pasar: () => { if (!hoyTot || f === 'cambia' || f === 'entra') return; if (sigDia === null) { this.op++; this.setState({ fase: 'cerrada', m: null }); const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } this.pasarA(sigDia); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } };
+      pasarFondo: okDia ? '#2f6a2b' : '#c9bda6',
+      pasarTexto: !okDia ? 'Elegí un plato' : (sigDia === null ? 'Ver mi pedido →' : 'Pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
+      pasar: () => { if (!okDia || f === 'cambia' || f === 'entra') return; if (sigDia === null) { this.op++; this.setState({ fase: 'cerrada', m: null }); const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } this.pasarA(sigDia); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } };
     pasoVals.accionTexto = m !== null ? pasoVals.pasarTexto : 'Confirmar pedido';
     pasoVals.accionFondo = m !== null ? pasoVals.pasarFondo : '#c62828';
     pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { if (!nv) return; if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } this.setState({ hoja: 'pedido' }); };
