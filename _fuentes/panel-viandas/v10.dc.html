@@ -292,7 +292,7 @@ button{font-family:inherit;cursor:pointer}
           <div style="flex:1;min-width:0">
             <div style="font-size:10px;font-weight:800;color:#c62828;text-transform:uppercase;letter-spacing:.05em">{{o.tipo}}</div>
             <div style="font-size:13.5px;font-weight:700;line-height:1.2;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{o.plato}}</div>
-            <div style="font-size:12.5px;font-weight:800;color:#2a2118;margin-top:2px">{{precioVianda}}</div>
+            <div style="font-size:12.5px;font-weight:800;color:#2a2118;margin-top:2px">{{o.precio}}</div>
           </div>
           <sc-if value="{{o.noElegido}}" hint-placeholder-val="{{true}}">
             <span style="flex:none;width:32px;height:32px;margin-right:6px;border-radius:50%;border:1.5px solid #2f6a2b;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1">+</span>
@@ -464,14 +464,18 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined') window.addEventListener('resize', () => this.setState({ ancho: window.innerWidth, alto: window.innerHeight }));
   }
   M() {
-    
-    return [
+    const base = [
       ['Lunes','Lun',[['Arroz amarillo con trocitos de pechuga y parmesano','IMG:p1'],['Canastitas de verduras con arroz integral','IMG:p2']]],
       ['Martes','Mar',[['Milanesas de carne a caballo con puré de papas','IMG:p3'],['Napolitana de berenjena con puré de calabaza','IMG:p4']]],
       ['Miércoles','Mié',[['Tallarines caseros con bolognesa y parmesano','IMG:p5'],['Milanesas de pollo con revuelto de zapallitos','IMG:p6']]],
       ['Jueves','Jue',[['Hamburguesas de carne al plato con omelette','IMG:p7'],['Filete de merluza con boniato y ensalada','IMG:p8']]],
       ['Viernes','Vie',[['Fiambre alemán','IMG:p9'],['Hamburguesas al plato con papas, zucchini y cherrys','IMG:p10']]]
     ];
+    // Si el viandero publicó el menú en su panel (mismo navegador en la demo; en la app real lo da el servidor), se usa ese.
+    try { const P = JSON.parse(localStorage.getItem('vc-panel-v3') || 'null');
+      if (P && P.publicado && P.N) { const fotos = {}; base.forEach((d, i) => d[2].forEach((o, k) => { fotos['p' + (i * 2 + k + 1)] = o[1]; }));
+        return base.map((d, i) => { const ops = (P.N.MENU[i] || []).map(id => { const p = id && (P.PL || []).find(x => x.id === id); return p ? [p.n, fotos[p.f] || (P.FOTOS || {})[p.f] || '', p.p] : null; }).filter(Boolean); return ops.length ? [d[0], d[1], ops] : d; }); } } catch (e) {}
+    return base;
   }
   tot(q, d) { const a = q[d] || [0, 0]; return (a[0] || 0) + (a[1] || 0); }
   diasCon(q) { return [0, 1, 2, 3, 4].filter(d => this.tot(q, d) > 0); }
@@ -522,7 +526,7 @@ class Component extends DCLogic {
         diaColor: i === t && f !== 'cerrada' ? '#2f6a2b' : (tt ? '#2a2118' : '#9a8b73'),
         ir: () => { if (f === 'cambia' || f === 'entra') return; this.pasarA(i); } }; });
     const opciones = m === null ? [] : M[m][2].map((o, k) => { const c = (q[m] || [0, 0])[k] || 0;
-      return { plato: o[0], foto: o[1] || '', sinFoto: !o[1], tipo: k === 0 ? 'Menú clásico' : 'Más liviano', elegido: c > 0, noElegido: c === 0, cant: c, subtotal: (c === 1 ? '1 vianda' : c + ' viandas') + ' · ' + plata(PV * c),
+      return { plato: o[0], precio: plata(o[2] || PV), foto: o[1] || '', sinFoto: !o[1], tipo: k === 0 ? 'Menú clásico' : 'Más liviano', elegido: c > 0, noElegido: c === 0, cant: c, subtotal: (c === 1 ? '1 vianda' : c + ' viandas') + ' · ' + plata(PV * c),
         borde: c > 0 ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6', foto: o[1] || '',
         elegir: () => { if (c === 0) this.ponerCant(m, k, 1, this.tot(q, m) === 0); },
         menos: (e) => { parar(e); this.ponerCant(m, k, c - 1, false); }, mas: (e) => { parar(e); this.ponerCant(m, k, c + 1, false); },
@@ -546,11 +550,11 @@ class Component extends DCLogic {
     const nEsc = enEscena.length, offY = Math.max(0, (176 - yy) / 2); enEscena.forEach(e => { e.y = (parseFloat(e.y) + offY) + 'px'; });
     // totales
     let nv = 0, subX = 0; dc.forEach(d => { nv += this.tot(q, d); EX.forEach(x => { subX += (((s.ex[d] || {})[x[0]]) || 0) * x[3]; }); });
-    const subV = PV * nv, completa = n === 5, ahorroN = completa ? subV * 0.1 : 0, totalN = subV + subX - ahorroN;
+    const subV = dc.reduce((a, d) => a + [0, 1].reduce((b, k) => b + (((q[d] || [0, 0])[k]) || 0) * (((M[d][2][k] || [])[2]) || PV), 0), 0), completa = n === 5, ahorroN = completa ? subV * 0.1 : 0, totalN = subV + subX - ahorroN;
     const ahorroPosible = (subV + (5 - n) * PV) * 0.1;
     // ticket por día
     const ticketDias = dc.map(d => { const items = [];
-      M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) items.push({ nombre: o[0], cant: c, precio: plata(PV * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => this.ponerCant(d, k, c - 1, false), mas: () => this.ponerCant(d, k, c + 1, false) }); });
+      M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) items.push({ nombre: o[0], cant: c, precio: plata((o[2] || PV) * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => this.ponerCant(d, k, c - 1, false), mas: () => this.ponerCant(d, k, c + 1, false) }); });
       EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) { const cambia = v => { const ex = Object.assign({}, s.ex); const e2 = Object.assign({}, ex[d] || {}); if (v > 0) e2[x[0]] = v; else delete e2[x[0]]; ex[d] = e2; this.set({ ex }); };
         items.push({ nombre: '+ ' + x[0], cant: c, precio: plata(x[3] * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => cambia(c - 1), mas: () => cambia(c + 1) }); } });
       return { dia: M[d][0], items }; });
@@ -623,7 +627,7 @@ class Component extends DCLogic {
       ctaFondo: nv ? '#c62828' : '#7a6a55',
       hoja: !!s.hoja, hojaListas: s.hoja === 'listas', hojaPedido: s.hoja === 'pedido', listas, mensaje,
       abrirListas: () => this.setState({ hoja: 'listas' }), cerrarHoja: () => this.setState({ hoja: null }), nada: (e) => parar(e),
-      confirmar: () => { if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } try { const L = JSON.parse(localStorage.getItem('vc-app-pedidos') || '[]'); const dias = {}; dc.forEach(d => { const a = q[d] || [0, 0]; const x = EX.map(e => ((s.ex[d] || {})[e[0]]) || 0); dias[d] = { q: [a[0] || 0, a[1] || 0], x }; }); L.push({ t: Date.now(), nombre: u ? u.nombre : 'Cliente', dir: u ? u.dir : '', dias, total: Math.round(totalN) }); localStorage.setItem('vc-app-pedidos', JSON.stringify(L)); } catch (e) {} this.setState({ hoja: 'pedido' }); },
+      confirmar: () => { if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } try { const L = JSON.parse(localStorage.getItem('vc-app-pedidos') || '[]'); const dias = {}; dc.forEach(d => { const a = q[d] || [0, 0]; const x = EX.map(e => ((s.ex[d] || {})[e[0]]) || 0); dias[d] = { q: [a[0] || 0, a[1] || 0], x, n: M[d][2].map(o => o[0]), p: M[d][2].map(o => o[2] || PV) }; }); L.push({ t: Date.now(), nombre: u ? u.nombre : 'Cliente', dir: u ? u.dir : '', dias, total: Math.round(totalN) }); localStorage.setItem('vc-app-pedidos', JSON.stringify(L)); } catch (e) {} this.setState({ hoja: 'pedido' }); },
       compartirTexto: 'Mandales el link y cada uno arma su semana',
       compartir: () => { const u = location.href; try { if (navigator.share) navigator.share({ title: 'Viandas Caseras', text: 'Armá tu semana de viandas acá:', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {} } };
   }

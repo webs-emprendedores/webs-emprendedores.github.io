@@ -77,7 +77,7 @@ function asignar(d){const pool=D.prep[d].slice(),est={},L=[];
 function delDia(d){const {est}=asignar(d);return D.P.map((p,i)=>({p,i,o:p.dias[d],st:est[i]})).filter(z=>z.o)}
 function precioP(d,k){return D.MENU[d][k][2]}
 function subDia(d,o){return o.q[0]*precioP(d,0)+o.q[1]*precioP(d,1)+o.x.reduce((s,v,k)=>s+v*D.EXT[k][2],0)}
-function totalCli(p){let s=0;for(const d in p.dias)s+=subDia(d,p.dias[d]);return D.promo&&Object.keys(p.dias).length===5?s*.9:s}
+function totalCli(p){let s=0,v=0;for(const d in p.dias){s+=subDia(d,p.dias[d]);const o=p.dias[d];v+=o.q[0]*precioP(d,0)+o.q[1]*precioP(d,1)}return D.promo&&Object.keys(p.dias).length===5?s-v*.1:s}
 function debe(i){return deudaInfo(i).total}
 function steamT(){return Math.round((5*6500+5*1200)*.9)}
 function viandas(p){let n=0;for(const d in p.dias)n+=p.dias[d].q[0]+p.dias[d].q[1];return n}
@@ -165,7 +165,7 @@ function vPedidos(){
 function vProx(){let h=`<div class="nota" style="margin-top:12px">${D.publicado||D.NP.length?`Pedidos para la semana del 28/12. Cierra el ${D.cierre.dia.toLowerCase()} a las ${D.cierre.hora.replace(':00','')} h; ahí pasan a Cocina.`:'Cuando publiques el menú de la semana que viene, acá entran los pedidos.'}</div>`;
  if(!D.NP.length)return h+`<div class="vacio"><span class="serif">Todavía no hay pedidos</span>${D.publicado?'Les avisamos a tus clientes.':'Publicá el menú en Menú.'}</div>`;
  D.NP.forEach((x,n)=>{const ci=D.CLI.findIndex(c=>norm(c[0])===norm(x.nombre)),di=ci>=0?deudaInfo(ci):null,deu=di?di.total:0;const N=D.N||{MENU:D.MENU.map(dd=>dd.map(m=>m?m[1]:null))};
-  const it=[];Object.keys(x.dias).forEach(d=>{const o=x.dias[d];const nom=k=>{const id=N.MENU[d]&&N.MENU[d][k];const p=id&&PLid(id);return p?p.n:'Plato '+(k+1)};const l=[];[0,1].forEach(k=>{if(o.q[k])l.push(o.q[k]+' '+nom(k))});EXT0.forEach((e,k)=>{if(o.x[k])l.push(o.x[k]+' '+e[0].toLowerCase())});if(l.length)it.push(`<li><b style="width:34px">${DIAS[d][1]}</b>${l.join(' · ')}</li>`)});
+  const it=[];Object.keys(x.dias).forEach(d=>{const o=x.dias[d];const nom=k=>{if(o.n&&o.n[k])return o.n[k];const id=N.MENU[d]&&N.MENU[d][k];const p=id&&PLid(id);return p?p.n:'Plato '+(k+1)};const l=[];[0,1].forEach(k=>{if(o.q[k])l.push(o.q[k]+' '+nom(k))});EXT0.forEach((e,k)=>{if(o.x[k])l.push(o.x[k]+' '+e[0].toLowerCase())});if(l.length)it.push(`<li><b style="width:34px">${DIAS[d][1]}</b>${l.join(' · ')}</li>`)});
   h+=`<div class="ped"><div class="cab"><div class="av" style="background:${COLS[(n+3)%COLS.length]}">${ini(x.nombre)}</div><div><div class="quien">${x.nombre}${x.origen==='app'?' <span class="nuevo" style="background:var(--ve)">Desde la app</span>':''}</div><div class="como">${x.dir?'🛵 '+x.dir:'🏠 Retira'}</div></div></div>
   ${deu>0?`<div class="deudaAv">⚠️ Debe ${plata(deu)} · total a cobrar con este pedido ${plata(deu+x.total)}</div>`:''}<ul>${it.join('')}</ul><div class="pie"><div class="total">${plata(x.total)}</div></div></div>`});
  return h}
@@ -206,7 +206,7 @@ function mapa(pts,vuelve){const all=[0,...pts];const la=all.map(i=>PT[i][0]),lo=
 const PLid=id=>D.PL.find(p=>p.id===id);
 function vMenu(){
  let h=`<div class="seg">${[['semana','Semana que viene'],['platos','Mis platos y recetas']].map(([k,n])=>`<button class="${S.mseg===k?'on':''}" onclick="A.mseg('${k}')">${n}</button>`).join('')}</div>`;
- h+=`<button class="armar" style="background:linear-gradient(120deg,#2a2118,#5a3e1c)" onclick="A.fotos()"><div><b>✨ Mejorar las fotos de mis platos</b><span>Tus platos como en una revista · desde ${plata(1900)} por foto</span></div><span class="fl">›</span></button>`;
+ if(D.PL.length&&S.mseg!=='platos')h+=`<button class="armar" style="background:linear-gradient(120deg,#2a2118,#5a3e1c)" onclick="A.fotos()"><div><b>✨ Mejorar las fotos de mis platos</b><span>Tus platos como en una revista · desde ${plata(1900)} por foto</span></div><span class="fl">›</span></button>`;
  if(S.mseg==='platos')return h+vPlatos();
  const fe=d=>DIAS[d][2]+7>31?DIAS[d][2]+7-31+'/1':DIAS[d][2]+7+'/12';
  const N=D.N;
@@ -218,12 +218,12 @@ function vMenu(){
   N.MENU[d].forEach((id,k)=>{const p=id&&PLid(id);if(!p){h+=`<button class="mpl vac" onclick="A.elegir(${d},${k})">+ ${k?'Opción más liviana':'Plato del día'}</button>`;return}
    const c=costoRec(p.id);h+=`<button class="mpl${fl('m'+d+k)}" onclick="A.elegir(${d},${k})"><img src="${foto(p.f)}"><div class="t"><div class="nom">${p.n}</div><div class="pr">${plata(p.p)}${D.REC[p.id]&&Object.keys(D.REC[p.id]).length?` · <span style="color:${p.p-c<0?'var(--ro)':'var(--ve)'}">costo ${plata(c)} · margen ${plata(p.p-c)}</span>`:' · sin receta'}</div></div><span class="ed">Cambiar</span></button>`});h+=`</div>`}
  h+=`<div class="sec">Extras<span class="ln"></span></div>`;
- N.EXT.forEach((e,k)=>h+=`<div class="fila"><img src="${foto(e[1])}"><button class="t" style="text-align:left" onclick="A.editEx(${k})">${e[0]}<span>+ ${plata(e[2])} · costo ${plata(costoRec(e[1]))} · <u style="color:var(--ve)">cambiar precio</u></span></button><button class="sw${N.exOn[k]?' on':''}" onclick="A.ex(${k})" aria-label="Activar ${e[0]}"></button></div>`);
+ N.EXT.forEach((e,k)=>h+=`<div class="fila"><img src="${foto(e[1])}"><button class="t" style="text-align:left" onclick="A.editEx(${k})">${e[0]}<span>+ ${plata(e[2])} · ${Object.keys(D.REC[e[1]]||{}).length?'costo '+plata(costoRec(e[1])):'costo sin calcular'} · <u style="color:var(--ve)">cambiar precio</u></span></button><button class="sw${N.exOn[k]?' on':''}" onclick="A.ex(${k})" aria-label="Activar ${e[0]}"></button></div>`);
  h+=`<div class="sec">Promoción<span class="ln"></span></div><div class="fila"><div class="t">Semana completa 10% menos<span>Si piden los 5 días</span></div><button class="sw${N.promo?' on':''}" onclick="A.promo()" aria-label="Activar promoción"></button></div>`;
  h+=vCierre();
  h+=`<button class="grande alt" onclick="A.vista()">👀 Ver cómo lo ven mis clientes</button><button class="grande alt" onclick="A.difusion()">📣 Difundir el menú en grupos ${D.plus?'':'<span class="mod">Plus</span>'}</button><div class="fijo"><button class="grande${D.publicado?' hecho':''}" onclick="A.publicar()">${D.publicado?'✓ Menú publicado':'Publicar menú y avisar a mis clientes'}</button></div>`;
  return h}
-function vPlatos(){let h=`<div class="nota" style="margin-top:12px">Cargá cada plato una vez, con su foto, precio y receta. Después lo elegís para el día que quieras y la app calcula el costo y la lista de compras.</div><button class="grande" onclick="A.plato()">+ Cargar un plato nuevo</button><div style="height:12px"></div>`;
+function vPlatos(){let h=`${D.PL.length?`<button class="armar" style="background:linear-gradient(120deg,#2a2118,#5a3e1c)" onclick="A.fotos()"><div><b>✨ Mejorar las fotos de mis platos</b><span>Tus platos como en una revista · desde ${plata(1900)} por foto</span></div><span class="fl">›</span></button>`:''}<div class="nota" style="margin-top:12px">Cargá cada plato una vez, con su foto, precio y receta. Después lo elegís para el día que quieras y la app calcula el costo y la lista de compras.</div><button class="grande" onclick="A.plato()">+ Cargar un plato nuevo</button><div style="height:12px"></div>`;
  if(!D.PL.length)h+=`<div class="vacio"><span class="serif">Todavía no cargaste platos</span>Empezá por el que más vendés.</div>`;
  D.PL.forEach(p=>{const r=D.REC[p.id]||{},n=Object.keys(r).length,c=costoRec(p.id);h+=`<button class="rec" onclick="A.plato('${p.id}')">${p.f&&foto(p.f)?`<img src="${foto(p.f)}">`:`<div style="width:46px;height:46px;border-radius:10px;background:#f3eadb;display:grid;place-items:center;flex:none">🍽️</div>`}<div class="t"><b>${p.n}</b><span>${plata(p.p)} · ${n?n+' ingredientes · costo '+plata(c):'<span style="color:var(--ro)">falta la receta</span>'}</span></div>${n?`<div class="g"><b>${plata(p.p-c)}</b>margen</div>`:''}</button>`});
  h+=`<div class="sec">Extras<span class="ln"></span></div>`;
@@ -241,6 +241,8 @@ function vCompras(){if(!D.plus)return vPlusTeaser('compras');
  <div class="leyenda" style="margin-top:10px;flex-direction:column;gap:3px"><span>Costo de ingredientes (con lo que ya tenés): ${plata(costoTot)}</span><span class="v">Margen antes de otros gastos: ${plata(ventas-costoTot)} de ${plata(ventas)} vendidos</span></div></div>`;
  if(!L.length)return h+`<div class="vacio"><span class="serif">Sin compras todavía</span>La lista sale sola de los pedidos y las recetas de tus platos.</div>`;
  const cats=['Carnicería','Fiambrería','Verdulería','Almacén','Lácteos','Envases','Otros'];
+ const sinR=[...new Set(D.MENU.flat().filter(Boolean).map(m=>rk(m)).concat(D.EXT.map(e=>e[1])).filter(k=>!Object.keys(D.REC[k]||{}).length))];
+ if(sinR.length)h+=`<div class="deudaAv" style="margin:10px 16px 0;background:#fff3d6;color:#8a5a00">${sinR.length} ${sinR.length===1?'plato no tiene':'platos no tienen'} receta: el costo y la lista no están completos.</div>`;
  h+=`<div class="nota">Sale sola de los pedidos y las recetas (Menú › Mis platos). Junta lo que se repite y suma la merma. Tocá un ingrediente para cambiar el precio o lo que ya tenés.</div>`;
  cats.forEach(c=>{const I=L.filter(x=>(cats.includes(x.cat)?x.cat:'Otros')===c).sort((a,b)=>b.costo-a.costo);if(!I.length)return;const sc=I.reduce((s,x)=>s+x.costo,0);
   h+=`<div class="sec">${c}<span class="ln"></span><span style="text-transform:none;letter-spacing:0">${plata(sc)}</span></div>`;
@@ -294,11 +296,12 @@ function hoja(){if(!S.hoja)return '';let h='';const H=S.hoja;
   <label>Ingredientes por porción</label><div id="recL"></div>
   <div class="buscaI"><input class="campo" id="ingQ" placeholder="Escribí un ingrediente (ej: pechuga, papa)" autocomplete="off" oninput="A.buscar(this.value)"><div id="sug"></div></div>
   <button class="grande" style="width:100%;margin:16px 0 0" onclick="A.guardarPlato()">Guardar</button>`}
- if(H.t==='fotos'){const n=H.n||0,tot=fotoTotal(H);h=`<h2>Mejorá las fotos de tus platos</h2><div class="sub">Mandanos la foto como la sacás vos y te la devolvemos lista para la app y las redes.</div>
+ if(H.t==='fotos'){const n=H.n||0,tot=fotoTotal(H);const hist=D.pagos.filter(p=>p.tipo==='fotos');h=`<h2>Mejorá las fotos de tus platos</h2><div class="sub">Mandanos la foto como la sacás vos y te la devolvemos lista para la app y las redes.</div>
   <div class="antdes">${[['a1','p1'],['a4','p4'],['a5','p5']].map(([x,y])=>`<div class="par"><div><img src="${foto(x)}"><span>Antes</span></div><div><img src="${foto(y)}" class="desp"><span>Después</span></div></div>`).join('')}</div>
   <label>Elegí</label>${FOTO_PACKS.map(p=>`<button class="opc${H.pack===p[0]?' on':''}" onclick="A.fotoPack('${p[0]}')"><div><b>${p[1]}</b><span>${p[2]}</span></div><b>${plata(p[3])}</b></button>`).join('')}
   <div class="opc${H.pack==='sueltas'?' on':''}" onclick="A.fotoPack('sueltas')"><div><b>Fotos sueltas</b><span>Para platos nuevos · ${plata(1900)} cada una</span></div><div class="step"><button class="m" onclick="event.stopPropagation();A.fotoN(-1)">−</button><b>${n}</b><button class="p" onclick="event.stopPropagation();A.fotoN(1)">+</button></div></div>
-  <div class="totF"><span>Total</span><b>${plata(tot)}</b></div><button class="grande" style="width:100%;margin:12px 0 0" onclick="A.pagar('fotos')" ${tot?'':'disabled'}>Pagar ${plata(tot)}</button>`}
+  <div class="totF"><span>Total</span><b>${plata(tot)}</b></div><button class="grande" style="width:100%;margin:12px 0 0" onclick="A.pagar('fotos')" ${tot?'':'disabled'}>Pagar ${plata(tot)}</button>
+  ${hist.length?`<label>Mis pedidos de fotos</label>${hist.map(p=>`<div class="not"><div class="ic">📸</div><div><b>${p.nro||'Pendiente'} · ${p.desc||'Fotos'}</b><span>${plata(p.monto)} · ${p.estado==='aprobado'?'Pagado · esperando tus fotos originales':'Transferencia a confirmar'}</span></div></div>`).join('')}`:''}`}
  if(H.t==='pago'){h=`<h2>Pagar</h2><div class="sub">${H.concepto}</div><div class="totF" style="margin-top:12px"><span>Total</span><b>${plata(H.monto)}</b></div>
   ${H.estado==='procesando'?`<div class="vacio"><span class="spin"></span>Esperando la confirmación del pago…</div>`:H.estado==='alias'?`<div class="prev" style="margin-top:12px"><span>TRANSFERÍ A ESTE ALIAS</span><b style="font-size:17px">ALIAS.DE.EJEMPLO</b><br>En la app real va el alias del negocio</div><div class="nota" style="margin:8px 0 0">Cuando veamos la transferencia lo confirmamos y se habilita. Puede tardar unas horas.</div><button class="grande" style="width:100%;margin:12px 0 0" onclick="A.yaTransferi()">Ya transferí</button>`:
   `<button class="grande mp" style="width:100%;margin:14px 0 0" onclick="A.pagoMP()">Pagar con Mercado Pago</button><div class="nota" style="margin:6px 0 0;text-align:center">Tarjeta, débito o dinero en cuenta. Se confirma al instante.</div><button class="grande alt" style="width:100%;margin:12px 0 0" onclick="A.pagoAlias()">Prefiero transferir</button><div class="nota" style="margin:10px 0 0;text-align:center">Demo: no se cobra nada.</div>`}`}
@@ -336,7 +339,7 @@ function pintarSug(){const H=S.hoja,el=document.getElementById('sug');if(!el)ret
  const q=(document.getElementById('ingQ')||{}).value||'';if(!q.trim()){el.innerHTML='';return}const L=buscarIng(q);
  el.innerHTML=L.map((x,i)=>`<button class="sugI" onclick="A.elegirIng(${i})"><b>${x.n}</b><span>${x.mio?'en tus ingredientes':x.cat[5]!=null?'catálogo · ref. '+plata(x.cat[5])+' el '+(x.cat[2]==='u'?'unidad':x.cat[2]):'catálogo'}</span></button>`).join('')+`<button class="sugI nuevo" onclick="A.elegirIng(-1)"><b>+ Crear «${q.trim()}»</b><span>Ingrediente nuevo</span></button>`;S._sug=L}
 function deudaInfo(i){const p=D.P[i],ant=p.deudaAnt||0,sem=totalCli(p),pag=Math.min(p.cobrado,ant+sem);return {ant,sem,pag,total:Math.max(0,Math.round(ant+sem-pag)),antPend:Math.max(0,ant-pag)}}
-function importarApp(){let L=[];try{L=JSON.parse(localStorage.getItem('vc-app-pedidos')||'[]')}catch(e){}const nuevos=L.filter(x=>!D.NP.some(y=>y.t===x.t));if(!nuevos.length)return;
+function importarApp(){let L=[];try{L=JSON.parse(localStorage.getItem('vc-app-pedidos')||'[]')}catch(e){}const firma=x=>x.nombre+'|'+JSON.stringify(x.dias)+'|'+x.total;const nuevos=L.filter(x=>!D.NP.some(y=>y.t===x.t||firma(y)===firma(x)));if(!nuevos.length)return;
  nuevos.forEach(x=>{x.origen='app';D.NP.unshift(x)});D.avisos.unshift({ic:'🍲',t:'Pedido nuevo de '+nuevos[0].nombre,s:'Semana 28/12 · desde la app · recién'});D.noLeidos++;
  render();toast('🍲','Pedido nuevo · '+nuevos[0].nombre,'Para la semana 28/12 · desde la app',null,()=>{S.tab='pedidos';S.semana='prox';S.quieta=false;render()})}
 function bienvenida(){document.getElementById('app').innerHTML=`<div class="bienv"><div style="width:150px;height:150px;margin:0 auto">${LOGO}</div><h1 class="serif">Panel del viandero</h1><p>Así se ve tu negocio desde adentro: pedidos, cocina, menú, cobros y reparto.</p>
@@ -468,17 +471,17 @@ const A={
  pagar(tipo){const H=S.hoja;if(tipo==='fotos')S.hoja={t:'pago',tipo,monto:fotoTotal(H),concepto:fotoDesc(H)+' · fotos mejoradas',desc:fotoDesc(H)};else S.hoja={t:'pago',tipo,monto:PLUS_PRECIO,concepto:'Plan Plus · 1 mes'};render()},
  pagoMP(){S.hoja.estado='procesando';render();setTimeout(()=>{const H=S.hoja;if(!H||H.t!=='pago')return;A.aprobado(H)},1600)},
  pagoAlias(){S.hoja.estado='alias';render()},
- yaTransferi(){const H=S.hoja;S.hoja=null;D.pagos.push({tipo:H.tipo,monto:H.monto,estado:'a confirmar',medio:'Transferencia'});render();toast('🕐','Transferencia a confirmar','Lo habilitamos cuando la veamos acreditada')},
- aprobado(H){D.pagos.push({tipo:H.tipo,monto:H.monto,estado:'aprobado',medio:'Mercado Pago'});
+ yaTransferi(){const H=S.hoja;S.hoja=null;D.pagos.push({tipo:H.tipo,monto:H.monto,estado:'a confirmar',medio:'Transferencia',desc:H.desc,nro:H.tipo==='fotos'?'F-'+(1000+Math.floor(Math.random()*9000)):null});render();toast('🕐','Transferencia a confirmar','Lo habilitamos cuando la veamos acreditada')},
+ aprobado(H){const reg={tipo:H.tipo,monto:H.monto,estado:'aprobado',medio:'Mercado Pago',desc:H.desc};D.pagos.push(reg);
   if(H.tipo==='plus'){D.plus=true;S.hoja=null;render();toast('⭐','Plus activado','Ya podés usar reparto, compras y difusión');if(S.trasPlus){const f=S.trasPlus;S.trasPlus=null;setTimeout(f,400)}return}
-  const nro='F-'+(1000+Math.floor(Math.random()*9000));const msg=`Hola! Soy de ${'Viandas Caseras'}.\nPedido ${nro}: ${H.desc} (${plata(H.monto)}, pagado con Mercado Pago).\nLes mando las fotos originales de mis platos.`;
+  const nro='F-'+(1000+Math.floor(Math.random()*9000));reg.nro=nro;guardar();const msg=`Hola! Soy de ${'Viandas Caseras'}.\nPedido ${nro}: ${H.desc} (${plata(H.monto)}, pagado con Mercado Pago).\nLes mando las fotos originales de mis platos.`;
   S.hoja={t:'fotosOK',nro,msg};render()},
  copiarPedido(){try{navigator.clipboard.writeText(S.hoja.msg)}catch(e){}toast('📋','Pedido copiado','Ahora abrí Instagram y pegalo')},
  plusHoja(motivo){S.hoja={t:'plus',motivo};S.hojaAbre=true;render()},
  difusion(){if(!D.plus){S.trasPlus=()=>A.difusion();return A.plusHoja('Difundí tu menú en grupos con un toque.')}if(!D.N)A.copiar();S.hoja={t:'difusion'};S.hojaAbre=true;render()},
  copiarDif(){try{navigator.clipboard.writeText(document.getElementById('txDif').value)}catch(e){}toast('📋','Texto copiado','Pegalo en tus grupos o estados')},
  reparto(){if(!D.plus){S.trasPlus=()=>A.reparto();return A.plusHoja('Armá el reparto ordenado por cercanía, para vos o tu cadete.')}S.vistaRep=true;D.reparto.orden=null;D.reparto.ordenado=false;D.reparto.sel={};S.quieta=false;scrollTo({top:0});render()},
- publicar(){if(D.publicado)return;if(!D.N||!D.N.MENU.some(dd=>dd.some(Boolean))){toast('⚠️','Falta el menú','Elegí al menos un plato');return}D.publicado=true;render();toast('📣','Menú publicado',`Avisamos a tus ${D.CLI.length+26} clientes`);
+ publicar(){if(D.publicado)return;if(!D.N||!D.N.MENU.some(dd=>dd.some(Boolean))){toast('⚠️','Falta el menú','Elegí al menos un plato');return}D.publicado=true;render();toast('📣','Menú publicado',D.CLI.length?`Avisamos a tus ${D.CLI.length+26} clientes`:'Ya podés compartir tu link con tus clientes');
   if(D.modo!=='vacio'&&!D.NP.some(x=>x.origen==='demo'))setTimeout(()=>{D.NP.push({t:Date.now(),origen:'demo',nombre:'Martín Benítez',dir:'',dias:{0:{q:[1,0],x:[0,0,1]},1:{q:[0,1],x:[0,0,0]},2:{q:[1,0],x:[1,0,0]}},total:21700},{t:Date.now()+1,origen:'demo',nombre:'Federico Paz',dir:'Mitre 640 (estudio)',dias:{0:{q:[1,0],x:[1,0,0]},1:{q:[1,0],x:[1,0,0]},2:{q:[1,0],x:[1,0,0]},3:{q:[1,0],x:[1,0,0]},4:{q:[1,0],x:[1,0,0]}},total:steamT()});
    D.avisos.unshift({ic:'🍲',t:'2 pedidos para la semana 28/12',s:'recién'});D.noLeidos++;render();toast('🍲','2 pedidos para la semana que viene','Martín Benítez y Federico Paz',null,()=>{S.tab='pedidos';S.semana='prox';S.quieta=false;render()})},3500)}
 };
