@@ -552,7 +552,7 @@ class Component extends DCLogic {
         const clave = String(1000 + Math.floor(Math.random() * 9000)); const nu = { nombre, dir, cel, mail, clave };
         try { localStorage.setItem('viandas-usuario', JSON.stringify(nu)); } catch (e) {}
         this.setState({ pantalla: 'alta', alta: nu, errorRegistro: '' }); },
-      entrar: () => { const n = this.norm(this.val('inNombre')), c = this.val('inClave'); if (n.length && n.every(w => ['dardo'].includes(w)) && c === '000') { try { localStorage.setItem('viandas-usuario', JSON.stringify({ nombre: 'Dardo', dir: 'Demo', cel: '', mail: '', clave: '000' })); } catch (e) {} this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} return; } const u = this.usuario();
+      entrar: () => { const n = this.norm(this.val('inNombre')), c = this.val('inClave'); if (n.length && n.every(w => ['dardo'].includes(w)) && /^0{3,4}$/.test(c)) { try { localStorage.setItem('viandas-usuario', JSON.stringify({ nombre: 'Dardo', dir: 'Demo', cel: '', mail: '', clave: '000' })); } catch (e) {} this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} return; } const u = this.usuario();
         if (!u) return this.setState({ errorLogin: 'Todavía no tenés cuenta. Tocá "No tengo clave, soy nuevo".' });
         const reg = this.norm(u.nombre);
         if (!n.length || !n.every(w => reg.includes(w)) || c !== u.clave) return this.setState({ errorLogin: 'El nombre o la clave no coinciden.' });
