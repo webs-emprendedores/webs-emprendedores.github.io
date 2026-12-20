@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+errs=[]
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    pg=b.new_page(viewport={'width':393,'height':760},device_scale_factor=2)
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    pg.goto('file:///home/claude/panel/index.html'); pg.wait_for_timeout(1500)
+    pg.screenshot(path='s1.png')
+    pg.wait_for_timeout(1800); pg.screenshot(path='s2.png')
+    pg.click('.btnP >> nth=0'); pg.click('.ex >> nth=1'); pg.wait_for_timeout(300); pg.screenshot(path='s3.png')
+    pg.click('.toast'); pg.wait_for_timeout(1200); pg.screenshot(path='s4.png')
+    pg.click('#ped12 .accion'); pg.wait_for_timeout(900); pg.screenshot(path='s5.png')
+    pg.click('.tab >> nth=0'); pg.wait_for_timeout(700); pg.screenshot(path='s5b.png')
+    pg.click('.tab >> nth=2'); pg.wait_for_timeout(700); pg.click('.grande >> nth=0'); pg.wait_for_timeout(900)
+    pg.click('.noC >> nth=4'); pg.wait_for_timeout(300); pg.screenshot(path='s6.png')
+    pg.mouse.wheel(0,3000); pg.wait_for_timeout(500); pg.screenshot(path='s7.png')
+    pg.click('.tab >> nth=3'); pg.wait_for_timeout(800); pg.click('.deu button >> nth=0'); pg.wait_for_timeout(600)
+    pg.fill('#coM','10000'); pg.click('.chip >> nth=0'); pg.screenshot(path='s8.png')
+    pg.click('.hoja .grande'); pg.wait_for_timeout(900); pg.screenshot(path='s9.png')
+print('ERR',errs)
