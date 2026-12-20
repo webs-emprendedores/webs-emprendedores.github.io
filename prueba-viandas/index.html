@@ -232,9 +232,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
 
-  <div style="padding:14px 18px 0">
+  <div style="padding:12px 18px 0">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-      <div style="font-size:14px;font-weight:800;color:#2f6a2b">{{diaLargo}}</div>
+      <div style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#2a2118">{{diaTitulo}}</div>
       <button onClick="{{toggleTodo}}" style="flex:none;white-space:nowrap;border:0;background:transparent;padding:4px 0;font-size:12.5px;font-weight:700;color:#2f6a2b;text-decoration:underline">{{todoTexto}}</button>
     </div>
     <sc-if value="{{verTodo}}" hint-placeholder-val="{{false}}">
@@ -260,51 +260,46 @@ button{font-family:inherit;cursor:pointer}
     <sc-if value="{{semanaLista}}" hint-placeholder-val="{{false}}">
       <div style="margin-top:8px;padding:14px;border-radius:16px;background:#fffdf8;border:1.5px solid #e3d9c6;font-size:14px;line-height:1.4">Tu semana está lista. Para cambiar un día, tocá su bandejita.</div>
     </sc-if>
-    <div style="margin-top:8px;display:flex;gap:8px;align-items:stretch">
-    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+    <sc-if value="{{hayDia}}" hint-placeholder-val="{{true}}">
+    <div style="margin-top:8px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso1Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">1</span>Elegí tu plato</div>
+    <div style="margin-top:6px;display:flex;flex-direction:column;gap:8px">
       <sc-for list="{{opciones}}" as="o" hint-placeholder-count="2">
-        <div onClick="{{o.elegir}}" role="button" style="display:flex;gap:9px;align-items:center;text-align:left;width:100%;box-sizing:border-box;padding:9px;border-radius:16px;border:{{o.borde}};background:#fffdf8;color:#2a2118;cursor:pointer">
-          <sc-if value="{{o.foto}}" hint-placeholder-val="{{true}}">
-            <img src="{{o.foto}}" alt="" class="telgo" style="width:62px;height:62px;box-sizing:border-box;padding:5px;border-radius:10px;object-fit:cover;flex:none;box-shadow:inset 0 0 0 1px #e7e1d3,inset 0 3px 6px rgba(90,70,40,.15)">
-          </sc-if>
-          <sc-if value="{{o.sinFoto}}" hint-placeholder-val="{{false}}">
-            <div style="width:62px;height:62px;border-radius:10px;background:radial-gradient(circle at 50% 45%,#fff 0 18px,#efe6d3 19px 25px,#f6efe1 26px);flex:none;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b08a5a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 1-2.5 3-2.5 6s1 3.5 2.5 3.5V21"/></svg></div>
-          </sc-if>
-          <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1">
-            <span style="font-size:11px;font-weight:800;color:#c62828;text-transform:uppercase;letter-spacing:.06em">{{o.tipo}}</span>
-            <span style="font-size:14px;font-weight:700;line-height:1.22">{{o.plato}}</span>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:34px">
-              <sc-if value="{{o.noElegido}}" hint-placeholder-val="{{true}}">
-                <span style="font-size:13px;font-weight:700;color:#2f6a2b">Elegir este plato</span>
-                <span style="font-size:13px;font-weight:800;color:#2a2118">{{precioVianda}}</span>
-              </sc-if>
-              <sc-if value="{{o.elegido}}" hint-placeholder-val="{{false}}">
-                <span style="font-size:13px;font-weight:800;color:#2f6a2b">✓ {{o.subtotal}}</span>
-                <span style="display:flex;align-items:center;gap:2px">
-                  <button onClick="{{o.menos}}" aria-label="{{o.menosAria}}" style="width:36px;height:36px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;border:1.5px solid #2f6a2b;background:#fff;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">{{o.menosIcono}}</span></button>
-                  <span style="min-width:18px;text-align:center;font-size:15px;font-weight:800">{{o.cant}}</span>
-                  <button onClick="{{o.mas}}" aria-label="Una más" style="width:36px;height:36px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;background:#2f6a2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">+</span></button>
-                </span>
-              </sc-if>
-            </div>
+        <div onClick="{{o.elegir}}" role="button" style="display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;padding:8px 8px 8px 8px;border-radius:16px;border:{{o.borde}};background:#fffdf8;color:#2a2118;cursor:pointer">
+          <img src="{{o.foto}}" alt="" class="telgo" style="width:58px;height:58px;box-sizing:border-box;padding:5px;border-radius:10px;object-fit:cover;flex:none;box-shadow:inset 0 0 0 1px #e7e1d3,inset 0 3px 6px rgba(90,70,40,.15)">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:10.5px;font-weight:800;color:#c62828;text-transform:uppercase;letter-spacing:.06em">{{o.tipo}}</div>
+            <div style="font-size:14px;font-weight:700;line-height:1.22;margin-top:2px">{{o.plato}}</div>
+            <div style="font-size:13px;font-weight:800;color:#2a2118;margin-top:3px">{{precioVianda}}</div>
           </div>
+          <sc-if value="{{o.noElegido}}" hint-placeholder-val="{{true}}">
+            <span style="flex:none;width:32px;height:32px;margin-right:6px;border-radius:50%;border:1.5px solid #2f6a2b;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1">+</span>
+          </sc-if>
+          <sc-if value="{{o.elegido}}" hint-placeholder-val="{{false}}">
+            <span style="flex:none;display:flex;align-items:center">
+              <button onClick="{{o.menos}}" aria-label="{{o.menosAria}}" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;border:1.5px solid #2f6a2b;background:#fff;color:#2f6a2b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">{{o.menosIcono}}</span></button>
+              <span style="min-width:18px;text-align:center;font-size:15px;font-weight:800">{{o.cant}}</span>
+              <button onClick="{{o.mas}}" aria-label="Una más" style="width:34px;height:34px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:28px;border-radius:50%;background:#2f6a2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">+</span></button>
+            </span>
+          </sc-if>
         </div>
       </sc-for>
     </div>
-    <div style="flex:none;width:86px;display:flex;flex-direction:column;gap:6px">
-      <div style="font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#c62828;text-align:center;line-height:1.15">{{extrasTitulo}}</div>
+    <div style="margin-top:12px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b;opacity:{{paso2Op}}"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso2Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">2</span>Sumá extras<span style="margin-left:5px;text-transform:none;letter-spacing:0;font-weight:600;color:#9a8b73">(si querés)</span></div>
+    <div style="margin-top:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;opacity:{{paso2Op}}">
       <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
-        <button onClick="{{x.toggle}}" aria-label="{{x.accion}}" style="flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 4px 5px;border-radius:14px;border:{{x.borde}};background:{{x.fondo}};color:#2a2118;opacity:{{x.op}}">
-          <img src="{{x.img}}" alt="" style="width:40px;height:32px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(70,50,20,.2))">
-          <span style="font-size:12px;font-weight:800;line-height:1.1">{{x.nombre}}</span>
-          <span style="font-size:11px;font-weight:700;color:#7a6a55">{{x.precio}}</span>
-          <span style="position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:6px;border:{{x.checkBorde}};background:{{x.checkFondo}};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{x.check}}</span>
+        <button onClick="{{x.toggle}}" aria-label="{{x.accion}}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;border-radius:14px;border:{{x.borde}};background:{{x.fondo}};color:#2a2118">
+          <img src="{{x.img}}" alt="" style="width:46px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(70,50,20,.2))">
+          <span style="font-size:13px;font-weight:800;line-height:1.1">{{x.nombre}}</span>
+          <span style="font-size:11.5px;font-weight:700;color:#7a6a55">{{x.precio}}</span>
+          <span style="position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:6px;border:{{x.checkBorde}};background:{{x.checkFondo}};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{x.check}}</span>
         </button>
       </sc-for>
     </div>
-    </div>
+
+    </sc-if>
     </sc-if>
   </div>
+
 
   <div style="margin:14px 18px 0;padding:12px 14px;border-radius:16px;background:{{promoFondo}};color:{{promoTinta}}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
@@ -400,10 +395,11 @@ button{font-family:inherit;cursor:pointer}
   <div style="height:22px"></div>
   <div style="position:sticky;bottom:0;z-index:5;margin-top:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,239,.96);backdrop-filter:blur(6px);border-top:1px solid #e3d9c6;display:flex;align-items:center;gap:12px">
     <div style="flex:1;min-width:0">
-      <div style="font-size:12.5px;font-weight:700;color:#7a6a55">{{barraCant}}</div>
+      <div style="font-size:12px;font-weight:700;color:#7a6a55">{{barraCant}}</div>
       <div style="font-size:19px;font-weight:800;line-height:1.1">{{total}}</div>
+      <button onClick="{{verPedido}}" style="border:0;background:transparent;padding:2px 0 0;font-size:12.5px;font-weight:700;color:#2f6a2b;text-decoration:underline">Ver mi pedido</button>
     </div>
-    <button onClick="{{verPedido}}" style="flex:none;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:{{ctaFondo}};color:#fff;font-size:16px;font-weight:800">Ver mi pedido</button>
+    <button onClick="{{accionBarra}}" style="flex:none;max-width:62%;min-height:52px;padding:0 14px;border:0;border-radius:14px;background:{{accionFondo}};color:#fff;font-size:15px;font-weight:800;line-height:1.15;display:flex;align-items:center;gap:8px;text-align:left"><sc-if value="{{hayDia}}" hint-placeholder-val="{{true}}"><span style="flex:none;display:inline-flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);align-items:center;justify-content:center;font-size:12px">3</span></sc-if><span>{{accionTexto}}</span></button>
   </div>
 
   </sc-if>
@@ -503,10 +499,10 @@ class Component extends DCLogic {
         ir: () => { if (f === 'cambia' || f === 'entra') return; this.pasarA(i); } }; });
     const opciones = m === null ? [] : M[m][2].map((o, k) => { const c = (q[m] || [0, 0])[k] || 0;
       return { plato: o[0], foto: o[1] || '', sinFoto: !o[1], tipo: k === 0 ? 'Menú clásico' : 'Como en casa, más liviano', elegido: c > 0, noElegido: c === 0, cant: c, subtotal: (c === 1 ? '1 vianda' : c + ' viandas') + ' · ' + plata(PV * c),
-        borde: c > 0 ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6',
-        elegir: () => { if (c === 0) this.ponerCant(m, k, 1, true); },
+        borde: c > 0 ? '2px solid #2f6a2b' : '1.5px solid #e3d9c6', foto: o[1] || '',
+        elegir: () => { if (c === 0) this.ponerCant(m, k, 1, this.tot(q, m) === 0); },
         menos: (e) => { parar(e); this.ponerCant(m, k, c - 1, false); }, mas: (e) => { parar(e); this.ponerCant(m, k, c + 1, false); },
-        menosIcono: c <= 1 ? '🗑' : '−', menosAria: c <= 1 ? 'Sacar este plato' : 'Una menos' }; });
+        menosIcono: c <= 1 ? '✕' : '−', menosAria: c <= 1 ? 'Sacar este plato' : 'Una menos' }; });
     const semana = M.map((d, i) => ({ dia: d[0], ops: d[2].map((o, k) => { const c = (q[i] || [0, 0])[k] || 0; return { plato: o[0], cant: c, peso: c ? 800 : 500,
       menos: () => this.ponerCant(i, k, c - 1, false), mas: () => { this.ponerCant(i, k, c + 1, false); if (!c && this.tot(q, i) === 0) this.setState({ t: i }); } }; }) }));
     // extras del día de la bandeja
@@ -569,7 +565,16 @@ class Component extends DCLogic {
         if (!n.length || !n.every(w => reg.includes(w)) || c !== u.clave) return this.setState({ errorLogin: 'El nombre o la clave no coinciden.' });
         this.setState({ pantalla: 'armador', errorLogin: '', logueado: true }); try { window.scrollTo(0, 0); } catch (e) {} },
       verSinCuenta: () => { this.setState({ pantalla: 'armador', errorLogin: '' }); try { window.scrollTo(0, 0); } catch (e) {} } };
-    return { ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
+    const hoyTot = m !== null ? this.tot(q, m) : 0, sigDia = m !== null ? this.sigVacio(q, m) : null;
+    const pasoVals = { hayDia: m !== null, diaTitulo: m === null ? 'Semana completa' : M[m][0] + ' · día ' + (m + 1) + ' de 5',
+      paso1Fondo: hoyTot ? '#2f6a2b' : '#c62828', paso2Fondo: hoyTot ? '#c62828' : '#c9bda6', paso2Op: hoyTot ? 1 : .45,
+      pasarFondo: hoyTot ? '#2f6a2b' : '#c9bda6',
+      pasarTexto: !hoyTot ? 'Elegí un plato para seguir' : (sigDia === null ? 'Listo, ver mi pedido' : 'Listo, pasar al ' + M[sigDia][0].toLowerCase() + ' →'),
+      pasar: () => { if (!hoyTot || f === 'cambia' || f === 'entra') return; if (sigDia === null) { this.op++; this.setState({ fase: 'cerrada', m: null }); const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } this.pasarA(sigDia); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } };
+    pasoVals.accionTexto = m !== null ? pasoVals.pasarTexto : 'Confirmar pedido';
+    pasoVals.accionFondo = m !== null ? pasoVals.pasarFondo : '#c62828';
+    pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { const el = document.getElementById('ticket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    return { ...pasoVals, ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
       trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
       verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
       precioVianda: plata(PV), ticketDias, ticketVacio: nv === 0, hayPedido: nv > 0, hayAhorro: ahorroN > 0, ahorro: plata(ahorroN), total: plata(totalN),
