@@ -69,8 +69,8 @@ function fmtQ(q,u){if(u==='kg')return q<1?Math.round(q*1000)+' g':(Math.round(q*
 function compras(){const need={};D.P.forEach(p=>{for(const d in p.dias){const o=p.dias[d];[[rk(D.MENU[d][0]),o.q[0]],[rk(D.MENU[d][1]),o.q[1]],['x1',o.x[0]],['x2',o.x[1]],['x3',o.x[2]]].forEach(([k,n])=>{if(!n)return;const r=D.REC[k]||{};for(const g in r)need[g]=(need[g]||0)+r[g]*n})}});
  const out=[];for(const g in need){const I=D.ING[g];const bruto=need[g]*(1+I[4]/100),ten=D.tengo[g]||0,comprar=Math.max(0,bruto-ten);out.push({g,n:I[0],u:I[1],cat:I[3],bruto,ten,comprar,costo:comprar*I[2],costoTot:bruto*I[2]})}
  return out}
-function rutaURL(stops,vuelve){const o=PT[0].join(',');const tr=[];let ini=o;const T=[...stops];const ult=vuelve?[...T.map(s=>PT[s].join(',')),o]:T.map(s=>PT[s].join(','));
- for(let i=0;i<ult.length;i+=4){const g=ult.slice(i,i+4);const dest=g[g.length-1],wp=g.slice(0,-1);tr.push('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+ini+'&destination='+dest+(wp.length?'&waypoints='+encodeURIComponent(wp.join('|')):''));ini=dest}
+function rutaURL(stops,vuelve,aqui){const o=PT[0].join(',');const tr=[];let ini=aqui?'':o;const T=[...stops];const ult=vuelve?[...T.map(s=>PT[s].join(',')),o]:T.map(s=>PT[s].join(','));
+ for(let i=0;i<ult.length;i+=4){const g=ult.slice(i,i+4);const dest=g[g.length-1],wp=g.slice(0,-1);tr.push('https://www.google.com/maps/dir/?api=1&travelmode=driving'+(ini?'&origin='+ini:'')+'&destination='+dest+(wp.length?'&waypoints='+encodeURIComponent(wp.join('|')):''));ini=dest}
  return tr}
 function man(a,b){const dy=(PT[a][0]-PT[b][0])*111320,dx=(PT[a][1]-PT[b][1])*111320*Math.cos(PT[a][0]*Math.PI/180);return Math.abs(dx)+Math.abs(dy)}
 function dist(a,b){return MAT[a]&&MAT[a][b]!=null?MAT[a][b]:man(a,b)}
@@ -130,8 +130,8 @@ function vPedidos(){
   if(en.length)h+=`<div class="grupo">🛵 Para enviar</div>`+en.map(z=>tarjeta(z,d)).join('');
   if(re.length)h+=`<div class="grupo">🏠 Para retirar</div>`+re.map(z=>tarjeta(z,d)).join('');}
  else if(S.seg==='rep'){const sa=(D.salidas||{})[d],ord=sa?sa.orden.filter(i=>F.some(z=>z.i===i)):[];F.forEach(z=>{if(!ord.includes(z.i))ord.push(z.i)});
-  if(ord.length){const tr=rutaURL(ord.map(i=>D.CLI[i][4]).filter(x=>x),sa?sa.vuelve:true);
-   h+=`<div class="hero" style="padding:12px 14px;margin-top:12px"><div class="kick">Recorrido en curso · ${ord.length} por entregar</div><div style="font-size:13px;font-weight:700;color:var(--mu);margin-top:3px">${sa&&sa.modo==='Cadete'?'Lo lleva el cadete':'Reparto propio'} · en el orden de abajo</div>
+  if(ord.length){const tr=rutaURL(ord.map(i=>D.CLI[i][4]).filter(x=>x),sa?sa.vuelve:true,true);
+   h+=`<div class="hero" style="padding:12px 14px;margin-top:12px"><div class="kick">Recorrido en curso · ${ord.length} por entregar</div><div style="font-size:13px;font-weight:700;color:var(--mu);margin-top:3px">${sa&&sa.modo==='Cadete'?'Lo lleva el cadete':'Reparto propio'} · el recorrido arranca desde donde estás</div>
    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${tr.map((u,k)=>`<a class="ruta" href="${u}" target="_blank" rel="noopener">🗺️ Recorrido${tr.length>1?' '+(k+1)+'/'+tr.length:''}</a>`).join('')}<a class="ruta" href="https://wa.me/?text=${encodeURIComponent(msjCadete(ord))}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`;
    ord.forEach((i,n)=>{const z=F.find(z=>z.i===i);h+=`<div class="grupo" style="margin-top:12px"><span class="nro" style="width:24px;height:24px;border-radius:50%;background:var(--ve);color:#fff;display:grid;place-items:center;font-size:12px">${n+1}</span>${infoEnt(i,d)}</div>`+tarjeta(z,d)})}}
  else F.forEach(z=>h+=tarjeta(z,d));
