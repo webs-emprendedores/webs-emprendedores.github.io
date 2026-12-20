@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="aFondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff35c"/><stop offset="1" stop-color="#ff9d00"/></linearGradient>
+    <linearGradient id="aTxt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#8a00c2"/></linearGradient>
+  </defs>
+  <rect x="6" y="20" width="228" height="200" rx="6" fill="url(#aFondo)" stroke="#0a7d00" stroke-width="5" stroke-dasharray="14 6"/>
+  <g transform="translate(118 92) rotate(-6)">
+    <ellipse cx="0" cy="18" rx="44" ry="10" fill="#7d7d7d"/>
+    <path d="M-40,-6 h80 v22 a40 12 0 0 1 -80 0z" fill="#a0a0a0" stroke="#333" stroke-width="2"/>
+    <ellipse cx="0" cy="-6" rx="40" ry="9" fill="#c8c8c8" stroke="#333" stroke-width="2"/>
+    <rect x="-56" y="-2" width="16" height="6" rx="3" fill="#333"/><rect x="40" y="-2" width="16" height="6" rx="3" fill="#333"/>
+    <path d="M-14,-20 q6,-10 0,-20 M0,-22 q6,-10 0,-20 M14,-20 q6,-10 0,-20" stroke="#ffffff" stroke-width="3" fill="none"/>
+  </g>
+  <text x="124" y="168" text-anchor="middle" font-family="'Comic Sans MS','Comic Neue',cursive" font-size="44" font-weight="700" fill="#111" opacity=".35" transform="rotate(-4 120 160)">Viandas</text>
+  <text x="120" y="164" text-anchor="middle" font-family="'Comic Sans MS','Comic Neue',cursive" font-size="44" font-weight="700" fill="url(#aTxt)" stroke="#fff" stroke-width="1.5" transform="rotate(-4 120 160)">Viandas</text>
+  <text x="120" y="200" text-anchor="middle" font-family="'Times New Roman',serif" font-style="italic" font-size="17" fill="#0a3fa8">★ ricas y caseras ★</text>
+</svg>
