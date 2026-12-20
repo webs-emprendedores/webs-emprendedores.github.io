@@ -20,7 +20,7 @@ function ppMsg(){const n=(document.getElementById('ppN')||{}).value?.trim()||'',
 function ppCopiar(){const m=window._ppM||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala'),()=>{const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala')})}
 // --- Ventana de fotos al tocar "Subir foto" (el formulario queda atrás, sin perder nada) ---
 function ofertaFoto(){dmAbrir(`<h2 class="serif">Tus clientes eligen con los ojos</h2><p class="dmSub">Hacé que tu plato se vea tan rico como es.</p>
-<div class="dmAD"><figure><img src="${IMG.a1}" alt="Foto sacada con el celular"><figcaption>Antes</figcaption></figure><figure><img src="${IMG.p1}" alt="Foto mejorada"><figcaption>Después</figcaption></figure></div>
+<div class="dmAD"><figure><img src="${IMG.a1}" alt="Foto sacada con el celular"><figcaption>Antes</figcaption></figure><figure><img class="dmCont" src="${IMG.p1}" alt="Foto mejorada"><figcaption>Después</figcaption></figure></div>
 <div class="dmOps">
 <button class="dmOp" onclick="fotoElige('propia')"><b>No, gracias. Usar mi foto</b><span>Sin cargo</span></button>
 <button class="dmOp" onclick="fotoElige('una')"><b>Mejorar una foto</b><span>${plata(PRE.foto)}</span></button>
@@ -37,7 +37,7 @@ ${ctaHTML('El rediseño se pide desde tu app de prueba.')}`)}
 const _g=A.guardarPlato.bind(A);
 Object.assign(A,{
  empezar0:A.empezar,
- pagar(){dmAbrir(`<h2 class="serif">En la demo no se cobra nada</h2><p class="dmSub">Con tu app de prueba activás lo que quieras y lo pagás por Mercado Pago. Lo que pagás lo usás desde ese mismo día.</p>${ctaHTML()}`)},
+ pagar(){dmAbrir(`<h2 class="serif">En la demo no se cobra nada</h2><p class="dmSub">Con tu app de prueba activás lo que quieras y lo pagás por Mercado Pago. Lo que pagás lo usás desde ese mismo día, y empieza a contar cuando termina tu prueba.</p>${ctaHTML()}`)},
  guardarPlato(){const H=S.hoja;if(H&&!H.ext&&!H.id){pedirPrueba('Para guardar tus propios platos, pedí tu app de prueba. Ahí cargás tu menú real.');return}_g()},
  compartir(){pedirPrueba('El link para que tus clientes te pidan llega con tu app de prueba.')}
 });
@@ -49,10 +49,12 @@ const _pub=A.publicar.bind(A);A.publicar=function(){_pub();setTimeout(()=>toast(
 const _render=render;render=function(){_render();
  const top=document.querySelector('.top .logo');if(top&&!top.dataset.dm){top.dataset.dm=1;top.setAttribute('role','button');top.setAttribute('aria-label','Cambiar logo');top.onclick=ventanaLogo;top.insertAdjacentHTML('beforeend','<span class="dmLapiz" aria-hidden="true">✎</span>')}
  document.querySelectorAll('#fotosEd .subir').forEach(b=>b.setAttribute('onclick','ofertaFoto()'));
- if(!document.getElementById('dmBar')&&document.querySelector('.tabs'))document.body.insertAdjacentHTML('beforeend',`<button id="dmBar" onclick="pedirPrueba()"><b>Quiero mi app gratis por 14 días</b><span>Cargá tus platos y recibí pedidos reales</span></button>`);
+ if(!document.getElementById('dmBar')&&document.querySelector('.tabs'))document.body.insertAdjacentHTML('beforeend',`<button id="dmBar" onclick="pedirPrueba()"><b>Quiero mi app gratis por 14 días</b><span>Estás en la demo · con tu app cargás lo tuyo y recibís pedidos reales</span></button>`);
 };
 const _bv=bienvenida;bienvenida=function(){_bv();document.getElementById('dmBar')?.remove();
  const b=document.querySelector('.bienv');if(b){[...b.querySelectorAll('button')].filter(x=>/viandero nuevo/.test(x.textContent)).forEach(x=>x.remove());[...b.querySelectorAll('p.nota')].filter(x=>/segunda opción/.test(x.textContent)).forEach(x=>x.remove())}if(b)b.insertAdjacentHTML('beforeend',`<a class="grande alt" style="display:block;width:100%;margin:10px 0 0;text-align:center;text-decoration:none" href="app/">Ver la app de tus clientes</a>${ctaHTML()}`)};
 // El hoja se re-pinta: reengancha el botón Subir cada vez
 new MutationObserver(()=>document.querySelectorAll('#fotosEd .subir:not([data-dm])').forEach(b=>{b.dataset.dm=1;b.setAttribute('onclick','ofertaFoto()')})).observe(document.body,{childList:true,subtree:true});
 render();
+
+if(/[?&]prueba=1/.test(location.search))setTimeout(()=>pedirPrueba('El link para que tus clientes te pidan llega con tu app de prueba.'),300);

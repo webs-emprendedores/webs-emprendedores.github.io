@@ -607,7 +607,7 @@ class Component extends DCLogic {
       trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
       verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
       precioVianda: plata(PV), ticketDias, ticketVacio: nv === 0, hayPedido: nv > 0, hayAhorro: ahorroN > 0, ahorro: plata(ahorroN), total: plata(totalN),
-      sugerencia, sugTitulo: falta && falta[1] === 'postre' ? '¿Algo dulce para después?' : '¿Y para tomar?', sugTexto: falta ? falta[0] + ' para tus ' + sugN + (sugN === 1 ? ' almuerzo' : ' almuerzos') : '', sugBoton: falta ? '+ ' + plata(falta[3] * sugN) : '',
+      sugerencia, sugTitulo: falta && falta[1] === 'postre' ? 'Algo dulce para después?' : 'Y para tomar?', sugTexto: falta ? falta[0] + ' para tus ' + sugN + (sugN === 1 ? ' almuerzo' : ' almuerzos') : '', sugBoton: falta ? '+ ' + plata(falta[3] * sugN) : '',
       sugAgregar: () => { if (!falta) return; const ex = Object.assign({}, s.ex), ord = Object.assign({}, s.exOrden || {}); dc.forEach(d => { const e2 = Object.assign({}, ex[d] || {}); e2[falta[0]] = Math.max(e2[falta[0]] || 0, this.tot(q, d)); ex[d] = e2; const o2 = (ord[d] || []).filter(z => z !== falta[0]); o2.push(falta[0]); ord[d] = o2; }); this.set({ ex, exOrden: ord }); },
       llenas: n, pct: (n * 20) + '%', puedeCompletar: n > 0 && n < 5,
       completar: () => { const q2 = Object.assign({}, q), u2 = Object.assign({}, s.ult); [0, 1, 2, 3, 4].forEach(d => { if (!this.tot(q2, d)) { q2[d] = [1, 0]; u2[d] = 0; } }); this.op++; this.set({ q: q2, ult: u2, m: null, t: 4, fase: 'cerrada' }); },
