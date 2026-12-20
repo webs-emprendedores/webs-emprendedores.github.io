@@ -551,8 +551,8 @@ class Component extends DCLogic {
     const nEsc = enEscena.length, offY = Math.max(0, (176 - yy) / 2); enEscena.forEach(e => { e.y = (parseFloat(e.y) + offY) + 'px'; });
     // totales
     let nv = 0, subX = 0; dc.forEach(d => { nv += this.tot(q, d); EX.forEach(x => { subX += (((s.ex[d] || {})[x[0]]) || 0) * x[3]; }); });
-    const subV = dc.reduce((a, d) => a + [0, 1].reduce((b, k) => b + (((q[d] || [0, 0])[k]) || 0) * (((M[d][2][k] || [])[2]) || PV), 0), 0), completa = n === 5, ahorroN = completa ? subV * 0.1 : 0, totalN = subV + subX - ahorroN;
-    const ahorroPosible = (subV + (5 - n) * PV) * 0.1;
+    const subV = dc.reduce((a, d) => a + [0, 1].reduce((b, k) => b + (((q[d] || [0, 0])[k]) || 0) * (((M[d][2][k] || [])[2]) || PV), 0), 0), disp = M.filter(d => (d[2] || []).length).length, completa = disp > 0 && n >= disp, ahorroN = completa ? subV * 0.1 : 0, totalN = subV + subX - ahorroN;
+    const ahorroPosible = (subV + Math.max(0, disp - n) * PV) * 0.1;
     // ticket por día
     const ticketDias = dc.map(d => { const items = [];
       M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) items.push({ nombre: o[0], cant: c, precio: plata((o[2] || PV) * c), menosIcono: c <= 1 ? '✕' : '−', menos: () => this.ponerCant(d, k, c - 1, false), mas: () => this.ponerCant(d, k, c + 1, false) }); });
@@ -564,13 +564,14 @@ class Component extends DCLogic {
     let sugN = 0; if (falta) dc.forEach(d => { sugN += Math.max(0, this.tot(q, d) - (((s.ex[d] || {})[falta[0]]) || 0)); });
     const sugerencia = !!falta && nv > 0 && sugN > 0;
     // listas prearmadas
-    const lista = (ks) => { const qq = {}, uu = {}; ks.forEach((k, d) => { const a = [0, 0]; a[k] = 1; qq[d] = a; uu[d] = k; }); return [qq, uu]; };
+    const lista = (ks) => { const qq = {}, uu = {}; ks.forEach((k, d) => { const ops = M[d][2] || []; if (!ops.length) return; const kk = ops[k] ? k : 0; const a = [0, 0]; a[kk] = 1; qq[d] = a; uu[d] = kk; }); return [qq, uu]; };
+    const precioLista = (ks) => { let t = 0; ks.forEach((k, d) => { const ops = M[d][2] || []; if (!ops.length) return; const o = ops[k] || ops[0]; t += o[2] || PV; }); return t * 0.9; };
     const listas = [
       { icono: '🍲', nombre: 'Semana clásica', detalle: 'Los 5 menús clásicos', ks: [0, 0, 0, 0, 0] },
       { icono: '🥗', nombre: 'Semana liviana', detalle: 'Los 5 menús más livianos', ks: [1, 1, 1, 1, 1] },
       { icono: '🍱', nombre: 'Semana variada', detalle: 'Un poco de cada uno', ks: [1, 0, 1, 0, 1] },
       { icono: '↻', nombre: 'Como la semana pasada', detalle: 'Repetí tu último pedido', ks: [1, 0, 1, 0, 1] }
-    ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(PV * 5 * 0.9), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
+    ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(precioLista(l.ks)), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
     const lineas = []; dc.forEach(d => { lineas.push((lineas.length ? '\n' : '') + M[d][0].toUpperCase()); M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) lineas.push(c + ' x ' + o[0]); }); EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) lineas.push(c + ' x ' + x[0]); }); });
     const mensaje = 'Hola! Soy ' + (u ? u.nombre : '') + '. Pedido para la semana del 28/12 al 1/1:\n\n' + lineas.join('\n') + '\n\n' + (completa ? 'Promo semana completa: -' + plata(ahorroN) + '\n' : '') + 'Total: ' + plata(totalN) + (u ? '\n\nEntrega: ' + u.dir + '\nCel: ' + u.cel : '');
     const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 416) / 285)); const altoPrimera = Math.max(0, s.alto - 74);
@@ -624,8 +625,8 @@ class Component extends DCLogic {
       comidaAnim: f === 'cae' || f === 'entra' ? 'cae' : '', tapaAnim: f === 'cambia' || f === 'cerrada' ? 'cierra' : '', trayAnim: f === 'cambia' ? 'saleIzq' : (f === 'entra' ? 'entraDer' : ''),
       semanaLista: m === null, diaLargo: m === null ? 'Semana completa' : (m < 4 ? 'Elegí menú y extras, después andá al ' + M[m + 1][0].toUpperCase() : 'Elegí menú y extras del VIERNES'),
       promoFondo: completa ? '#2f6a2b' : '#fffdf8', promoTinta: completa ? '#fff' : '#2a2118', barra: completa ? '#fff' : '#2f6a2b',
-      promoTitulo: completa ? 'Semana completa: ahorrás ' + plata(ahorroN) : 'Completá los 5 días y ahorrás ' + plata(ahorroPosible),
-      promoTexto: completa ? 'El descuento ya está en tu total.' : (5 - n === 1 ? 'Te falta 1 día.' : 'Te faltan ' + (5 - n) + ' días.') + ' Se aplica solo.',
+      promoTitulo: completa ? 'Semana completa: ahorrás ' + plata(ahorroN) : 'Completá la semana y ahorrás ' + plata(ahorroPosible),
+      promoTexto: completa ? 'El descuento ya está en tu total.' : (disp - n === 1 ? 'Te falta 1 día.' : 'Te faltan ' + (disp - n) + ' días.') + ' Se aplica solo.',
       ctaFondo: nv ? '#c62828' : '#7a6a55',
       hoja: !!s.hoja, hojaListas: s.hoja === 'listas', hojaPedido: s.hoja === 'pedido', listas, mensaje,
       abrirListas: () => this.setState({ hoja: 'listas' }), cerrarHoja: () => this.setState({ hoja: null }), nada: (e) => parar(e),
