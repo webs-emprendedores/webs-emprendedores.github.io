@@ -22,7 +22,7 @@ def fin(base,txt,out,dur):
 def tel(rec,src_dur,dur,out,txt=()):
     k=dur/src_dur; base=f'seg/_{out}.mp4'
     run(['-loop','1','-i','fondo_tel.png','-i',rec,'-loop','1','-i','mask.png','-filter_complex',
-      f"[1:v]setpts=PTS*{k:.5f},fps={FPS},scale=820:1458,format=rgba[r];[2:v]format=gray,scale=820:1458[m];[r][m]alphamerge[rm];[0:v][rm]overlay=130:380:shortest=1,format=yuv420p[v]",
+      f"[1:v]setpts=PTS*{k:.5f},fps={FPS},scale=820:1458,format=rgba[r];[2:v]format=gray,scale=820:1458[m];[r][m]alphamerge[rm];[0:v][rm]overlay=130:400:shortest=1,format=yuv420p[v]",
       '-map','[v]','-t',str(dur)]+ENC+[base])
     fin(base,txt,out,dur)
 # S1
@@ -43,10 +43,10 @@ kb('img/reel_vianderos_img4.png',1.1,'s6a',1.0,1.05,[('ov/t6.png',.05,.25)])
 run(['-ss','1.9','-i','rec/reparto.mp4','-t','3.1','-c:v','libx264','-preset','veryfast','-crf','16','rec/reparto_cut.mp4'])
 tel('rec/reparto_cut.mp4',3.1,2.5,'s6b',[('ov/t6b.png',.0,.2)])
 # S7 con logo
-kb('img/reel_vianderos_img5.png',5.4,'_s7k',1.0,1.06)
+kb('img/reel_vianderos_img5.png',7.6,'_s7k',1.0,1.07)
 run(['-i','seg/_s7k.mp4','-loop','1','-i','ov/t7.png','-loop','1','-i','ov/t7b.png','-loop','1','-i','webs-logo.png','-filter_complex',
- "[1:v]format=rgba,fade=t=in:st=0.2:d=0.5:alpha=1[a];[2:v]format=rgba,fade=t=in:st=2.0:d=0.5:alpha=1[b];[3:v]scale=200:200,format=rgba,fade=t=in:st=2.6:d=0.4:alpha=1[l];[0:v][a]overlay=0:0:shortest=1[x];[x][b]overlay=0:0:shortest=1[y];[y][l]overlay=440:1180:shortest=1[v]",
- '-map','[v]','-t','5.4']+ENC+['seg/s7.mp4'])
+ "[1:v]format=rgba,fade=t=in:st=0.2:d=0.5:alpha=1[a];[2:v]format=rgba,fade=t=in:st=3.5:d=0.4:alpha=1[b];[3:v]scale=200:200,format=rgba,fade=t=in:st=0.8:d=0.5:alpha=1[l];[0:v][a]overlay=0:0:shortest=1[x];[x][b]overlay=0:0:shortest=1[y];[y][l]overlay=440:960:shortest=1[v]",
+ '-map','[v]','-t','7.6']+ENC+['seg/s7.mp4'])
 order=['s1','s2a','s2b','s3','s4a','s4b','s5','s6a','s6b','s7']
 open('seg/lista.txt','w').write(''.join(f"file '{o}.mp4'\n" for o in order))
 run(['-f','concat','-safe','0','-i','seg/lista.txt','-c','copy','video_mudo.mp4'])

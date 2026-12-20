@@ -1,0 +1,58 @@
+// ===== DEMO GENÉRICA /vianderos — capa que se carga después de app3.js =====
+// Todo lo que sea cargar datos propios o pagar lleva a pedir la app de prueba de 14 días.
+const IG='https://ig.me/m/webs.emprendedores';
+const PRE={foto:1900,p5:6900,p10:11900,rebr:29900};
+const DM=document.createElement('div');DM.id='dm';document.body.appendChild(DM);
+function dmCerrar(){DM.innerHTML='';document.body.classList.remove('dmOn')}
+function dmAbrir(h){DM.innerHTML=`<div class="dmVelo" onclick="dmCerrar()"></div><div class="dmCaja" role="dialog" aria-modal="true"><button class="dmX" onclick="dmCerrar()" aria-label="Cerrar">✕</button>${h}</div>`;document.body.classList.add('dmOn')}
+function ctaHTML(txt){return `<button class="grande dmCta" onclick="pedirPrueba()">Quiero mi app gratis por 14 días</button>${txt?`<p class="dmNota">${txt}</p>`:''}`}
+// --- Pedir la app de prueba ---
+function pedirPrueba(motivo){dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class="serif">Quiero mi app gratis por 14 días</h2>
+<p class="dmSub">Solicitá tu app funcional y usala 14 días sin cargo. Cargá tus platos, personalizala con tu marca y empezá a recibir pedidos reales.</p>
+${motivo?`<p class="dmMot">${motivo}</p>`:''}
+<label class="dmL">Tu nombre</label><input id="ppN" class="dmI" autocomplete="name" oninput="ppMsg()">
+<label class="dmL">Nombre de tu emprendimiento</label><input id="ppE" class="dmI" autocomplete="organization" oninput="ppMsg()">
+<div id="ppOut"></div>`);ppMsg()}
+function ppMsg(){const n=(document.getElementById('ppN')||{}).value?.trim()||'',e=(document.getElementById('ppE')||{}).value?.trim()||'',o=document.getElementById('ppOut');if(!o)return;
+ if(!n||!e){o.innerHTML=`<p class="dmNota">Completá los dos datos y te armamos el mensaje para mandarnos.</p>`;return}
+ const m=`Hola! Quiero mi app de viandas gratis por 14 días.\nMi nombre: ${n}\nMi emprendimiento: ${e}`;window._ppM=m;
+ o.innerHTML=`<div class="dmMsg">${m.replace(/\n/g,'<br>')}</div><button class="grande dmCta" onclick="ppCopiar()">Copiar solicitud</button><a class="grande alt dmIg" href="${IG}" target="_blank" rel="noopener">Abrir Instagram</a><p class="dmNota">Pegá el mensaje en el chat de @webs.emprendedores. Preparamos tu app y te mandamos el link por ese mismo chat.</p>`}
+function ppCopiar(){const m=window._ppM||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala'),()=>{const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala')})}
+// --- Ventana de fotos al tocar "Subir foto" (el formulario queda atrás, sin perder nada) ---
+function ofertaFoto(){dmAbrir(`<h2 class="serif">Tus clientes eligen con los ojos</h2><p class="dmSub">Hacé que tu plato se vea tan rico como es.</p>
+<div class="dmAD"><figure><img src="${IMG.a1}" alt="Foto sacada con el celular"><figcaption>Antes</figcaption></figure><figure><img src="${IMG.p1}" alt="Foto mejorada"><figcaption>Después</figcaption></figure></div>
+<div class="dmOps">
+<button class="dmOp" onclick="fotoElige('propia')"><b>No, gracias. Usar mi foto</b><span>Sin cargo</span></button>
+<button class="dmOp" onclick="fotoElige('una')"><b>Mejorar una foto</b><span>${plata(PRE.foto)}</span></button>
+<button class="dmOp" onclick="fotoElige('p5')"><b>Pack de 5 fotos</b><span>${plata(PRE.p5)}</span><small>Para tu menú de lunes a viernes</small></button>
+<button class="dmOp" onclick="fotoElige('p10')"><b>Pack de 10 fotos + 1 video</b><span>${plata(PRE.p10)}</span><small>Para dos opciones por día</small></button>
+</div>`)}
+function fotoElige(o){pedirPrueba(o==='propia'?'En la demo no se suben fotos. Con tu app de prueba cargás las tuyas.':'En la demo no se cobra nada. Con tu app de prueba podés pedir fotos mejoradas y pagarlas por Mercado Pago.')}
+// --- Ventana del logo ---
+function ventanaLogo(){dmAbrir(`<h2 class="serif">Para usar tu propio logo, solicitá tu app funcional por 14 días sin cargo.</h2>
+<div class="dmAD dmLogos"><figure><img src="${ANTES_LOGO}" alt="Logo antes"><figcaption>Antes</figcaption></figure><figure><div class="dmLogoD">${LOGO}</div><figcaption>Después</figcaption></figure></div>
+<p class="dmSub">Si tu logo necesita una mano, te lo rediseñamos: 2 propuestas para elegir, 2 rondas de correcciones y el logo animado para tu app. ${plata(PRE.rebr)} por única vez.</p>
+${ctaHTML('El rediseño se pide desde tu app de prueba.')}`)}
+// --- Reemplazos de acciones ---
+const _g=A.guardarPlato.bind(A);
+Object.assign(A,{
+ empezar0:A.empezar,
+ pagar(){dmAbrir(`<h2 class="serif">En la demo no se cobra nada</h2><p class="dmSub">Con tu app de prueba activás lo que quieras y lo pagás por Mercado Pago. Lo que pagás lo usás desde ese mismo día.</p>${ctaHTML()}`)},
+ guardarPlato(){const H=S.hoja;if(H&&!H.ext&&!H.id){pedirPrueba('Para guardar tus propios platos, pedí tu app de prueba. Ahí cargás tu menú real.');return}_g()},
+ compartir(){pedirPrueba('El link para que tus clientes te pidan llega con tu app de prueba.')}
+});
+// "Empezar como viandero nuevo" = cargar lo propio → prueba
+const _emp=A.empezar.bind(A);A.empezar=function(m){if(m==='vacio'){pedirPrueba('Para empezar con tus platos y tu marca, pedí tu app de prueba.');return}_emp(m)};
+// Publicar en la demo: se simula, sin link operativo
+const _pub=A.publicar.bind(A);A.publicar=function(){_pub();setTimeout(()=>toast('📣','Menú publicado (demo)','En tu app real tus clientes lo ven al instante',null,()=>pedirPrueba()),50)};
+// --- Barra fija con el botón de la prueba y logo tocable ---
+const _render=render;render=function(){_render();
+ const top=document.querySelector('.top .logo');if(top&&!top.dataset.dm){top.dataset.dm=1;top.setAttribute('role','button');top.setAttribute('aria-label','Cambiar logo');top.onclick=ventanaLogo;top.insertAdjacentHTML('beforeend','<span class="dmLapiz" aria-hidden="true">✎</span>')}
+ document.querySelectorAll('#fotosEd .subir').forEach(b=>b.setAttribute('onclick','ofertaFoto()'));
+ if(!document.getElementById('dmBar')&&document.querySelector('.tabs'))document.body.insertAdjacentHTML('beforeend',`<button id="dmBar" onclick="pedirPrueba()"><b>Quiero mi app gratis por 14 días</b><span>Cargá tus platos y recibí pedidos reales</span></button>`);
+};
+const _bv=bienvenida;bienvenida=function(){_bv();document.getElementById('dmBar')?.remove();
+ const b=document.querySelector('.bienv');if(b){[...b.querySelectorAll('button')].filter(x=>/viandero nuevo/.test(x.textContent)).forEach(x=>x.remove());[...b.querySelectorAll('p.nota')].filter(x=>/segunda opción/.test(x.textContent)).forEach(x=>x.remove())}if(b)b.insertAdjacentHTML('beforeend',`<a class="grande alt" style="display:block;width:100%;margin:10px 0 0;text-align:center;text-decoration:none" href="app/">Ver la app de tus clientes</a>${ctaHTML()}`)};
+// El hoja se re-pinta: reengancha el botón Subir cada vez
+new MutationObserver(()=>document.querySelectorAll('#fotosEd .subir:not([data-dm])').forEach(b=>{b.dataset.dm=1;b.setAttribute('onclick','ofertaFoto()')})).observe(document.body,{childList:true,subtree:true});
+render();
