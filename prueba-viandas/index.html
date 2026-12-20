@@ -45,6 +45,10 @@ button{font-family:inherit;cursor:pointer}
 .vc-entra{animation:vcEntra .9s cubic-bezier(.3,1.4,.5,1)}
 .campo{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9ceb8;background:#fffdf8;font-family:inherit;font-size:16px;color:#2a2118;outline:none}
 .campo:focus{border-color:#2f6a2b;box-shadow:0 0 0 3px rgba(47,106,43,.15)}
+@keyframes caeTray{0%{transform:translateY(-320px) rotate(-6deg);opacity:0}12%{opacity:1}62%{transform:translateY(8px) rotate(1deg)}78%{transform:translateY(-6px) rotate(-.5deg)}90%{transform:translateY(2px)}100%{transform:none}}
+@keyframes tapaCae{0%{transform:translateY(-56px) scaleY(.35);transform-origin:50% 0;opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+.tapaCae{animation:tapaCae .55s cubic-bezier(.5,0,.3,1) both}
+.caeTray{animation:caeTray .9s cubic-bezier(.3,.6,.35,1) both}
 .llega{animation:llega .8s cubic-bezier(.25,.75,.35,1) both}
 @keyframes golpe{0%,48%{transform:none}58%{transform:translateX(-7px) rotate(-1.2deg)}74%{transform:translateX(3px) rotate(.5deg)}100%{transform:none}}
 .golpe{animation:golpe .8s ease-out}
@@ -54,7 +58,7 @@ button{font-family:inherit;cursor:pointer}
 .vapor{animation:vapor 1.4s 1.15s ease-out both}
 .rebota{animation:rebota .4s 1.3s ease-out}
 .salta{animation:salta .45s ease-out}
-@media (prefers-reduced-motion: reduce){.vc-giro,.vc-corazon,.vc-vapor path,.vc-tenedor,.vc-cuchara,.vc-entra,.llega,.golpe,.golpe2,.empuja,.cierra,.saleIzq,.entraDer,.desliza,.cae,.baja,.vapor,.rebota,.salta,.entra,.escribe,.asoma{animation:none}.vapor{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tapaCae,.caeTray,.vc-giro,.vc-corazon,.vc-vapor path,.vc-tenedor,.vc-cuchara,.vc-entra,.llega,.golpe,.golpe2,.empuja,.cierra,.saleIzq,.entraDer,.desliza,.cae,.baja,.vapor,.rebota,.salta,.entra,.escribe,.asoma{animation:none}.vapor{opacity:0}}
 </style>
 <style>html,body{background:#fbf7ef;-webkit-tap-highlight-color:transparent}</style></head>
 <body><template id="tpl">
@@ -169,7 +173,20 @@ button{font-family:inherit;cursor:pointer}
   <div style="padding:0 16px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#2a2118">{{diaTitulo}}</span><button onClick="{{toggleTodo}}" style="flex:none;white-space:nowrap;border:0;background:transparent;padding:2px 0;font-size:13px;font-weight:700;color:#2f6a2b;text-decoration:underline">{{todoTexto}}</button></div>
   <div style="margin:6px 16px 0;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden"><div style="margin:0 auto;width:362px;zoom:{{escala}};padding:9px 0 8px">
     <div style="position:relative;height:192px;margin-top:2px">
-      <div style="position:absolute;left:68px;top:6px;width:226px;height:178px;transform:translateX({{trayShift}});transition:transform .45s cubic-bezier(.3,.7,.3,1)"><div class="{{trayGolpe}}" style="position:absolute;inset:0"><div class="{{trayAnim}}" style="position:absolute;inset:0">
+      <div style="position:absolute;left:68px;top:6px;width:226px;height:178px;transform:translateX({{trayShift}}) {{pilaTransf}};transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,.7,.3,1)"><div class="{{trayGolpe}}" style="position:absolute;inset:0"><div class="{{trayAnim}}" style="position:absolute;inset:0">
+        <sc-for list="{{trasBandejas}}" as="tb" hint-placeholder-count="0">
+          <div style="position:absolute;inset:0;transform:{{tb.pos}};z-index:0">
+            <div class="{{tb.anim}}" style="position:absolute;inset:0">
+              <div style="position:absolute;left:12px;right:12px;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.25),transparent 70%)"></div>
+              <div class="tapaIn" style="position:absolute;left:4px;right:4px;top:10px;height:52px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 2px #fff"><div style="position:absolute;left:22%;right:22%;top:12px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.22)"></div></div>
+              <div class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff">
+                <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22);overflow:hidden"><img src="{{tb.foto}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+                <sc-if value="{{tb.cerrada}}" hint-placeholder-val="{{false}}"><div class="telgo tapaCae" style="position:absolute;inset:0;border-radius:8px 8px 20px 20px;box-shadow:inset 0 0 0 2px #fff,0 3px 8px rgba(70,50,20,.18)"><div style="position:absolute;left:16px;right:16px;top:12px;bottom:16px;border-radius:8px 8px 14px 14px;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.22)"></div></div></sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="position:absolute;inset:0;z-index:1">
         <div style="position:absolute;left:10px;right:10px;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,20,.28),transparent 70%)"></div>
         <button onClick="{{tocarBandeja}}" aria-label="{{bandejaAria}}" class="telgo" style="position:absolute;left:0;top:62px;width:226px;height:112px;border:0;padding:0;border-radius:8px 8px 20px 20px;box-shadow:0 2px 0 #e7e3d8,0 8px 18px rgba(70,50,20,.18),inset 0 0 0 2px #fff;cursor:pointer">
           <div class="telgo" style="position:absolute;left:12px;right:12px;top:10px;bottom:12px;border-radius:6px 6px 14px 14px;box-shadow:inset 0 6px 12px rgba(90,70,40,.22),inset 0 0 0 1px rgba(150,140,120,.2);overflow:hidden">
@@ -202,7 +219,7 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <div style="position:absolute;left:6px;right:6px;top:60px;height:4px;border-radius:2px;background:linear-gradient(#d9d4c7,#f7f5ef)"></div>
       </div>
-      </div></div>
+      </div></div></div>
       <div style="position:absolute;left:{{colLeft}};top:6px;width:84px;height:176px;transition:left .45s cubic-bezier(.3,.7,.3,1)">
         <sc-for list="{{enEscena}}" as="e" hint-placeholder-count="0">
           <div class="{{e.anim}}" style="position:absolute;left:{{e.x}};top:{{e.y}};width:{{e.w}};height:{{e.h}}">
@@ -457,7 +474,7 @@ class Component extends DCLogic {
   set(o) { this.setState(o); this.guardar(Object.assign({}, this.state, o)); }
   ponerCant(d, k, n, mover) {
     const s = this.state; const q = Object.assign({}, s.q); const a = (q[d] || [0, 0]).slice(); const antes = this.tot(s.q, d);
-    a[k] = Math.max(0, Math.min(20, n)); q[d] = a; const ult = Object.assign({}, s.ult); if (a[k] > 0) ult[d] = k; else if (ult[d] === k) ult[d] = a[1 - k] > 0 ? 1 - k : undefined;
+    const totAntes = this.tot(s.q, d); a[k] = Math.max(0, Math.min(20, n)); q[d] = a; if (this.tot(q, d) > totAntes && totAntes > 0) { this.setState({ trayNueva: Math.min(this.tot(q, d), 3) - 1 }); this.luego(950, () => this.setState({ trayNueva: null })); } const ult = Object.assign({}, s.ult); if (a[k] > 0 && !(ult[d] !== undefined && (a[ult[d]] || 0) > 0)) ult[d] = k; else if (a[k] === 0 && ult[d] === k) ult[d] = a[1 - k] > 0 ? 1 - k : undefined;
     const ex = Object.assign({}, s.ex); if (this.tot(q, d) === 0) { delete q[d]; delete ex[d]; delete ult[d]; }
     if (mover && antes === 0 && a[k] > 0) { this.animarEleccion(d, q, ult, ex); return; }
     this.op++; this.set({ q, ult, ex, fase: s.fase === 'cerrada' && this.sigVacio(q, d) !== null ? null : (s.fase === 'cambia' || s.fase === 'entra' ? null : s.fase), t: this.tot(q, d) === 0 && s.t === d ? d : s.t });
@@ -574,6 +591,8 @@ class Component extends DCLogic {
     pasoVals.accionBarra = m !== null ? pasoVals.pasar : () => { if (!nv) return; if (!s.logueado) { this.setState({ pantalla: 'inicio', errorLogin: 'Para pedir, entrá o creá tu cuenta. Tu pedido queda guardado.' }); try { window.scrollTo(0, 0); } catch (e) {} return; } this.setState({ hoja: 'pedido' }); };
     pasoVals.altoPrimera = altoPrimera;
     return { ...pasoVals, ...pantallaVals, dias, opciones, extras, semana, escala, enEscena, extrasTitulo: exDia !== null ? 'Extras del ' + nomDia : 'Extras',
+      trasBandejas: (() => { if (t === null) return []; const it = []; const a = q[t] || [0, 0]; const mk = selK === null ? 0 : selK; [mk, 1 - mk].forEach(k => { for (let c = 0; c < (a[k] || 0); c++) it.push(M[t][2][k][1]); }); it.shift(); return it.slice(0, 2).map((foto, i) => ({ foto, pos: 'translate(' + (62 + i * 50) + 'px,' + (-30 - i * 24) + 'px) scale(' + (0.97 - i * 0.03) + ')', anim: s.trayNueva === i + 1 ? 'caeTray' : '', cerrada: f === 'cambia' })).reverse(); })(),
+      pilaTransf: (t !== null && this.tot(q, t) > 1) ? 'translate(-' + (this.tot(q, t) > 2 ? 22 : 30) + 'px,' + (this.tot(q, t) > 2 ? 4 : 2) + 'px) scale(' + (this.tot(q, t) > 2 ? 0.76 : 0.82) + ')' : '',
       trayShift: nEsc ? '-46px' : '0px', colLeft: nEsc ? '254px' : '420px', trayGolpe: s.exAnim ? ((s.golpeN || 0) % 2 ? 'golpe' : 'golpe2') : '',
       verTodo: s.verTodo, verTarjetas: !s.verTodo, todoTexto: s.verTodo ? 'Cerrar menú' : 'Menú completo', toggleTodo: () => this.setState({ verTodo: !s.verTodo }),
       precioVianda: plata(PV), ticketDias, ticketVacio: nv === 0, hayPedido: nv > 0, hayAhorro: ahorroN > 0, ahorro: plata(ahorroN), total: plata(totalN),
@@ -586,7 +605,7 @@ class Component extends DCLogic {
       bandejaTitulo: 'Bandeja del ' + M[t === null ? (m === null ? 0 : m) : t][0].toLowerCase(),
       bandejaAria: sel ? 'Ver y cambiar el plato del ' + M[t][0].toLowerCase() : 'Bandeja vacía',
       tocarBandeja: () => { if (f === 'cambia' || f === 'entra') return; this.op++; if (t !== null) this.setState({ m: t, fase: null, verTodo: false }); },
-      trayVacia: !sel, trayFoto: sel && sel[1] ? sel[1] : '', trayFoto2: (t !== null && (q[t] || [0, 0])[0] > 0 && (q[t] || [0, 0])[1] > 0) ? M[t][2][selK === 0 ? 1 : 0][1] : '', trayAncho1: (t !== null && (q[t] || [0, 0])[0] > 0 && (q[t] || [0, 0])[1] > 0) ? '50%' : '100%', traySinFoto: !!sel && !sel[1], trayPlato: sel ? sel[0] : '', trayDia: t === null ? '' : M[t][0],
+      trayVacia: !sel, trayFoto: sel && sel[1] ? sel[1] : '', trayFoto2: '', trayAncho1: '100%', traySinFoto: !!sel && !sel[1], trayPlato: sel ? sel[0] : '', trayDia: t === null ? '' : M[t][0],
       comidaAnim: f === 'cae' || f === 'entra' ? 'cae' : '', tapaAnim: f === 'cambia' || f === 'cerrada' ? 'cierra' : '', trayAnim: f === 'cambia' ? 'saleIzq' : (f === 'entra' ? 'entraDer' : ''),
       semanaLista: m === null, diaLargo: m === null ? 'Semana completa' : (m < 4 ? 'Elegí menú y extras, después andá al ' + M[m + 1][0].toUpperCase() : 'Elegí menú y extras del VIERNES'),
       promoFondo: completa ? '#2f6a2b' : '#fffdf8', promoTinta: completa ? '#fff' : '#2a2118', barra: completa ? '#fff' : '#2f6a2b',
