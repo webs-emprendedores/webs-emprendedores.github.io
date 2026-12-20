@@ -1,0 +1,65 @@
+html{touch-action:manipulation;overscroll-behavior-y:none}
+button,a,input,textarea{touch-action:manipulation}
+body.traba{overflow:hidden}
+.hoja{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:none}
+.hoja.abre{animation:sube .4s cubic-bezier(.3,.8,.3,1)}
+.velo{animation:none}.velo.abre{animation:fade .25s}
+.agarre{margin:-10px -16px 6px;padding:10px 0 8px;touch-action:none;cursor:grab}
+.agarre .asa{margin:0 auto}
+.tot2{display:flex;gap:18px;align-items:flex-end;margin-top:6px}
+.tot2 div b{font-family:Fraunces,serif;font-size:46px;line-height:.9;display:block}
+.tot2 div span{font-size:12.5px;font-weight:700;color:var(--mu)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:700;display:grid;place-items:center}
+.step .m{border:1.5px solid var(--ve);color:var(--ve);background:#fff}
+.step .p{background:var(--ve);color:#fff;box-shadow:0 4px 10px rgba(47,106,43,.3)}
+.step button:disabled{opacity:.35;box-shadow:none}
+.step b{min-width:46px;text-align:center;font-family:Fraunces,serif;font-size:20px}
+.step b small{font-family:Manrope;font-size:12px;color:var(--mu);font-weight:700}
+.platoAcc{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.todas{font-size:12.5px;font-weight:800;color:var(--ve);text-decoration:underline}
+.exF{display:flex;align-items:center;gap:10px;margin:0 16px 8px;border-radius:16px;border:1.5px solid var(--bo);background:var(--pa);padding:8px 10px}
+.exF.lista{border-color:var(--ve);background:#f4f8f0}
+.exF img{height:38px;width:44px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(60,40,10,.18))}
+.exF .t{flex:1;font-weight:800;font-size:14px}
+.exF .t span{display:block;font-size:12px;color:var(--mu);font-weight:700}
+.exF .step button{width:38px;height:38px;font-size:20px}
+.mod{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a5a00;background:#fbecc7;border-radius:8px;padding:3px 7px;vertical-align:3px}
+.grupo{margin:14px 16px 0;font-size:12px;font-weight:800;color:var(--mu);display:flex;align-items:center;gap:6px}
+.acc2{display:flex;gap:8px;margin-top:12px;align-items:center}
+.ruta{font-size:13px;font-weight:800;color:var(--ve);border:1.5px solid var(--ve);border-radius:12px;padding:10px 12px;background:#fff;text-decoration:none;white-space:nowrap}
+.armar{display:flex;align-items:center;gap:10px;margin:12px 16px 0;border-radius:18px;padding:14px;background:var(--tx);color:#fff;width:calc(100% - 32px);text-align:left}
+.armar b{display:block;font-size:15px}.armar span{font-size:12.5px;color:#d9cfbf}
+.armar .fl{margin-left:auto;font-size:22px;color:#a8d89f}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--bo);display:grid;place-items:center;flex:none;background:#fff;color:#fff;font-size:15px;font-weight:800}
+.chk.on{background:var(--ve);border-color:var(--ve)}
+.selF{display:flex;align-items:center;gap:10px;margin:0 16px 8px;border-radius:16px;border:1.5px solid var(--bo);background:var(--pa);padding:10px 12px;width:calc(100% - 32px);text-align:left}
+.selF .t{flex:1}.selF .t b{display:block;font-size:14px}.selF .t span{font-size:12px;color:var(--mu);font-weight:600}
+.mapa{margin:12px 16px 0;border-radius:20px;overflow:hidden;border:1.5px solid var(--bo);background:#f3eadb}
+.mapa svg{display:block;width:100%;height:auto}
+.orden{display:flex;align-items:center;gap:10px;margin:0 16px 8px;border-radius:16px;border:1.5px solid var(--bo);background:var(--pa);padding:8px 10px}
+.orden .nro{width:30px;height:30px;border-radius:50%;background:var(--ve);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.orden .t{flex:1;min-width:0}.orden .t b{display:block;font-size:14px}.orden .t span{font-size:12px;color:var(--mu);font-weight:600}
+.flechas{display:flex;flex-direction:column;gap:4px}
+.flechas button{width:34px;height:28px;border-radius:9px;border:1.5px solid var(--bo);background:#fff;font-size:14px;font-weight:800;color:var(--ve)}
+.flechas button:disabled{opacity:.3}
+.nota{margin:8px 16px 0;font-size:12.5px;color:var(--mu);font-weight:600;line-height:1.45}
+.volver{display:flex;align-items:center;gap:6px;margin:10px 16px 0;font-weight:800;color:var(--ve);font-size:14px}
+.lc{display:flex;align-items:center;gap:10px;margin:0 16px;padding:10px 2px;border-bottom:1px solid var(--bo);width:calc(100% - 32px);text-align:left}
+.lc .t{flex:1}.lc .t b{display:block;font-size:14px;font-weight:700}.lc .t span{font-size:12px;color:var(--mu);font-weight:600}
+.lc .q{font-weight:800;font-size:14px;text-align:right}.lc .q span{display:block;font-size:12px;color:var(--mu);font-weight:700}
+.lc.hecho .t b{text-decoration:line-through;color:var(--mu)}
+.rec{display:flex;align-items:center;gap:10px;margin:0 16px 8px;border-radius:16px;border:1.5px solid var(--bo);background:var(--pa);padding:8px 10px;width:calc(100% - 32px);text-align:left}
+.rec img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#f3eadb}
+.rec .t{flex:1;min-width:0}.rec .t b{display:block;font-size:13.5px;line-height:1.2}.rec .t span{font-size:12px;color:var(--mu);font-weight:700}
+.rec .g{text-align:right;font-size:12px;font-weight:800;color:var(--ve)}.rec .g b{display:block;font-size:15px;color:var(--tx)}
+.ingF{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bo)}
+.ingF .t{flex:1;font-size:14px;font-weight:700}.ingF .t span{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.ingF input{width:78px;min-height:40px;padding:8px;border-radius:10px;font-size:16px;text-align:right}
+.reinicia{display:block;margin:0 auto 10px;font-size:12px;color:var(--mu);font-weight:700;text-decoration:underline}
+.prev{margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid var(--bo);padding:10px 12px;font-size:13.5px;line-height:1.4}
+.prev span{display:block;font-size:11.5px;color:var(--mu);font-weight:700;margin-bottom:3px}
+.horaF{display:flex;gap:8px;align-items:center;margin:0 16px 8px}
+.horaF input{width:120px}
+.seg.cuatro button{font-size:12px;padding:9px 0}
+@keyframes traza{to{stroke-dashoffset:0}}
