@@ -163,12 +163,13 @@ button{font-family:inherit;cursor:pointer}
   </sc-if>
   <sc-if value="{{enArmador}}" hint-placeholder-val="{{false}}">
 
-  <div style="min-height:{{altoPrimera}}px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px;box-sizing:border-box">
+  <div style="min-height:{{altoPrimera}}px;display:flex;flex-direction:column;justify-content:flex-start;padding-bottom:10px;box-sizing:border-box">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 0">
     <div><h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.05;font-weight:700;white-space:nowrap">Armá tu semana</h1><div style="margin-top:2px;font-size:11.5px;font-weight:600;color:#7a6a55">Semana 21 al 25/12 · pedí hasta el dom 20 h</div></div>
     <button onClick="{{abrirListas}}" style="flex:none;border:1.5px solid #2f6a2b;background:#fffdf8;color:#2f6a2b;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;white-space:nowrap">⚡ En 1 toque</button>
   </div>
 
+  <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
   <div>
   <div style="padding:0 16px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#2a2118">{{diaTitulo}}</span><button onClick="{{toggleTodo}}" style="flex:none;white-space:nowrap;border:0;background:transparent;padding:2px 0;font-size:13px;font-weight:700;color:#2f6a2b;text-decoration:underline">{{todoTexto}}</button></div>
   <div style="margin:6px 16px 0;border-radius:26px;background:radial-gradient(ellipse at 40% 35%,#fbf3e3 0%,#ede0c4 75%,#e4d3b0 100%);overflow:hidden"><div style="margin:0 auto;width:362px;zoom:{{escala}};padding:9px 0 8px">
@@ -251,7 +252,8 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div></div></div>
 
-  <div style="padding:6px 16px 0">
+  <div style="padding:6px 16px 0;flex:2 1 auto;display:flex;flex-direction:column">
+    <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
     <sc-if value="{{verTodo}}" hint-placeholder-val="{{false}}">
       <div style="margin-top:8px;padding:4px 12px;border-radius:16px;background:#fffdf8;border:1.5px solid #e3d9c6">
         <sc-for list="{{semana}}" as="w" hint-placeholder-count="5">
@@ -299,6 +301,7 @@ button{font-family:inherit;cursor:pointer}
         </div>
       </sc-for>
     </div>
+    <div aria-hidden="true" style="flex:1 1 0;min-height:0"></div>
     <div style="margin-top:6px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5a2b;opacity:{{paso2Op}}"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:{{paso2Fondo}};color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:7px">2</span>Sumá extras<span style="margin-left:5px;text-transform:none;letter-spacing:0;font-weight:600;color:#9a8b73">(si querés)</span></div>
     <div style="margin-top:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;opacity:{{paso2Op}}">
       <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
@@ -559,7 +562,7 @@ class Component extends DCLogic {
     ].map(l => ({ icono: l.icono, nombre: l.nombre, detalle: l.detalle, precio: plata(PV * 5 * 0.9), usar: () => { const r = lista(l.ks); this.cargar(r[0], r[1]); } }));
     const lineas = []; dc.forEach(d => { lineas.push('*' + M[d][0] + '*'); M[d][2].forEach((o, k) => { const c = (q[d] || [0, 0])[k] || 0; if (c) lineas.push(c + ' x ' + o[0]); }); EX.forEach(x => { const c = ((s.ex[d] || {})[x[0]]) || 0; if (c) lineas.push(c + ' x ' + x[0]); }); });
     const mensaje = 'Hola! Soy ' + (u ? u.nombre : '') + '. Quiero pedir para la semana del 21 al 25/12:\n\n' + lineas.join('\n') + '\n\n' + (completa ? 'Promo semana completa: -' + plata(ahorroN) + '\n' : '') + 'Total: ' + plata(totalN) + (u ? '\n\nEntrega: ' + u.dir + '\nCel: ' + u.cel : '');
-    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 410) / 285)); const altoPrimera = Math.max(0, s.alto - 74);
+    const escala = Math.max(0.7, Math.min(1, (Math.min(s.ancho, 430) - 32) / 362, (s.alto - 416) / 285)); const altoPrimera = Math.max(0, s.alto - 74);
     const fmtCel = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('54')) d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); if (d.startsWith('0')) d = d.slice(1); d = d.replace(/^(\d{3})15/, '$1').slice(0, 10); let r = '+54 9'; if (d.length) r += ' ' + d.slice(0, 3); if (d.length > 3) r += ' ' + d.slice(3, 6); if (d.length > 6) r += '-' + d.slice(6); return r; };
     const pantallaVals = { enInicio: s.pantalla === 'inicio', enRegistro: s.pantalla === 'registro', enAlta: s.pantalla === 'alta', enArmador: s.pantalla === 'armador', conEnvio: true,
       nombreGuardado: s.alta ? s.alta.nombre.split(' ')[0] : '', errorLogin: s.errorLogin, errorRegistro: s.errorRegistro,
