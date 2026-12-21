@@ -20,3 +20,5 @@
 
 .dmAD img.dmCont{object-fit:contain;background:radial-gradient(circle at 50% 45%,#fff 0,#f3eadb 75%);padding:6px;box-sizing:border-box}
 #demoChip{position:fixed;top:8px;right:8px;z-index:80;background:#2a2118;color:#fff;font:800 12px Manrope,sans-serif;letter-spacing:.06em;padding:5px 10px;border-radius:999px;opacity:.85;pointer-events:none}
+
+.dmOpc{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:12px;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.07);font:15px/1.35 system-ui,sans-serif;cursor:pointer}.dmOpc input{width:20px;height:20px;margin-top:2px;flex:none}.dmOpc b{display:block;margin-bottom:2px}

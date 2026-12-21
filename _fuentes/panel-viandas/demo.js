@@ -12,10 +12,14 @@ function pedirPrueba(motivo){dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class
 ${motivo?`<p class="dmMot">${motivo}</p>`:''}
 <label class="dmL">Tu nombre</label><input id="ppN" class="dmI" autocomplete="name" oninput="ppMsg()">
 <label class="dmL">Nombre de tu emprendimiento</label><input id="ppE" class="dmI" autocomplete="organization" oninput="ppMsg()">
+<label class="dmL">Elegí cómo recibir los pedidos de tus clientes</label>
+<label class="dmOpc"><input type="radio" name="ppW" value="sin" checked onchange="ppMsg()"><span><b>Sin WhatsApp (recomendado)</b>Recibís y confirmás los pedidos desde tu panel, sin responder mensajes. Tus clientes ven el estado y, si instalan la app, reciben avisos.</span></label>
+<label class="dmOpc"><input type="radio" name="ppW" value="con" onchange="ppMsg()"><span><b>Con WhatsApp</b>Recibís los pedidos en tu panel y también por WhatsApp. Tus clientes no necesitan instalar la app, pero vas a tener que confirmarles cada pedido por mensaje.</span></label>
+<p class="dmNota">Podés cambiar de modalidad durante los 14 días de prueba.</p>
 <div id="ppOut"></div>`);ppMsg()}
 function ppMsg(){const n=(document.getElementById('ppN')||{}).value?.trim()||'',e=(document.getElementById('ppE')||{}).value?.trim()||'',o=document.getElementById('ppOut');if(!o)return;
  if(!n||!e){o.innerHTML=`<p class="dmNota">Completá los dos datos y te armamos el mensaje para mandarnos.</p>`;return}
- const m=`Hola! Quiero mi app de viandas gratis por 14 días.\nMi nombre: ${n}\nMi emprendimiento: ${e}`;window._ppM=m;
+ const w=(document.querySelector('input[name=ppW]:checked')||{}).value==='con'?'con WhatsApp':'sin WhatsApp';const m=`Hola! Quiero mi app de viandas gratis por 14 días.\nMi nombre: ${n}\nMi emprendimiento: ${e}\nLa quiero ${w}`;window._ppM=m;
  o.innerHTML=`<div class="dmMsg">${m.replace(/\n/g,'<br>')}</div><button class="grande dmCta" onclick="ppCopiar()">Copiar solicitud</button><a class="grande alt dmIg" href="${IG}" target="_blank" rel="noopener">Abrir Instagram</a><p class="dmNota">Pegá el mensaje en el chat de @webs.emprendedores. Preparamos tu app y te mandamos el link por ese mismo chat.</p>`}
 function ppCopiar(){const m=window._ppM||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala'),()=>{const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala')})}
 // --- Ventana de fotos al tocar "Subir foto" (el formulario queda atrás, sin perder nada) ---
