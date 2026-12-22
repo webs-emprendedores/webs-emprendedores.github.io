@@ -19,7 +19,7 @@ js=js.replace('Viandas Caseras','Viandas').replace('ALIAS.DE.EJEMPLO','')
 h=h.replace('Viandas Caseras','Viandas')
 # controles
 err=[]
-for bad in ['¿','¡','regalo','Viandas Caseras','7 días']:
+for bad in ['¿','¡','regalo','Viandas Caseras','7 días','Prefiero transferir','A.pagoAlias()','✨ Mejorar las fotos de mis platos','foto:1900']:   # informe 22/12
     if bad in js or bad in h: err.append('aparece: '+bad)
 if 'PLUS_PRECIO=8900' not in js: err.append('precio Plus distinto de 8900')
 if err: print('FRENADO',err); sys.exit(1)

@@ -3,7 +3,7 @@
 .vista{padding-bottom:150px!important}
 .top .logo{position:relative;cursor:pointer}.dmLapiz{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--pa);border:1.5px solid var(--bo);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--tx)}
 #dm .dmVelo{position:fixed;inset:0;background:rgba(42,33,24,.55);z-index:70;animation:fade .2s}
-#dm .dmCaja{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 24px);max-width:406px;max-height:calc(100% - 32px);overflow:auto;z-index:71;background:var(--bg);border-radius:22px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Manrope,sans-serif;color:var(--tx)}
+#dm .dmCaja{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 24px);max-width:406px;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:hidden;display:flex;flex-direction:column;z-index:71;background:var(--bg);border-radius:22px;padding:0;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Manrope,sans-serif;color:var(--tx)}
 #dm h2{font-size:22px;line-height:1.2;margin:0 28px 8px 0}
 .dmX{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:18px;color:var(--mu);cursor:pointer}
 .dmSub{font-size:15px;line-height:1.45;margin:0 0 12px;color:var(--tx)}.dmMot{font-size:14px;background:var(--vec);border-radius:12px;padding:10px 12px;margin:0 0 12px}
@@ -22,3 +22,5 @@
 #demoChip{position:fixed;top:8px;right:8px;z-index:80;background:#2a2118;color:#fff;font:800 12px Manrope,sans-serif;letter-spacing:.06em;padding:5px 10px;border-radius:999px;opacity:.85;pointer-events:none}
 
 .dmOpc{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:12px;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.07);font:15px/1.35 system-ui,sans-serif;cursor:pointer}.dmOpc input{width:20px;height:20px;margin-top:2px;flex:none}.dmOpc b{display:block;margin-bottom:2px}
+
+#dm .dmIn{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 18px 18px;min-height:0}.dmX{z-index:2;background:var(--bg)!important;border-radius:50%}#dm input,#dm textarea,#dm select{font-size:16px}.dm3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.dm3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
