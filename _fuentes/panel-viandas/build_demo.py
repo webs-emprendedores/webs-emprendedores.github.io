@@ -1,7 +1,7 @@
 import base64,io,json,re,sys
 from PIL import Image
 h=open('/home/claude/panel/head.part').read()
-css=open('/home/claude/panel/extra.css').read()+'\n'+open('/home/claude/panel/demo.css').read()+'\n'+''.join(l for i,l in enumerate(open('/home/claude/webs-emprendedores-apps/maquetas/_gen/viandas/vc.css').read().splitlines(True),1) if i in (3,9,10,20,31,32,33,34,35,36,37,40,41))
+css=open('/home/claude/panel/extra.css').read()+'\n'+open('/home/claude/panel/demo.css').read()+'\n'+''.join(l for i,l in enumerate(open('/home/claude/panel/vc.css').read().splitlines(True),1) if i in (3,9,10,20,31,32,33,34,35,36,37,40,41))
 h=h.replace('</style></head>',css+'\n</style></head>',1)
 js=open('/home/claude/panel/app3.js').read()+'\n'+open('/home/claude/panel/demo.js').read()+'\n'+open('/home/claude/panel/demo_tuto.js').read()   # tutorial de primera vez (22/12)
 imgs={}

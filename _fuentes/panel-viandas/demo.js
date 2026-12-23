@@ -52,7 +52,11 @@ Object.assign(A,{
 // "Empezar como viandero nuevo" = cargar lo propio → prueba
 const _emp=A.empezar.bind(A);A.empezar=function(m){if(m==='vacio'){pedirPrueba('Para empezar con tus platos y tu marca, pedí tu app de prueba.');return}_emp(m)};
 // Publicar en la demo: se simula, sin link operativo
-const _pub=A.publicar.bind(A);A.publicar=function(){_pub();setTimeout(()=>toast('📣','Menú publicado (demo)','En tu app real tus clientes lo ven al instante',null,()=>pedirPrueba()),50)};
+// Agotar y extender el horario se ven en el momento en la app de clientes de la demo
+A.trasAgotar=()=>{try{const v=JSON.parse(localStorage.getItem('vc-demo-menu')||'null');if(v){v.ag=agTodo();localStorage.setItem('vc-demo-menu',JSON.stringify(v))}}catch(e){}};
+A.trasExtender=()=>{if(D.pub)D.pub.b=firma().b;try{const v=JSON.parse(localStorage.getItem('vc-demo-menu')||'null');if(v){v.cierre=D.cierre;localStorage.setItem('vc-demo-menu',JSON.stringify(v))}}catch(e){}guardar();render()};
+// (23/12) lo publicado se ve de verdad en la app de clientes de la demo, en este mismo celular
+const _pub=A.publicar.bind(A);A.publicar=function(){const a=JSON.stringify(D.pub);_pub();if(JSON.stringify(D.pub)===a)return;try{localStorage.setItem('vc-demo-menu',JSON.stringify(vmenuDe()))}catch(e){}setTimeout(()=>toast('📣','Menú publicado (demo)','Tocá para verlo como tus clientes',null,()=>location.href='app/'),50)};
 // --- Barra fija con el botón de la prueba y logo tocable ---
 const _render=render;render=function(){_render();
  const top=document.querySelector('.top .logo');if(top&&!top.dataset.dm){top.dataset.dm=1;top.setAttribute('role','button');top.setAttribute('aria-label','Cambiar logo');top.onclick=ventanaLogo;top.insertAdjacentHTML('beforeend','<span class="dmLapiz" aria-hidden="true">✎</span>')}

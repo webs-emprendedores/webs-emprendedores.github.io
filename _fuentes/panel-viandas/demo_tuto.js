@@ -6,15 +6,16 @@ const lee = () => { try{ return JSON.parse(localStorage.getItem(K)) || {}; }catc
 const seg = re => [...document.querySelectorAll('.seg button')].find(b => re.test(b.textContent));
 const PASOS = [
   {el: () => document.querySelectorAll('nav.tabs .tab')[2], t: 'Empezá por acá: tocá Menú.'},
-  {el: () => seg(/platos/i), t: 'Acá cargás tus platos, con su precio y cuántas porciones podés hacer.'},
-  {el: () => seg(/semana/i), t: 'Acá elegís qué plato ofrecés cada día de la semana.'},
-  {el: () => document.querySelector('button[onclick="A.copiar()"]') || document.querySelector('.mdia .mpl'), t: 'Armá el menú de la semana que viene: copiá el de esta semana y cambiás solo lo que quieras.'},
+  {el: () => seg(/platos/i), t: 'Acá cargás tus platos con su precio, o pegás el menú que mandás por WhatsApp.'},
+  {el: () => seg(/Mi menú/i), t: 'Acá armás qué ofrecés cada día.'},
+  {el: () => document.querySelector('.modos'), t: 'Elegí cómo te piden: por semana, todo junto, o por día, del menú de hoy.'},
+  {el: () => document.querySelector('button[onclick="A.copiar()"]') || document.querySelector('.masP'), t: 'Poné los platos que quieras cada día. Podés copiar otro menú y cambiar solo lo que haga falta.'},
   {el: () => document.querySelector('.fijo button'), t: 'Publicá tu menú para que tus clientes puedan pedir.'},
   {el: () => document.querySelectorAll('nav.tabs .tab')[1], t: 'En Pedidos ves lo que te pidieron y lo vas despachando.'},
   {el: () => document.querySelectorAll('nav.tabs .tab')[0], t: 'Listo. Desde Mi cocina ves todo lo que tenés que cocinar.'}];
 let o = null;
 function pinta(){ const T = lee(); const fuera = () => { if(o) o.hidden = true; };
-  if(T.fin || (window.S && S.hoja) || document.body.classList.contains('dmOn')) return fuera();
+  if(T.fin || (typeof S !== 'undefined' && S.hoja) || document.body.classList.contains('dmOn')) return fuera();
   if(!document.querySelector('nav.tabs .tab')) return fuera();   // recién adentro del panel (no en la portada de la demo)
   if(!T.empezo){ fuera(); return bienvenida(); }
   const i = T.paso || 0; if(i >= PASOS.length){ T.fin = true; pone(T); return fuera(); }
@@ -28,14 +29,14 @@ function pinta(){ const T = lee(); const fuera = () => { if(o) o.hidden = true; 
   g.style.top = abajo ? '' : (r.bottom + 16) + 'px'; g.style.bottom = abajo ? (innerHeight - r.top + 16) + 'px' : '';
   g.querySelector('.vcT-flecha').style.left = Math.max(16, Math.min(r.left + r.width / 2 - 12, innerWidth - 40)) - 12 + 'px'; }
 function bienvenida(){ if(document.getElementById('vcBienv')) return; const w = document.createElement('div'); w.id = 'vcBienv'; w.setAttribute('role', 'dialog');
-  w.innerHTML = `<div class="vcMisC"><h2>Bienvenido a tu cocina</h2><ul class="vcBl"><li>Cargá tus platos y organizá tu menú semanal.</li><li>Tus clientes podrán hacer sus pedidos desde tu app.</li><li>Desde acá organizás tu cocina, tus compras y tus cobros.</li></ul>
+  w.innerHTML = `<div class="vcMisC"><h2>Bienvenido a tu cocina</h2><ul class="vcBl"><li>Cargá tus platos y armá tu menú, por semana o por día.</li><li>Tus clientes podrán hacer sus pedidos desde tu app.</li><li>Desde acá organizás tu cocina, tus compras y tus cobros.</li></ul>
     <p class="nota">Te mostramos cómo funciona en un minuto.</p><button class="vcCerrar" id="vcBOk">Empezar tutorial</button><button class="vcSec" id="vcBNo">Lo veo después</button></div>`;
   document.body.appendChild(w);
   w.querySelector('#vcBOk').onclick = () => { pone({empezo: true, paso: 0}); w.remove(); pinta(); };
   w.querySelector('#vcBNo').onclick = () => { pone({fin: true}); w.remove(); }; }
 // avanza cuando toca lo resaltado
-document.addEventListener('click', ev => { const T = lee(); if(T.empezo && !T.fin && o && !o.hidden){ const p = PASOS[T.paso || 0], el = p && p.el(); if(el && el.contains(ev.target)){ T.paso = (T.paso || 0) + 1; pone(T); } } setTimeout(pinta, 150); }, true);
+document.addEventListener('click', ev => { const T = lee(); if(T.empezo && !T.fin && o && !o.hidden){ const p = PASOS[T.paso || 0], el = p && p.el(); if(el && el.contains(ev.target)){ T.paso = (T.paso || 0) + 1; pone(T); } } setTimeout(pinta, 150); setTimeout(pinta, 700); }, true);
 addEventListener('resize', pinta); addEventListener('scroll', () => { if(o && !o.hidden) pinta(); }, {passive: true});
-window.tutoDemoDeNuevo = () => { pone({empezo: true, paso: 0}); if(window.S){ S.hoja = null; S.tab = 'cocina'; render(); } pinta(); };
+window.tutoDemoDeNuevo = () => { pone({empezo: true, paso: 0}); if(typeof S !== 'undefined'){ S.hoja = null; S.tab = 'cocina'; render(); } pinta(); };
 setTimeout(pinta, 1200);
 })();
