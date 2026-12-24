@@ -19,8 +19,11 @@ antes='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 js=js.replace('__IMGS__',json.dumps(imgs)).replace('__LOGO__',logo).replace("const IG=","const ANTES_LOGO='"+antes+"';\nconst IG=")
 js=js.replace('Viandas Caseras','Viandas').replace('ALIAS.DE.EJEMPLO','')
 h=h.replace('Viandas Caseras','Viandas')
+# vista previa del link (23/12): titulo, bajada e imagen (gen_og.py)
+h,nt=re.subn(r'<title>.*?</title>',lambda m:'<title>La app para vender viandas</title><meta name="description" content="Tus clientes piden solos y vos sabés qué cocinar. Probala 14 días sin cargo."><meta property="og:type" content="website"><meta property="og:site_name" content="Webs Emprendedores"><meta property="og:title" content="La app para vender viandas"><meta property="og:description" content="Tus clientes piden solos y vos sabés qué cocinar. Probala 14 días sin cargo."><meta property="og:url" content="https://miwebsapp.netlify.app/vianderos/"><meta property="og:image" content="https://miwebsapp.netlify.app/vianderos/og-panel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',h,count=1)
 # controles
 err=[]
+if nt!=1 or 'og:image' not in h: err.append('falta la vista previa del link')
 for bad in ['¿','¡','regalo','Viandas Caseras','7 días','Prefiero transferir','A.pagoAlias()','✨ Mejorar las fotos de mis platos','foto:1900']:   # informe 22/12
     if bad in js or bad in h: err.append('aparece: '+bad)
 if 'Empezar tutorial' not in js or '.vcT-hueco' not in h: err.append('falta el tutorial de primera vez')
