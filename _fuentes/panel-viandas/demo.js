@@ -15,7 +15,7 @@ dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class="serif">Creá tu app ahora</
 ${motivo?`<p class="dmMot">${motivo}</p>`:''}
 <form id="ppF" novalidate onsubmit="event.preventDefault();ppCrear()">
 <label class="dmL" for="ppE">Nombre de tu negocio</label><input id="ppE" class="dmI" maxlength="60" autocomplete="organization" enterkeyhint="next">
-<label class="dmL" for="ppT">Tu celular, con código de área</label><input id="ppT" class="dmI" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go">
+<label class="dmL" for="ppT">Tu celular, con código de área</label><input id="ppT" class="dmI" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="Por ejemplo 11 5555-1234"><p class="dmNota dmIzq">Es para tu app: no te vamos a llamar.</p>
 <input id="ppX" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <details class="dmMas"><summary>Cómo recibo los pedidos: <b id="ppWt">en mi panel</b></summary>
 <label class="dmOpc"><input type="radio" name="ppW" value="sin" checked onchange="ppModo()"><span><b>En mi panel (recomendado)</b>Los recibís y confirmás desde tu panel. Tus clientes ven el estado y, si instalan la app, reciben avisos.</span></label>
