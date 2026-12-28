@@ -6,22 +6,38 @@ const DM=document.createElement('div');DM.id='dm';document.body.appendChild(DM);
 function dmCerrar(){DM.innerHTML='';document.body.classList.remove('dmOn')}
 function dmAbrir(h){DM.innerHTML=`<div class="dmVelo" onclick="dmCerrar()"></div><div class="dmCaja" role="dialog" aria-modal="true"><button class="dmX" onclick="dmCerrar()" aria-label="Cerrar">✕</button><div class="dmIn">${h}</div></div>`;document.body.classList.add('dmOn')}
 function ctaHTML(txt){return `<button class="grande dmCta" onclick="pedirPrueba()">Quiero mi app gratis por 14 días</button>${txt?`<p class="dmNota">${txt}</p>`:''}`}
-// --- Pedir la app de prueba ---
-function pedirPrueba(motivo){dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class="serif">Quiero mi app gratis por 14 días</h2>
-<p class="dmSub">Solicitá tu app funcional y usala 14 días sin cargo. Cargá tus platos, personalizala con tu marca y empezá a recibir pedidos reales.</p>
+// --- Crear la app en el momento (Dardo 27/12): nombre del negocio y celular, sin mensajes ni palabra clave (servidor v98, altaRubro con rubro) ---
+const ALTA_API='__API__',MIA='vc-mi-cocina';
+const miCocina=()=>{try{return JSON.parse(localStorage.getItem(MIA)||'null')}catch(e){return null}};
+function pedirPrueba(motivo){const M=miCocina();if(M&&M.panel){dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class="serif">Tu app ya está creada</h2><p class="dmSub"><b>${esc(M.nombre)}</b> te espera en este celular.</p><a class="grande dmCta" href="${esc(M.panel)}">Abrir mi cocina</a>`);return}
+dmAbrir(`<div class="dmLogo">${LOGO}</div><h2 class="serif">Creá tu app ahora</h2>
+<p class="dmSub">14 días gratis para usarla con tus platos y recibir pedidos reales. No pedimos tarjeta.</p>
 ${motivo?`<p class="dmMot">${motivo}</p>`:''}
-<label class="dmL">Tu nombre</label><input id="ppN" class="dmI" autocomplete="name" oninput="ppMsg()">
-<label class="dmL">Nombre de tu emprendimiento</label><input id="ppE" class="dmI" autocomplete="organization" oninput="ppMsg()">
-<label class="dmL">Elegí cómo recibir los pedidos de tus clientes</label>
-<label class="dmOpc"><input type="radio" name="ppW" value="sin" checked onchange="ppMsg()"><span><b>Sin WhatsApp (recomendado)</b>Recibís y confirmás los pedidos desde tu panel, sin responder mensajes. Tus clientes ven el estado y, si instalan la app, reciben avisos.</span></label>
-<label class="dmOpc"><input type="radio" name="ppW" value="con" onchange="ppMsg()"><span><b>Con WhatsApp</b>Recibís los pedidos en tu panel y también por WhatsApp. Tus clientes no necesitan instalar la app, pero vas a tener que confirmarles cada pedido por mensaje.</span></label>
-<p class="dmNota">Podés cambiar de modalidad durante los 14 días de prueba.</p>
-<div id="ppOut"></div>`);ppMsg()}
-function ppMsg(){const n=(document.getElementById('ppN')||{}).value?.trim()||'',e=(document.getElementById('ppE')||{}).value?.trim()||'',o=document.getElementById('ppOut');if(!o)return;
- if(!n||!e){o.innerHTML=`<p class="dmNota">Completá los dos datos y te armamos el mensaje para mandarnos.</p>`;return}
- const w=(document.querySelector('input[name=ppW]:checked')||{}).value==='con'?'con WhatsApp':'sin WhatsApp';const m=`Hola! Quiero mi app de viandas gratis por 14 días.\nMi nombre: ${n}\nMi emprendimiento: ${e}\nLa quiero ${w}`;window._ppM=m;
- o.innerHTML=`<div class="dmMsg">${m.replace(/\n/g,'<br>')}</div><button class="grande dmCta" onclick="ppCopiar()">Copiar solicitud</button><a class="grande alt dmIg" href="${IG}" target="_blank" rel="noopener">Abrir Instagram</a><p class="dmNota">Pegá el mensaje en el chat de @webs.emprendedores. Preparamos tu app y te mandamos el link por ese mismo chat.</p>`}
-function ppCopiar(){const m=window._ppM||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala'),()=>{const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast('✓','Solicitud copiada','Ahora abrí Instagram y pegala')})}
+<form id="ppF" novalidate onsubmit="event.preventDefault();ppCrear()">
+<label class="dmL" for="ppE">Nombre de tu negocio</label><input id="ppE" class="dmI" maxlength="60" autocomplete="organization" enterkeyhint="next">
+<label class="dmL" for="ppT">Tu celular, con código de área</label><input id="ppT" class="dmI" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go">
+<input id="ppX" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<details class="dmMas"><summary>Cómo recibo los pedidos: <b id="ppWt">en mi panel</b></summary>
+<label class="dmOpc"><input type="radio" name="ppW" value="sin" checked onchange="ppModo()"><span><b>En mi panel (recomendado)</b>Los recibís y confirmás desde tu panel. Tus clientes ven el estado y, si instalan la app, reciben avisos.</span></label>
+<label class="dmOpc"><input type="radio" name="ppW" value="con" onchange="ppModo()"><span><b>En mi panel y también por WhatsApp</b>Cada cliente te manda además su pedido por WhatsApp y vos le confirmás por mensaje.</span></label></details>
+<p class="dmErr" id="ppEr" role="alert"></p>
+<button class="grande dmCta" id="ppB">Crear mi app gratis</button></form>
+<p class="dmNota">Después son ${plata(9900)} por mes. Si no seguís, se corta sola y te llevás una planilla con tus clientes y pedidos.</p>`)}
+function ppModo(){const c=(document.querySelector('input[name=ppW]:checked')||{}).value==='con';document.getElementById('ppWt').textContent=c?'panel y WhatsApp':'en mi panel'}
+async function ppPide(q){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);try{const r=await fetch(ALTA_API,{method:'POST',body:JSON.stringify(q),signal:ac.signal});if(r.status>=500)return{offline:true};const j=await r.json();return j&&typeof j==='object'?(j.ocupado&&!j.lleno?{offline:true}:j):{offline:true}}catch(e){return{offline:true}}finally{clearTimeout(to)}}
+async function ppCrear(){const v=id=>document.getElementById(id).value.trim(),er=document.getElementById('ppEr'),b=document.getElementById('ppB'),n=v('ppE'),t=v('ppT');if(b.disabled)return;er.textContent='';
+ const mal=(m,id)=>{er.textContent=m;const x=document.getElementById(id);if(x)x.focus()};
+ if(n.length<2)return mal('Poné el nombre de tu negocio.','ppE');if(t.replace(/\D/g,'').length<10)return mal('Poné tu celular con el código de área, por ejemplo 370 o 11.','ppT');
+ // un idop por intento: si la respuesta se pierde, el reintento devuelve la misma cuenta y no crea otra
+ let io='';try{io=sessionStorage.getItem('vc_alta_idop')||''}catch(e){}if(!io){io='vianda-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('vc_alta_idop',io)}catch(e){}}
+ const wa=(document.querySelector('input[name=ppW]:checked')||{}).value==='con',q={a:'altaRubro',rubro:'vianda',nombre:n,tel:t,wa:wa,web:v('ppX'),idop:io};
+ b.disabled=true;const pasos=['Creando tu app…','Preparando tu cocina…','Ya casi está…'];let k=0;b.textContent=pasos[0];const tm=setInterval(()=>{k=Math.min(k+1,2);b.textContent=pasos[k]},5000);
+ let r=await ppPide(q);if(r.offline){await new Promise(z=>setTimeout(z,4000));r=await ppPide(q)}clearInterval(tm);b.disabled=false;b.textContent='Crear mi app gratis';
+ if(!r.ok){if(r.offline)return mal('No pudimos confirmar si se creó. Tocá de nuevo: si ya estaba creada, te la abrimos.');try{sessionStorage.removeItem('vc_alta_idop')}catch(e){}return mal(r.msg||'No se pudo crear. Probá de nuevo.',r.campo==='tel'?'ppT':r.campo==='nombre'?'ppE':'')}
+ try{sessionStorage.removeItem('vc_alta_idop')}catch(e){}
+ const base=new URL('../vianda'+(wa?'-wa':'')+'/',location.href).href,c=encodeURIComponent(r.cliente),panel=base+'panel/?n='+c;
+ try{localStorage.setItem(MIA,JSON.stringify({nombre:n,panel:panel,app:base+'?n='+c}))}catch(e){}
+ location.href=panel+'&alta='+encodeURIComponent(r.codigo)}
 // --- Ventana de fotos al tocar "Subir foto" (el formulario queda atrás, sin perder nada) ---
 function ofertaFoto(){dmAbrir(`<h2 class="serif">Tus clientes eligen con los ojos</h2><p class="dmSub">Mandanos la foto como la sacás vos y te la devolvemos lista para tu app y tus redes.</p>
 <div class="dmAD dm3"><figure><img src="${IMG.m_antes||IMG.a1}" alt="Foto sacada con el celular"><figcaption>Antes</figcaption></figure><figure><img src="${IMG.m_app||IMG.p1}" alt="Foto para la app"><figcaption>Para tu app</figcaption></figure><figure><img src="${IMG.m_redes||IMG.p1}" alt="Foto para redes"><figcaption>Para tus redes</figcaption></figure></div>
@@ -37,7 +53,7 @@ function fotoPrecios(){dmAbrir(`<h2 class="serif">Mejorar mis fotos</h2><p class
 </div>`)}
 function fotoElige(o){pedirPrueba(o==='propia'?'En la demo no se suben fotos. Con tu app de prueba cargás las tuyas.':'En la demo no se cobra nada. Con tu app de prueba podés pedir fotos mejoradas y pagarlas por Mercado Pago.')}
 // --- Ventana del logo ---
-function ventanaLogo(){dmAbrir(`<h2 class="serif">Para usar tu propio logo, solicitá tu app funcional por 14 días sin cargo.</h2>
+function ventanaLogo(){dmAbrir(`<h2 class="serif">Con tu app usás tu propio logo</h2>
 <div class="dmAD dmLogos"><figure><img src="${ANTES_LOGO}" alt="Logo antes"><figcaption>Antes</figcaption></figure><figure><div class="dmLogoD">${LOGO}</div><figcaption>Después</figcaption></figure></div>
 <p class="dmSub">Si tu logo necesita una mano, te lo rediseñamos: 2 propuestas para elegir, 2 rondas de correcciones y el logo animado para tu app. ${plata(PRE.rebr)} por única vez.</p>
 ${ctaHTML('El rediseño se pide desde tu app de prueba.')}`)}
@@ -46,11 +62,11 @@ const _g=A.guardarPlato.bind(A);
 Object.assign(A,{
  empezar0:A.empezar,
  pagar(t){if(t==='plus'){dmAbrir(`<h2 class="serif">Plus</h2><p class="dmSub">Se paga junto con la app, en un solo pago y con la misma fecha de vencimiento.</p><div class="dmOps"><div class="dmOp"><b>App + Plus · 1 mes</b><span>${plata(9900+8900)}</span></div><div class="dmOp"><b>App + Plus · 6 meses</b><span>${plata(49500+44500)}</span></div></div><p class="dmNota">Si lo sumás durante la prueba, empieza cuando termina la prueba. En la demo no se cobra nada.</p>${ctaHTML()}`);return}dmAbrir(`<h2 class="serif">En la demo no se cobra nada</h2><p class="dmSub">Con tu app de prueba activás lo que quieras y lo pagás por Mercado Pago. Lo que pagás lo usás desde ese mismo día, y empieza a contar cuando termina tu prueba.</p>${ctaHTML()}`)},
- guardarPlato(){const H=S.hoja;if(H&&!H.ext&&!H.id){pedirPrueba('Para guardar tus propios platos, pedí tu app de prueba. Ahí cargás tu menú real.');return}_g()},
+ guardarPlato(){const H=S.hoja;if(H&&!H.ext&&!H.id){pedirPrueba('Para guardar tus propios platos, creá tu app. Ahí cargás tu menú real.');return}_g()},
  compartir(){pedirPrueba('El link para que tus clientes te pidan llega con tu app de prueba.')}
 });
 // "Empezar como viandero nuevo" = cargar lo propio → prueba
-const _emp=A.empezar.bind(A);A.empezar=function(m){if(m==='vacio'){pedirPrueba('Para empezar con tus platos y tu marca, pedí tu app de prueba.');return}_emp(m)};
+const _emp=A.empezar.bind(A);A.empezar=function(m){if(m==='vacio'){pedirPrueba('Para empezar con tus platos y tu marca, creá tu app.');return}_emp(m)};
 // Publicar en la demo: se simula, sin link operativo
 // Agotar y extender el horario se ven en el momento en la app de clientes de la demo
 A.trasAgotar=()=>{try{const v=JSON.parse(localStorage.getItem('vc-demo-menu')||'null');if(v){v.ag=agTodo();localStorage.setItem('vc-demo-menu',JSON.stringify(v))}}catch(e){}};
